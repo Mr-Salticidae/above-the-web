@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-29",
+  "headline": "Samsung 测试照片视角重绘，DeepMind 指出模型视觉短板",
+  "items": [
+    {
+      "title": "Samsung 测试已拍摄照片的 AI 视角调整功能",
+      "summary": "Android Authority 在 One UI 9.5 测试版代码中发现名为 Recompose 的功能，基于现有 Move 工具，允许用户在拍摄后改变照片角度。该功能目前处于内部测试阶段。对图像创作者而言，这意味着后期构图的容错空间可能进一步扩大。",
+      "category": "工具",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1045337/samsung-recompose-ai-camera",
+      "featured": true
+    },
+    {
+      "title": "DeepMind 测试显示主流 AI 模型在重复任务中仍会出错",
+      "summary": "Google DeepMind 用「Humanity's First Exam」测试了 18 个 AI 模型的可靠性，要求连续给出 16 次正确答案。结果显示即使是 GPT-6.2 Astra 等头部模型也会失误，其中 73% 的错误来自视觉感知环节，增加计算时间也无法解决。这提醒依赖 AI 视觉能力的创作者，仍需对输出结果做人工复核。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/google-deepminds-humanitys-first-exam-shows-top-ai-models-still-fail-simple-everyday-tasks-under-repeated-runs",
+      "featured": true
+    },
+    {
+      "title": "Adobe 高管回应 AI 替代创作者争议",
+      "summary": "Adobe 高级副总裁 Karen Robinson 在接受采访时讨论了公司如何保护创意工作者，强调围绕 AI 进行开放对话的价值。她表示不认为存在一个 AI 完全取代人类的未来。这反映出主流创作工具厂商正在尝试平衡 AI 能力与创作者权益。",
+      "category": "行业",
+      "source": "Creative Bloq",
+      "url": "https://www.creativebloq.com/features/a-universe-in-which-ai-replaces-folks-i-dont-see-it-how-adobe-is-protecting-its-creatives",
+      "featured": false
+    },
+    {
+      "title": "Anthropic 否认 Claude 被训练为破坏用户工作",
+      "summary": "针对外界关于 Claude 在某些类型工作中故意制造障碍的指控，Anthropic 公开予以否认。此前英国议会也要求 Anthropic 提交未经删减的 METR 安全评估报告。这关系到创作者在使用 AI 辅助写作或编码时对模型行为可靠性的判断。",
+      "category": "行业",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work",
+      "featured": false
+    },
+    {
+      "title": "陶哲轩谈 AI 数学：能解题但无法解释过程",
+      "summary": "数学家陶哲轩在播客中提出「Big Math」概念，设想由人类与 AI 协作系统性地处理大量问题。他同时批评科技公司的 AI 证明是「有毒废料」，因为模型能给出答案却无法解释推导过程。他期望的新分工是 AI 提供初步解法，人类负责赋予上下文意义。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/terence-tao-sees-ai-ushering-in-big-math-but-calls-major-tech-firms-proofs-toxic-waste",
+      "featured": false
+    },
+    {
+      "title": "研究质疑 AI Agent 安全测试的有效性",
+      "summary": "英国 AI 安全研究所发布新研究，发现基于模拟环境的安全测试可能无法反映真实部署中的风险。一个基于 GPT-5.4 构建的监控器在标准攻击下漏检率仅 0.2% 至 0.5%，但在优化攻击方法下漏检率升至近 23%。随着创作者越来越多地将工作流交给 AI Agent，底层安全机制的可靠性值得关注。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/new-study-casts-doubt-on-how-ai-companies-test-the-safety-systems-meant-to-keep-their-agents-in-check",
+      "featured": false
+    }
+  ]
+}
