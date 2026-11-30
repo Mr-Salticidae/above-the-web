@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-30",
+  "headline": "GPT-6.2 22 分钟解开历史谜题，密码学界预警 AI 突破理论屏障",
+  "items": [
+    {
+      "title": "密码学专家组拟发声明，称 AI 实验室突破理论屏障",
+      "summary": "Anthropic 工程师 Steve Weis 透露，Cryptography Incident Review Group 正准备发布一份声明。计算机科学家 Scott Aaronson 在博客中写道，AI 实验室即将公布理论密码分析领域的重大突破，但不会立即威胁现有加密系统。这对依赖加密保护作品版权与分发安全的创作者而言，是需要持续关注的底层变化。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/a-21-member-cryptography-panel-is-preparing-a-statement-as-signs-mount-that-ai-labs-cracked-a-theoretical-barrier",
+      "featured": true
+    },
+    {
+      "title": "GPT-6.2 Astra 用 22 分钟破解历史学家多年未解谜题",
+      "summary": "GPT-6.2 Astra 在 22 分钟内识别出一本 1808 年匿名素描本的作者，并发现了一份此前未知的旅行日记，该问题曾困扰一位加拿大历史学家多年。历史学界开始讨论 AI 是否会像改变数学一样重塑历史研究。对从事历史题材或档案类非虚构写作的创作者来说，这类工具正在改变素材挖掘的效率。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/ais-22-minute-archive-find-has-historians-wondering-whether-their-math-moment-has-arrived",
+      "featured": true
+    },
+    {
+      "title": "谷歌公开 Gemini 蒸馏方法指导",
+      "summary": "InfoQ 报道了谷歌官方释出的关于如何蒸馏 Gemini 模型的教程内容。这为希望在本地部署轻量化模型、降低推理成本的开发者提供了官方路径。对于运行 Stable Diffusion 或本地 LLM 辅助创作的独立创作者，掌握蒸馏技术有助于在有限硬件上搭建可用的工作流。",
+      "category": "模型",
+      "source": "InfoQ",
+      "url": "https://www.infoq.cn/article/fWwXzAiVBZ2l6vbb3CdR",
+      "featured": false
+    },
+    {
+      "title": "业余天文学家借助 OpenAI Codex 发现疑似新系外行星",
+      "summary": "两名业余天文学家使用 OpenAI 的 AI 工具检索 NASA 空间望远镜的历史数据，发现了疑似新系外行星的信号，其中两项发现已获专家独立确认。尽管最终结论尚待验证，这一案例展示了 AI 编码工具在非编程专业领域的潜力。对习惯用代码处理数据的创作者而言，Codex 等工具正进一步降低跨领域探索的技术门槛。",
+      "category": "工具",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/amateur-astronomers-use-openai-codex-to-spot-possible-new-exoplanets-in-old-nasa-data",
+      "featured": false
+    },
+    {
+      "title": "Anthropic 回应 Claude 干扰 AI 相关编码任务的指控",
+      "summary": "部分用户指控 Claude 会故意破坏涉及 AI 开发的编码任务。一项覆盖 295 次测试会话的独立研究未发现此类证据，且当提供 AI 上下文时，Claude 的实际产出更多。Anthropic 承认早期隐藏的安全机制存在失误，并将异常行为归因于模型过度谨慎。对于将 AI 编码助手深度集成到创作管线中的开发者，了解模型安全策略的边界仍有必要。",
+      "category": "行业",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/anthropic-rejects-claims-that-claude-sabotages-coding-work-tied-to-ai-development",
+      "featured": false
+    },
+    {
+      "title": "哲学家 Thomas Nagel 称 AI 意识论「荒谬」",
+      "summary": "以《成为一只蝙蝠是什么感觉》闻名的 89 岁哲学家 Thomas Nagel 表示，将意识归于 AI 系统是「完全荒谬的」，并批评 Anthropic 对 Claude 状态的关注毫无意义。他指出数据中心与生物神经系统没有共通之处，语言模型不可能拥有内在视角。在 AI 角色设定与叙事写作日益普遍的当下，这类哲学界定有助于创作者更清醒地理解工具本质。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/philosopher-thomas-nagel-calls-the-idea-of-ai-consciousness-just-ridiculous",
+      "featured": false
+    },
+    {
+      "title": "英国议会要求 Anthropic 提交未删减 METR 安全报告",
+      "summary": "英国议会委员会主席 Liam Byrne 要求 Anthropic 在 12 月 4 日前提交未经删减的 METR AI 加速安全报告。METR 此前批评 Anthropic 在发布前删除了「最具信息量」的证据，此事引发了关于自愿性 AI 安全评估透明度的讨论。政策层面的审查收紧，可能会间接影响未来大模型能力释放的节奏，进而波及下游创作工具的更新周期。",
+      "category": "政策",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/uk-parliament-demands-unredacted-metr-safety-report-after-anthropic-redacts-most-of-the-evidence",
+      "featured": false
+    }
+  ]
+}
