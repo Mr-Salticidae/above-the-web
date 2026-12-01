@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-02",
+  "headline": "Codex 支持浏览器与桌面控制，OpenAI 融资遇阻",
+  "items": [
+    {
+      "title": "OpenAI Codex 新增浏览器与桌面控制能力",
+      "summary": "OpenAI 的编程 Agent Codex 现已可在 Codex Cloud 环境中直接控制浏览器和桌面，自主构建并测试 Web 应用。这意味着开发者可以让 AI 在更接近真实运行环境的条件下完成前端调试与交互验证。对使用 AI 辅助开发的创作者而言，从写代码到跑通页面的流程将进一步缩短。",
+      "category": "工具",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/codex-gains-browser-and-desktop-control-letting-it-build-and-test-web-apps-autonomously",
+      "featured": true
+    },
+    {
+      "title": "OpenAI 200 亿美元融资受阻，估值下调",
+      "summary": "据报道，受 Anthropic 创纪录 IPO 影响，投资者对 OpenAI 当前估值持观望态度，其目标估值已从 1.4 万亿美元降至 1.25 万亿美元，融资截止日期被延长。同时 OpenAI 单季度支出达 135 亿美元，约为 Anthropic 的 24 倍。头部厂商的资金消耗速度，将直接影响后续模型迭代节奏和 API 定价策略。",
+      "category": "行业",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss",
+      "featured": true
+    },
+    {
+      "title": "Amazon 推出 AI 原生办公套件 Quick",
+      "summary": "AWS 发布了面向文档、表格和演示文稿的 AI 原生工具 Quick Docs、Quick Sheets 和 Quick Slides，内置名为 Quick 的 AI Agent，可主动参与编辑、评论和内容生成。这是 Amazon 在生产力软件领域对 Microsoft 365 和 Google Workspace 的又一次尝试。对于依赖云端协作的内容团队，多了一个 AI 原生的选项。",
+      "category": "工具",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google",
+      "featured": false
+    },
+    {
+      "title": "Apple 与多家新闻机构签约优化 Siri AI 回答",
+      "summary": "Apple 宣布与多家新闻出版商达成商业合作，通过授权获取实时和历史报道内容，以提升 Siri AI 回答的准确性与时效性。此举与 Meta、Anthropic、OpenAI 等公司的版权采购策略方向一致。随着平台方加速合规获取内容，创作者和出版方的版权议价空间正在发生变化。",
+      "category": "行业",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc",
+      "featured": false
+    },
+    {
+      "title": "Google 搜索上线 AI 训练数据退出开关",
+      "summary": "Google 为搜索服务历史记录推出新设置，用户可选择退出 AI 模型训练，同时保留 Search、Maps 和 Shopping 的使用历史。此前该政策曾引发消费者维权组织和律所的调查与批评，此次调整属于政策回撤。对于关注作品是否被用于模型训练的创作者，这一机制提供了更明确的控制权。",
+      "category": "政策",
+      "source": "Google",
+      "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls",
+      "featured": false
+    },
+    {
+      "title": "Hugging Face 发布开源深度研究 Agent DR Tulu 2",
+      "summary": "Hugging Face 推出 DR Tulu 2，一个在多样化模拟环境中训练的开源深度研究 Agent。该项目旨在让研究者和开发者在本地部署具备复杂信息检索与推理能力的 Agent。对于希望在自有工作流中集成自动化调研环节的创作者，这是一个新的开源基础组件。",
+      "category": "模型",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+      "featured": false
+    }
+  ]
+}
