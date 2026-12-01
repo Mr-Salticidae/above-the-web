@@ -45,6 +45,12 @@ const EXPECTED_DOC_IDS = {
     '08_案件与身份复盘',
     '00_开本速查卡',
   ],
+  'zhongqiang': [
+    '10_过本单',
+    '00_开本速查卡',
+    '09_白板现场版_4x3',
+    '08_故事复盘',
+  ],
 };
 
 const manifestFor = (item, docs = EXPECTED_DOC_IDS[item.id]) => ({
