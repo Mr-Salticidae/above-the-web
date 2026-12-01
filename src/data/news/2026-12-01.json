@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-01",
+  "headline": "纽约时报禁用新版 Photoshop，Valve 因 AI 生成游戏取消 Steam 活动",
+  "items": [
+    {
+      "title": "纽约时报要求供稿人停用 Photoshop 2027",
+      "summary": "《纽约时报》通知摄影供稿人停止使用 Adobe Photoshop 2027（28.0 版本），竞争对手 Capture One 随即强调其工作流不依赖 AI 即可满足新闻伦理标准。此举在新闻摄影界引发连锁反应。对商业图像创作者而言，需留意头部媒体对 AI 编辑工具的接受度正在收紧。",
+      "category": "行业",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2026/11/30/as-the-new-york-times-bans-photoshop-capture-one-touts-its-ai-optional-workflow",
+      "featured": true
+    },
+    {
+      "title": "Valve 因 AI 生成游戏过多取消明年二月 Steam Next Fest",
+      "summary": "Valve 宣布取消原定于二月的 Steam Next Fest，原因是近期提交审核的游戏中 AI 生成内容大幅增加，平台审核流程已无法应对。这是主流游戏平台首次因 AI 内容过载而取消大型活动。依靠 AI 批量产出素材的独立游戏开发者需要重新评估分发策略。",
+      "category": "行业",
+      "source": "Ars Technica",
+      "url": "https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos",
+      "featured": true
+    },
+    {
+      "title": "Creative Bloq 探讨 AI 生成的 Hyperbaroque 视觉风格",
+      "summary": "一种被称为 Hyperbaroque 的视觉趋势正在社交媒体蔓延，其特征是极度繁复、堆砌细节的图像，被部分评论者归为「AI slop」，也有人认为它构成了新的美学流派。该风格主要由生成式图像工具驱动。对于 AI 图像创作者，这提供了一个观察算法审美如何反向影响流行视觉的案例。",
+      "category": "研究",
+      "source": "Creative Bloq",
+      "url": "https://www.creativebloq.com/news/what-is-hyperbaroque-the-ai-slop-trend-that-might-actually-be-art",
+      "featured": false
+    },
+    {
+      "title": "Caine Prize 委员会未采信 AI 检测工具，为被指控作者洗脱嫌疑",
+      "summary": "作家 Simbarashe Kundizeza 被 The Atlantic 指控作品由 AI 生成后，Caine Prize 委员会通过比对早期草稿元数据、时间戳和邮件记录确认了作品的原创性，并未依赖 Pangram 等 AI 检测工具。当事人指出这一过程实质上颠倒了举证责任。对 AI 辅助写作者而言，保留完整创作过程的痕迹记录正变得必要。",
+      "category": "行业",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/clearing-an-accused-author-took-early-drafts-emails-and-interviews-after-an-ai-detector-got-it-wrong",
+      "featured": false
+    },
+    {
+      "title": "Anthropic 推迟下一代模型训练并增设安全等待期",
+      "summary": "Anthropic 将下一代模型的预训练推迟至少六周，并将超过 100 名员工调往安全团队。同时引入 14 天等待期机制，意在为 AI 自我改进设置速度限制。CEO Dario Amodei 同步呼吁出台具有约束力的前沿 AI 立法。模型更新节奏放缓可能直接影响依赖最新 API 的创作工具迭代周期。",
+      "category": "模型",
+      "source": "Ars Technica",
+      "url": "https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns",
+      "featured": false
+    },
+    {
+      "title": "SpaceXSI 将 Cursor 整合进 Grok Build 品牌",
+      "summary": "SpaceXSI 将此前的 AI 编码工具与 Cursor 合并至新品牌 Grok Build 下，桌面端应用重写了 Agents Window，新增多人协作项目和 computer use 功能。Cursor 作为独立品牌就此退出。AI 编码工具的整合意味着开发者工作流面临又一次迁移。",
+      "category": "工具",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/spacexsi-absorbs-cursor-into-grok-build-retiring-the-brand-it-bought-for-60-billion-in-august",
+      "featured": false
+    }
+  ]
+}
