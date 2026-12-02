@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-03",
+  "headline": "Instagram 收紧 AI 生成内容标注，Mistral 开源多模态嵌入模型",
+  "items": [
+    {
+      "title": "Instagram 禁止未标注的写实 AI 内容进入推荐",
+      "summary": "Meta 宣布扩大 Instagram 和 Facebook 的 AI 标注要求，将照片级逼真图像纳入其中。未明确标注的写实 AI 生成内容将不再出现在推荐流中。对 AI 图像创作者而言，发布作品时主动添加披露标签已成为避免被平台限流的必要操作。",
+      "category": "政策",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked",
+      "featured": true
+    },
+    {
+      "title": "Mistral 发布首个开源多模态嵌入模型",
+      "summary": "Mistral 发布了名为 Clipstral 的开源多模态嵌入模型，可将图像、视频和文本映射到统一的向量空间中。官方称其性能可媲美参数量六倍于它的系统。该模型为需要跨模态检索或素材匹配的创作者提供了新的本地化工具选择。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/mistral-releases-its-first-open-multimodal-embedding-model-and-it-rivals-systems-six-times-its-size",
+      "featured": true
+    },
+    {
+      "title": "前 Adobe 工程师推出 AI 照片画质优化工具",
+      "summary": "两名前 Adobe 工程师开发了一款应用，旨在将普通照片转化为具备专业摄影质感的图像。目前候选信息中未披露具体技术路径与定价。对于缺乏专业布光或后期条件的创作者，这类工具可能降低基础出图的门槛。",
+      "category": "工具",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2026/12/02/this-ai-app-turns-bad-photos-into-professional-looking-images",
+      "featured": false
+    },
+    {
+      "title": "生数科技开源 Motubrain 2.0 及训练经验",
+      "summary": "生数科技将 Motubrain 2.0 全家桶开源，除模型权重和真机数据外，还一并公开了训练经验。这种连同工程细节一起释放的做法在业内并不常见。关注具身智能或机器人视觉生成的开发者可以直接复用这些资料。",
+      "category": "模型",
+      "source": "InfoQ",
+      "url": "https://www.infoq.cn/article/4vFAyqkyFFlgTZossQqF",
+      "featured": false
+    },
+    {
+      "title": "影视飓风测试 11 个大模型调色能力均失败",
+      "summary": "影视飓风为大模型出了一道调色题，参与测试的 11 个顶尖模型集体未能达到可用标准。这表明当前 AI 在专业色彩管理环节仍存在明显短板。依赖 AI 进行视频后期的创作者需注意，调色流程目前仍离不开人工把控。",
+      "category": "研究",
+      "source": "InfoQ",
+      "url": "https://www.infoq.cn/article/FcdHdIKS3efQBtf3Qjro",
+      "featured": false
+    },
+    {
+      "title": "Spotify Wrapped 幕后花絮引发 AI 生成争议",
+      "summary": "Creative Bloq 发文讨论 Spotify 年度总结（Wrapped）发布的幕后花絮，探讨品牌方是否因担忧被指控使用「AI slop」而刻意展示人工制作过程。这一现象反映出受众对 AI 生成营销内容的信任度正在下降。创作者在为商业项目交付视觉物料时，可能需要提供更多过程证明。",
+      "category": "行业",
+      "source": "Creative Bloq",
+      "url": "https://www.creativebloq.com/news/is-spotifys-wrapped-bts-a-sign-that-brands-are-terrified-of-ai-slop-allegations",
+      "featured": false
+    }
+  ]
+}
