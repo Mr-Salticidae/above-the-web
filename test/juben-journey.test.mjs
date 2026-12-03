@@ -57,6 +57,12 @@ const EXPECTED_DOC_IDS = {
     '00_DM主持学习手册',
     '07_归纳卡片',
   ],
+  'martinez-museum': [
+    '00_DM主持学习手册',
+    '00_DM主持学习手册',
+    '07_归纳卡片',
+    '00_开本速查卡',
+  ],
 };
 
 const manifestFor = (item, docs = EXPECTED_DOC_IDS[item.id]) => ({

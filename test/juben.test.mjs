@@ -32,6 +32,7 @@ const SLUG_LEDGER = {
   'kitahara-chiya': ['courtroom-flow', 'evidence-release', 'timeline-review', 'closing-rehearsal'],
   zhongqiang: ['seven-panel-check', 'theater-rehearsal', 'board-check', 'closing-order'],
   'just-sleeping-together': ['flow-one-line', 'role-matching', 'prop-and-money', 'ending-branch'],
+  'martinez-museum': ['identity-dictionary', 'world-switch', 'mechanism-triad', 'truth-layers'],
 };
 
 test('模块 slug 是稳定 ID：格式合法、卷内唯一、与台账一致', () => {
