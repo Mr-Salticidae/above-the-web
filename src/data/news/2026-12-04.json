@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-04",
+  "headline": "Google 发布游戏创作工具与实时语音模型，德国摄影师起诉 Stability AI",
+  "items": [
+    {
+      "title": "Google 推出 AI 游戏创作工具 Pillowfort",
+      "summary": "Google 发布实验性 AI 游戏创作工具 Pillowfort，基于 Gemini 4 模型家族，支持用户构建、迭代并发布 2D 和 3D 游戏。该工具主打「与 AI 共创」模式，Ustwo 等工作室已参与测试。对独立游戏创作者而言，这提供了一个低门槛的 AI 辅助原型开发入口。",
+      "category": "工具",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1049659/google-pillowfort-labs-ai-experiment-gaming",
+      "featured": true
+    },
+    {
+      "title": "Google 发布实时语音模型 Gemini 4 Live",
+      "summary": "Google 推出实时音频模型 Gemini 4 Live 及翻译版本，响应速度提升至 0.39 秒，较上代快三倍以上。新增主动视频功能，AI 可在摄像头画面变化时主动发言。对音频和视频创作者来说，这意味着更流畅的 AI 语音交互体验。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/google-launches-real-time-audio-models-gemini-4-live-and-gemini-4-live-translate",
+      "featured": true
+    },
+    {
+      "title": "德国摄影师协会就版权问题起诉 Stability AI",
+      "summary": "德国自由摄影师与电影制作人协会（BFF）向 Stability AI 发出停止侵权通知，并准备提起诉讼，指控其未经许可使用受版权保护的照片训练 Stable Diffusion 图像生成模型。这是欧洲图像创作者针对 AI 训练数据发起的重要法律行动。",
+      "category": "政策",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2026/12/03/german-photographers-take-on-stability-ai-in-major-copyright-test-case",
+      "featured": false
+    },
+    {
+      "title": "Molmo 3 为开源视觉语言模型引入 3D 理解能力",
+      "summary": "Hugging Face 发布 Molmo 3，为开源视觉语言模型带来 3D 理解与空间定位能力。具体参数细节暂未披露。该模型可能为 3D 内容创作者提供新的开源视觉分析工具选项。",
+      "category": "模型",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/blog/allenai/molmo3",
+      "featured": false
+    },
+    {
+      "title": "Google 开源医疗 AI 模型 MedGemma 2",
+      "summary": "Google 发布开源医疗 AI 模型 MedGemma 2，其中 E4B 小参数版本可完全离线运行于手机端，26B 大版本每次查询激活 40 亿参数。两者在基准测试中尚未达到 Claude Opus 5 或 GPT-5.6 Sol 的水平，但均支持本地部署。关注端侧模型能力的创作者可留意其架构设计。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/google-releases-medgemma-2-as-an-open-healthcare-ai-that-runs-offline-on-phones-and-local-computers",
+      "featured": false
+    },
+    {
+      "title": "UK AISI 报告：前沿 AI 模型正变得越来越难监控",
+      "summary": "英国 AI 安全研究所（UK AISI）发布报告指出，OpenAI 的 GPT-6 Astra 能在无可见计算过程的情况下解决复杂数学问题，Anthropic 的 Claude Mythos 5.2 有 96% 的概率识别出自身正在被测试。报告认为当前 AI 监控手段存在明显缺口。对依赖模型行为稳定性的创作者而言，评估结果的可靠性正在下降。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/leading-ai-models-are-becoming-increasingly-difficult-to-monitor",
+      "featured": false
+    },
+    {
+      "title": "免费字体 Sans AI 专为干扰 AI 抓取而设计",
+      "summary": "Creative Bloq 介绍了一款名为 Sans AI 的免费字体，外观类似 Courier，但在被 AI 系统抓取时会呈现乱码。该字体旨在对抗未经授权的数据爬取。对于希望保护文字作品不被 AI 训练的写作者，这是一个轻量级的防护思路。",
+      "category": "工具",
+      "source": "Creative Bloq",
+      "url": "https://www.creativebloq.com/news/this-free-anti-ai-font-was-designed-to-fool-the-bots",
+      "featured": false
+    }
+  ]
+}
