@@ -51,6 +51,12 @@ const EXPECTED_DOC_IDS = {
     '09_白板现场版_4x3',
     '08_故事复盘',
   ],
+  'just-sleeping-together': [
+    '00_开本速查卡',
+    '00_DM主持学习手册',
+    '00_DM主持学习手册',
+    '07_归纳卡片',
+  ],
 };
 
 const manifestFor = (item, docs = EXPECTED_DOC_IDS[item.id]) => ({
