@@ -575,6 +575,101 @@ export const jubenCases = [
   },
 ];
 
+// 书架分组与筛选维度：全部从既有字段派生，不逐本硬编码。
+// 新增剧本只要填了 genre / level / duration 就自动归组与可筛，
+// 不会出现「忘了加分组的孤儿本」——这是列表能随数量增长的前提。
+export const caseGroups = [
+  {
+    key: 'hardcore',
+    label: '硬核推理',
+    desc: '多层叙事与长时还原，考验节奏与复盘话术。',
+    genres: ['硬核还原', '硬核推理', '新本格建筑诡计'],
+  },
+  {
+    key: 'orthodox',
+    label: '本格与社会派',
+    desc: '以证据链与证词对时为核心，线索组织是重点。',
+    genres: ['本格推理', '社会派推理'],
+  },
+  {
+    key: 'joyful',
+    label: '欢乐互动',
+    desc: '无凶案、不推凶，靠流程串与演绎接梗撑住全场。',
+    genres: ['欢乐互动', '欢乐撕逼'],
+  },
+  {
+    key: 'experience',
+    label: '氛围体验',
+    desc: '电影式演绎与机制推进，控场重于推理。',
+    genres: ['美式黑帮氛围体验'],
+  },
+];
+
+// 未登记的 genre 一律落进这里，保证任何新本都有组可归，而不是从书架上消失。
+export const fallbackGroup = {
+  key: 'other',
+  label: '其他类型',
+  desc: '尚未归类的剧本。',
+};
+
+export function groupOfCase(item) {
+  return caseGroups.find((group) => group.genres.includes(item.genre)) || fallbackGroup;
+}
+
+// 时长是自由文本（「6–8 小时」「5.5 小时+」「待实测」），取最大小时数归入三档。
+export const durationBuckets = [
+  { key: 'short', label: '4 小时以内' },
+  { key: 'medium', label: '4–6 小时' },
+  { key: 'long', label: '6 小时以上' },
+  { key: 'unknown', label: '待实测' },
+];
+
+export function durationBucketOf(item) {
+  const hours = String(item.duration || '').match(/\d+(?:\.\d+)?/g);
+  if (!hours) return 'unknown';
+  const max = Math.max(...hours.map(Number));
+  if (max <= 4) return 'short';
+  if (max <= 6) return 'medium';
+  return 'long';
+}
+
+// 筛选条维度：全部从数据聚合，选项自带计数，空维度自动隐藏。
+export function caseFacets(cases = jubenCases) {
+  const count = (key, value) => cases.filter((item) => item[key] === value).length;
+  return [
+    {
+      key: 'group',
+      label: '类型',
+      options: [...caseGroups, fallbackGroup]
+        .map((group) => ({ value: group.key, label: group.label, count: cases.filter((item) => groupOfCase(item).key === group.key).length }))
+        .filter((option) => option.count > 0),
+    },
+    {
+      key: 'level',
+      label: '难度',
+      options: [...new Set(cases.map((item) => item.level))]
+        .map((value) => ({ value, label: value, count: count('level', value) })),
+    },
+    {
+      key: 'statusKey',
+      label: '状态',
+      options: [
+        { value: 'learning', label: '学习中' },
+        { value: 'ready', label: '资料就绪' },
+      ]
+        .map((option) => ({ ...option, count: count('statusKey', option.value) }))
+        .filter((option) => option.count > 0),
+    },
+    {
+      key: 'duration',
+      label: '时长',
+      options: durationBuckets
+        .map((bucket) => ({ value: bucket.key, label: bucket.label, count: cases.filter((item) => durationBucketOf(item) === bucket.key).length }))
+        .filter((option) => option.count > 0),
+    },
+  ];
+}
+
 export const comparisonRows = [
   { group: 'structure', label: '流程结构', key: 'structure' },
   { group: 'structure', label: '资源与限制', key: 'mechanism' },

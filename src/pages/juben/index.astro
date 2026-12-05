@@ -2,13 +2,20 @@
 // 剧本研究室 · /juben/ —— 公开学习导航与跨本结构归纳。
 // 任何凶手、完整真相、诡计解答、结局与原始剧本都不得写入 src/data/juben.js。
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { jubenCases, comparisonRows, methodSteps } from '../../data/juben.js';
+import { jubenCases, comparisonRows, methodSteps, caseFacets, caseGroups, fallbackGroup, groupOfCase, durationBucketOf } from '../../data/juben.js';
 import { KB_REPO, KB_BRANCH } from '../../lib/site.mjs';
 import '../../styles/relation-graph.css';
 
 const first = jubenCases[0];
 const workspaceCase = jubenCases.find((item) => item.id === 'virtual-game');
 const deconstructSkillUrl = `${KB_REPO}/tree/${KB_BRANCH}/07_skill存档/juben-deconstruct`;
+
+// 对照表默认选前两卷：打开即有内容可看，不必先动手选。
+const compareDefaults = jubenCases.slice(0, 2).map((item) => item.id);
+const shelfGroups = [...caseGroups, fallbackGroup]
+  .map((group) => ({ ...group, cases: jubenCases.filter((item) => groupOfCase(item).key === group.key) }))
+  .filter((group) => group.cases.length > 0);
+// 书架分组：按 genre 归组，空组不渲染。顺序跟随 caseGroups 定义，未登记类型落进兜底组。
 ---
 
 <BaseLayout
@@ -31,48 +38,70 @@ const deconstructSkillUrl = `${KB_REPO}/tree/${KB_BRANCH}/07_skill存档/juben-d
     <section class="juben-library" aria-labelledby="library-title">
       <header class="juben-section-head juben-library-head">
       <h2 id="library-title">选择剧本</h2>
-      <details class="juben-filter-panel">
-        <summary>搜索与筛选</summary>
-        <div class="juben-tools">
+      <p class="juben-result" id="juben-result" aria-live="polite">{jubenCases.length} 卷档案</p>
+      </header>
+
+      <div class="juben-tools">
         <label class="juben-search">
           <span class="sr-only">搜索剧本或标签</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
           <input id="juben-search" type="search" placeholder="搜索剧名、标签或主持重点" autocomplete="off" />
         </label>
-        <div class="juben-filters" aria-label="按学习状态筛选">
-          <button class="is-active" type="button" data-filter="all" aria-pressed="true">全部 <span>{jubenCases.length}</span></button>
-          <button type="button" data-filter="learning" aria-pressed="false">学习中</button>
-          <button type="button" data-filter="ready" aria-pressed="false">资料就绪</button>
-        </div>
-        </div>
-      </details>
-      </header>
+        <button type="button" class="juben-filter-reset" id="juben-filter-reset" hidden>清空筛选</button>
+      </div>
 
-      <div class="juben-workbench">
-        <div class="juben-case-column">
-          <p class="juben-result" id="juben-result" aria-live="polite">{jubenCases.length} 卷档案</p>
-          <div class="juben-case-list" id="juben-case-list">
-            {jubenCases.map((item, index) => (
-              <button
-                class:list={['juben-case-card', { 'is-active': index === 0 }]}
-                type="button"
-                data-case={item.id}
-                data-status={item.statusKey}
-                data-search={`${item.title} ${item.english} ${item.genre} ${item.level} ${item.tags.join(' ')} ${item.compare.dm}`}
-                aria-pressed={index === 0 ? 'true' : 'false'}
-              >
-                <span class={`juben-status ${item.statusKey}`}>{item.status}</span>
-                <strong>{item.title}</strong>
-                <small>{item.english}</small>
-                <span class="juben-case-meta">{item.players}<i></i>{item.duration}<i></i>{item.level}</span>
-                <span class="juben-card-progress"><b data-card-progress={item.id} style="width:0%"></b></span>
-              </button>
-            ))}
+      <div class="juben-facets" id="juben-facets">
+        {caseFacets().map((facet) => (
+          <div class="juben-facet" data-facet={facet.key}>
+            <span class="juben-facet-label">{facet.label}</span>
+            <div class="juben-facet-options">
+              {facet.options.map((option) => (
+                <button type="button" data-facet-key={facet.key} data-facet-value={option.value} aria-pressed="false">
+                  {option.label}<span>{option.count}</span>
+                </button>
+              ))}
+            </div>
           </div>
-          <p class="juben-empty" id="juben-empty" hidden>没有找到对应档案，换个关键词试试。</p>
-        </div>
+        ))}
+      </div>
 
-        <article class="juben-detail" id="juben-detail" data-tone={first.tone}>
+      <div class="juben-shelf" id="juben-shelf">
+        {shelfGroups.map((group) => (
+          <section class="juben-shelf-group" data-shelf={group.key} aria-labelledby={`shelf-${group.key}`}>
+            <header class="juben-shelf-head">
+              <h3 id={`shelf-${group.key}`}>{group.label}</h3>
+              <span class="juben-shelf-count">{group.cases.length}</span>
+              <p>{group.desc}</p>
+            </header>
+            <div class="juben-case-list">
+              {group.cases.map((item) => (
+                <button
+                  class:list={['juben-case-card', { 'is-active': item.id === first.id }]}
+                  type="button"
+                  data-case={item.id}
+                  data-status={item.statusKey}
+                  data-group={groupOfCase(item).key}
+                  data-level={item.level}
+                  data-duration={durationBucketOf(item)}
+                  data-search={`${item.title} ${item.english} ${item.genre} ${item.level} ${item.tags.join(' ')} ${item.compare.dm}`}
+                  aria-pressed={item.id === first.id ? 'true' : 'false'}
+                >
+                  <span class={`juben-status ${item.statusKey}`}>{item.status}</span>
+                  <strong>{item.title}</strong>
+                  <small>{item.english}</small>
+                  <span class="juben-case-meta">{item.players}<i></i>{item.duration}<i></i>{item.level}</span>
+                  <span class="juben-card-progress"><b data-card-progress={item.id} style="width:0%"></b></span>
+                </button>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+      <p class="juben-empty" id="juben-empty" hidden>没有找到对应档案，换个关键词或清空筛选试试。</p>
+    </section>
+
+    <section class="juben-detail-wrap" aria-label="当前剧本">
+      <article class="juben-detail" id="juben-detail" data-tone={first.tone}>
           <header class="juben-detail-head">
             <div>
               <p class="juben-detail-code" id="detail-code">{first.english}</p>
@@ -170,7 +199,6 @@ const deconstructSkillUrl = `${KB_REPO}/tree/${KB_BRANCH}/07_skill存档/juben-d
 
           </details>
         </article>
-      </div>
     </section>
 
     <section class="juben-vault" id="dm-vault" aria-labelledby="vault-title">
@@ -192,30 +220,44 @@ const deconstructSkillUrl = `${KB_REPO}/tree/${KB_BRANCH}/07_skill存档/juben-d
         <div>
           <h2 id="compare-title">跨本对照</h2>
         </div>
-        <p>按流程、线索与主持执行比较两卷。</p>
+        <p>选两到三卷并排比较，列数不随档案总量增长。</p>
       </header>
+      <div class="juben-compare-pickers" aria-label="选择要对比的剧本">
+        {[0, 1, 2].map((slot) => (
+          <label class="juben-compare-picker">
+            <span>对比位 {slot + 1}</span>
+            <select data-compare-slot={slot}>
+              <option value="">— 不选 —</option>
+              {jubenCases.map((item) => (
+                <option value={item.id} selected={item.id === compareDefaults[slot]}>{item.title}</option>
+              ))}
+            </select>
+          </label>
+        ))}
+      </div>
       <div class="juben-compare-filters" aria-label="对比维度">
         <button class="is-active" type="button" data-group="all" aria-pressed="true">全部维度</button>
         <button type="button" data-group="structure" aria-pressed="false">流程与机制</button>
         <button type="button" data-group="clues" aria-pressed="false">线索与真相</button>
         <button type="button" data-group="hosting" aria-pressed="false">主持执行</button>
       </div>
-      <div class="juben-table-wrap">
-        <table>
+      <div class="juben-table-wrap" id="juben-compare-wrap">
+        <table id="juben-compare-table">
           <thead>
-            <tr><th scope="col">维度</th>{jubenCases.map((item) => <th scope="col">{item.title}</th>)}</tr>
+            <tr><th scope="col">维度</th>{jubenCases.map((item) => <th scope="col" data-compare-case={item.id}>{item.title}</th>)}</tr>
           </thead>
           <tbody>
             {comparisonRows.map((row) => (
               <tr data-group={row.group}>
                 <th scope="row">{row.label}{row.hint && <small>{row.hint}</small>}</th>
-                {jubenCases.map((item) => <td><span class="juben-compare-case" aria-hidden="true">{item.title}</span>{item.compare[row.key]}</td>)}
+                {jubenCases.map((item) => <td data-compare-case={item.id}><span class="juben-compare-case" aria-hidden="true">{item.title}</span>{item.compare[row.key]}</td>)}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p class="juben-compare-insight"><span>对照结论</span>各卷的主持重点各有侧重。虚拟游戏练节奏与复盘，窗边的女人练物料和发放，连体村练轮次推进，草台班子练演绎与接梗，北原千夜练证词对时，中枪练人数分支、翻页提示和回合记分。</p>
+      <p class="juben-compare-empty" id="juben-compare-empty" hidden>至少选一卷才能对照。</p>
+      <p class="juben-compare-insight"><span>对照结论</span>各卷的主持重点各有侧重：虚拟游戏练节奏与复盘，窗边的女人练物料和发放，连体村练轮次推进，草台班子练演绎与接梗，北原千夜练证词对时，中枪练人数分支、翻页提示和回合记分。</p>
     </section>
 
     <section class="juben-method" aria-labelledby="method-title">
@@ -714,9 +756,7 @@ const deconstructSkillUrl = `${KB_REPO}/tree/${KB_BRANCH}/07_skill存档/juben-d
   .juben-hero-nav a:hover { color: var(--accent); border-color: var(--accent); }
   #library-title { scroll-margin-top: calc(var(--header-h) + 1rem); }
   .juben-library, .juben-compare, .juben-method { padding-top: 1.35rem; scroll-margin-top: var(--header-h); }
-  .juben-filter-panel { min-width: 0; }
-  .juben-filter-panel > summary, .juben-practice > summary, .juben-reference > summary { min-height: 44px; box-sizing: border-box; padding: .65rem .8rem; cursor: pointer; color: var(--ink); font-size: .88rem; }
-  .juben-filter-panel > summary { width: fit-content; margin-inline-start: auto; color: var(--ink-soft); }
+  .juben-practice > summary, .juben-reference > summary { min-height: 44px; box-sizing: border-box; padding: .65rem .8rem; cursor: pointer; color: var(--ink); font-size: .88rem; }
   .juben-practice, .juben-reference { border: 1px solid var(--line); border-radius: 8px; }
   .juben-practice { margin: 0 var(--juben-inset) var(--juben-inset); }
   .juben-training-checklist { margin-top: .75rem; border-top: 1px solid var(--line); }
@@ -753,9 +793,27 @@ const deconstructSkillUrl = `${KB_REPO}/tree/${KB_BRANCH}/07_skill存档/juben-d
   .juben-filters button:hover, .juben-compare-filters button:hover { color: var(--ink); border-color: var(--line); }
   .juben-filters button.is-active, .juben-compare-filters button.is-active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .juben-filters button span { margin-left: .2rem; opacity: .7; }
-  .juben-workbench { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: clamp(.75rem, 2vw, 1.4rem); align-items: start; }
-  .juben-result { margin: 0 0 .6rem; color: var(--ink-soft); font-size: .68rem; letter-spacing: .08em; }
-  .juben-case-list { display: grid; gap: .8rem; }
+  .juben-shelf { display: grid; gap: 1.6rem; }
+  .juben-shelf-group { display: grid; gap: .7rem; }
+  .juben-shelf-group[hidden] { display: none; }
+  .juben-shelf-head { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: baseline; gap: .55rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
+  .juben-shelf-head h3 { margin: 0; font-family: var(--serif); font-size: 1.05rem; letter-spacing: .04em; }
+  .juben-shelf-count { color: var(--accent); font-size: .68rem; font-variant-numeric: tabular-nums; }
+  .juben-shelf-count::before { content: "· "; }
+  .juben-shelf-head p { margin: 0; color: var(--ink-soft); font-size: .68rem; line-height: 1.5; text-align: right; }
+  .juben-facets { display: grid; gap: .5rem; margin-bottom: 1.4rem; padding: .8rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .juben-facet { display: grid; grid-template-columns: 3rem minmax(0, 1fr); align-items: baseline; gap: .6rem; }
+  .juben-facet-label { color: var(--ink-soft); font-size: .62rem; letter-spacing: .12em; }
+  .juben-facet-options { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .juben-facet-options button { padding: .32rem .7rem; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--ink-soft); font: inherit; font-size: .72rem; cursor: pointer; }
+  .juben-facet-options button:hover { color: var(--ink); border-color: var(--line); }
+  .juben-facet-options button.is-active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .juben-facet-options button span { margin-left: .25rem; opacity: .7; font-variant-numeric: tabular-nums; }
+  .juben-filter-reset { padding: .32rem .7rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink-soft); font: inherit; font-size: .72rem; cursor: pointer; }
+  .juben-filter-reset[hidden] { display: none; }
+  .juben-filter-reset:hover { color: var(--accent); border-color: var(--accent); }
+  .juben-result { margin: 0; color: var(--ink-soft); font-size: .68rem; letter-spacing: .08em; }
+  .juben-case-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .8rem; }
   .juben-case-card { position: relative; display: grid; grid-template-columns: 1fr auto; width: 100%; padding: .85rem; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-2); color: var(--ink); text-align: left; font: inherit; cursor: pointer; transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
   .juben-case-card[hidden] { display: none; }
   .juben-case-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 12px 28px -20px rgba(var(--shadow), .7); }
@@ -856,6 +914,14 @@ const deconstructSkillUrl = `${KB_REPO}/tree/${KB_BRANCH}/07_skill存档/juben-d
   .juben-quiz { margin: 1rem 0 0; padding: 1rem .25rem .35rem; border-top: 1px solid var(--line); }
   .juben-quiz p:not(.juben-kicker) { margin: .55rem 0 .65rem; font-size: .78rem; line-height: 1.75; }
   .juben-compare-filters { margin-bottom: 1rem; }
+  .juben-compare-pickers { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+  .juben-compare-picker { display: grid; gap: .25rem; min-width: 0; flex: 1 1 10rem; }
+  .juben-compare-picker span { color: var(--ink-soft); font-size: .6rem; letter-spacing: .12em; }
+  .juben-compare-picker select { width: 100%; min-height: 2.5rem; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper-2); color: var(--ink); font: inherit; font-size: .78rem; cursor: pointer; }
+  .juben-compare-picker select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .juben-compare-empty { margin: 1rem 0 0; color: var(--ink-soft); font-size: .78rem; }
+  .juben-compare-empty[hidden] { display: none; }
+  .juben-table-wrap [data-compare-case][hidden] { display: none; }
   .juben-table-wrap { overflow-x: auto; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
   .juben-table-wrap table { width: 100%; min-width: 64rem; border-collapse: collapse; }
   .juben-table-wrap th, .juben-table-wrap td { padding: 1rem 1.2rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
@@ -1094,7 +1160,6 @@ const deconstructSkillUrl = `${KB_REPO}/tree/${KB_BRANCH}/07_skill存档/juben-d
   }
 
   @media (max-width: 900px) {
-    .juben-workbench { grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr); }
     .juben-facts { grid-template-columns: repeat(2, 1fr); gap: .5rem 0; }
     .juben-method-grid { grid-template-columns: 13rem 1fr; gap: 2rem; }
   }
@@ -1103,11 +1168,11 @@ const deconstructSkillUrl = `${KB_REPO}/tree/${KB_BRANCH}/07_skill存档/juben-d
     .juben-section-head { align-items: flex-start; flex-direction: column; gap: .5rem; }
     .juben-section-head > p { text-align: left; }
     .juben-library-head { flex-direction: row; flex-wrap: wrap; align-items: center; }
-    .juben-filter-panel[open] { flex-basis: 100%; }
-    .juben-filter-panel[open] > summary { margin-inline-start: 0; }
     .juben-tools { align-items: stretch; flex-direction: column; }
     .juben-search { width: 100%; }
-    .juben-workbench { grid-template-columns: 1fr; }
+    .juben-facet { grid-template-columns: 1fr; gap: .3rem; }
+    .juben-shelf-head { grid-template-columns: auto auto; }
+    .juben-shelf-head p { grid-column: 1 / -1; text-align: left; }
     .juben-case-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .juben-case-card { padding: .65rem .6rem; }
     .juben-case-card strong { grid-column: 1 / -1; font-size: 1rem; }
@@ -1167,14 +1232,17 @@ const deconstructSkillUrl = `${KB_REPO}/tree/${KB_BRANCH}/07_skill存档/juben-d
     const cases = JSON.parse(dataNode.textContent || '[]');
     const byId = new Map(cases.map((item) => [item.id, item]));
     const cards = [...document.querySelectorAll('[data-case]')];
-    const filterButtons = [...document.querySelectorAll('[data-filter]')];
+    const facetButtons = [...document.querySelectorAll('[data-facet-key]')];
+    const resetButton = document.getElementById('juben-filter-reset');
+    const shelfGroups = [...document.querySelectorAll('[data-shelf]')];
     const groupButtons = [...document.querySelectorAll('.juben-compare-filters [data-group]')];
     const search = document.getElementById('juben-search');
     const empty = document.getElementById('juben-empty');
     const result = document.getElementById('juben-result');
     const detail = document.getElementById('juben-detail');
     const moduleList = document.getElementById('module-list');
-    let activeFilter = 'all';
+    // 多维筛选：每个维度独立记录选中值，组内互斥、组间取交集。
+    const activeFacets = new Map();
     let quizIndex = 0;
     let selectedMissionSlug = '';
     const selfCheckState = new Map();
@@ -1623,29 +1691,49 @@ const deconstructSkillUrl = `${KB_REPO}/tree/${KB_BRANCH}/07_skill存档/juben-d
       const query = (search.value || '').trim().toLocaleLowerCase('zh-CN');
       let shown = 0;
       for (const card of cards) {
-        const matchesStatus = activeFilter === 'all' || card.dataset.status === activeFilter;
         const matchesQuery = !query || (card.dataset.search || '').toLocaleLowerCase('zh-CN').includes(query);
-        const visible = matchesStatus && matchesQuery;
+        // 组间取交集：每个已选维度都要命中，维度内由按钮互斥保证只会有一个值。
+        const matchesFacets = [...activeFacets].every(([key, value]) => card.dataset[key] === value);
+        const visible = matchesQuery && matchesFacets;
         card.hidden = !visible;
         if (visible) shown += 1;
       }
+      // 筛掉全部卡片的分组整组隐藏，避免留下一排空标题。
+      for (const group of shelfGroups) {
+        group.hidden = ![...group.querySelectorAll('[data-case]')].some((card) => !card.hidden);
+      }
       empty.hidden = shown > 0;
-      result.textContent = `${shown} / ${cases.length} 卷档案`;
+      result.textContent = shown === cases.length ? `${cases.length} 卷档案` : `${shown} / ${cases.length} 卷档案`;
+      if (resetButton) resetButton.hidden = !query && activeFacets.size === 0;
     }
 
     cards.forEach((card) => card.addEventListener('click', () => {
       userPicked = true; // 用户自己挑了卷：别再自动跳回「上次」
       selectCase(card.dataset.case);
     }));
-    filterButtons.forEach((button) => button.addEventListener('click', () => {
-      activeFilter = button.dataset.filter;
-      filterButtons.forEach((item) => {
-        const active = item === button;
+    facetButtons.forEach((button) => button.addEventListener('click', () => {
+      const key = button.dataset.facetKey;
+      const value = button.dataset.facetValue;
+      // 再点一次已选中的按钮即取消该维度，行为与常见筛选器一致。
+      if (activeFacets.get(key) === value) activeFacets.delete(key);
+      else activeFacets.set(key, value);
+      facetButtons.forEach((item) => {
+        if (item.dataset.facetKey !== key) return;
+        const active = activeFacets.get(key) === item.dataset.facetValue;
         item.classList.toggle('is-active', active);
         item.setAttribute('aria-pressed', String(active));
       });
       applyCaseFilter();
     }));
+    resetButton?.addEventListener('click', () => {
+      activeFacets.clear();
+      search.value = '';
+      facetButtons.forEach((item) => {
+        item.classList.remove('is-active');
+        item.setAttribute('aria-pressed', 'false');
+      });
+      applyCaseFilter();
+    });
     search.addEventListener('input', applyCaseFilter);
 
     groupButtons.forEach((button) => button.addEventListener('click', () => {
@@ -1659,6 +1747,22 @@ const deconstructSkillUrl = `${KB_REPO}/tree/${KB_BRANCH}/07_skill存档/juben-d
         row.hidden = group !== 'all' && row.dataset.group !== group;
       });
     }));
+
+    // 选本对比：列数恒定封顶，只渲染选中的那几卷，与档案总量脱钩。
+    const comparePickers = [...document.querySelectorAll('[data-compare-slot]')];
+    const compareEmpty = document.getElementById('juben-compare-empty');
+    const compareWrap = document.getElementById('juben-compare-wrap');
+    function applyCompareSelection() {
+      const picked = new Set(comparePickers.map((picker) => picker.value).filter(Boolean));
+      // 同一卷被两个对比位选中时去重，表格里只出现一次。
+      document.querySelectorAll('#juben-compare-table [data-compare-case]').forEach((cell) => {
+        cell.hidden = !picked.has(cell.dataset.compareCase);
+      });
+      if (compareEmpty) compareEmpty.hidden = picked.size > 0;
+      if (compareWrap) compareWrap.hidden = picked.size === 0;
+    }
+    comparePickers.forEach((picker) => picker.addEventListener('change', applyCompareSelection));
+    applyCompareSelection();
 
     document.getElementById('next-question').addEventListener('click', () => {
       const item = byId.get(selected);
