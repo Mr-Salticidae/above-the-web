@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-05",
+  "headline": "FLUX 3.1 Image 上线，Qwen4 开源模型登顶 Hugging Face",
+  "items": [
+    {
+      "title": "Black Forest Labs 发布 FLUX 3.1 Image",
+      "summary": "Black Forest Labs 推出 FLUX 3.1 Image，可在 3 秒内生成或编辑 100 万像素图像，最高支持 1600 万像素且耗时不超过 15 秒。API 调用起价为每张 100 万像素 1.5 美分，并支持使用蒙版进行局部编辑以保持人物一致性。对 AI 图像创作者而言，这意味着更高效率的迭代和更低的批量生产成本。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/black-forest-labs-launches-flux-3-1-image-with-three-second-1-megapixel-edits-starting-at-0-015",
+      "featured": true
+    },
+    {
+      "title": "阿里开源 Qwen4-35B-A3B 多模态模型",
+      "summary": "阿里发布开源语言模型 Qwen4-35B-A3B，总参数 350 亿但仅激活 30 亿，具备图像处理能力。据 Artificial Analysis 数据，它是目前 1500 亿参数以下表现最好的模型，单次任务成本约 0.55 美元，较前代降低约 6 倍。权重已支持在 Ollama、vLLM 等框架本地运行，适合需要低成本部署多模态能力的创作者。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/alibabas-new-open-qwen-model-runs-tasks-for-0-55-roughly-6x-cheaper-than-its-predecessor",
+      "featured": true
+    },
+    {
+      "title": "Qwen3.8-27B 成为 Hugging Face 最受欢迎模型",
+      "summary": "Hugging Face 秋季报告显示，平台点赞数前五的模型中有三个来自中国，其中阿里的 Qwen3.8-27B 位列第一。报告同时指出，开源模型在基准测试上仍落后闭源对手两到五个月；此外，9 月平台新增仓库中七分之一由编程 Agent 创建。开源生态的活跃度正在直接影响创作者可获取的工具质量。",
+      "category": "行业",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/alibabas-qwen3-8-27b-becomes-hugging-faces-most-liked-model",
+      "featured": false
+    },
+    {
+      "title": "AI 视频工具已能基于真实素材重构视角",
+      "summary": "The Verge 报道，当前的 AI 视频工具已能以真实拍摄素材为锚点，生成包含虚构摄像机角度的画面，使真假内容更难区分。这项技术让创作者可以用少量实拍素材延展出更多机位和运镜可能。但也意味着观众对视频真实性的信任门槛正在进一步提高。",
+      "category": "研究",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat",
+      "featured": false
+    },
+    {
+      "title": "Claude Code 新增实验性 JavaScript 编排模式",
+      "summary": "Anthropic 为 Claude Code 引入一项实验性功能，允许开发者使用 JavaScript 来编排工具调用流程。这为习惯用代码控制工作流的开发者提供了更灵活的操作方式。对于围绕 Claude 构建自动化创作管线的用户来说，自定义空间进一步扩大。",
+      "category": "工具",
+      "source": "InfoQ",
+      "url": "https://www.infoq.cn/article/HUdVL13figaTiIIyb0Nh",
+      "featured": false
+    },
+    {
+      "title": "Gemini API 支持对话中途更新指令与工具",
+      "summary": "Google 宣布 Gemini API 现支持在对话过程中动态修改系统指令和可用工具，同时保留已有的 prompt cache。这一机制让多步骤创作流程无需重新初始化上下文即可切换任务模式。对开发 AI 写作或生图应用的创作者来说，交互逻辑可以更轻量。",
+      "category": "工具",
+      "source": "Google",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates",
+      "featured": false
+    },
+    {
+      "title": "前研究员揭秘 OpenAI 与 Anthropic 底层架构",
+      "summary": "InfoQ 刊载了一篇前核心研究员的长文，披露 OpenAI 和 Anthropic 的底层架构与 Kimi 相近，且后训练阶段主要依赖约 30 人的团队手动修补。文章提供了关于头部大模型训练流程的一手技术细节。对于关注模型能力边界的 AIGC 创作者，这有助于理解当前模型行为背后的工程现实。",
+      "category": "研究",
+      "source": "InfoQ",
+      "url": "https://www.infoq.cn/article/lohZSy8mWjkDdF4NXeUr",
+      "featured": false
+    }
+  ]
+}
