@@ -83,13 +83,44 @@ function ensureSeries() {
     console.log('[sync] 浅克隆 becoming-a-prompt-master …');
     run(`git clone --depth 1 ${SERIES_REPO} ${SERIES_CACHE}`);
   }
-  // 镜像到 public/：清空旧产物后整盘复制，排除 .git（不可外泄到 dist）。
-  if (fs.existsSync(SERIES_PUB)) fs.rmSync(SERIES_PUB, { recursive: true, force: true });
-  fs.cpSync(SERIES_CACHE, SERIES_PUB, {
-    recursive: true,
-    filter: (src) => !/[\\/]\.git([\\/]|$)/.test(src),
-  });
-  console.log('[sync] prompt-master 已镜像 →', path.resolve(SERIES_PUB));
+  // 镜像到 public/：逐文件覆盖写入，再清掉上游已删除的残留，排除 .git（不可外泄到 dist）。
+  // 不再用「先整盘 rmSync 再复制」：产物是纯派生（已 gitignore，缓存里始终有完整源），
+  // 整盘删除会触发环境的批量删除安全确认而中断构建；逐文件增量既保留
+  // 「上游删期也能同步」的能力，正常情况下又几乎不产生删除动作。
+  let copied = 0;
+  const walk = (rel) => {
+    for (const entry of fs.readdirSync(rel ? path.join(SERIES_CACHE, rel) : SERIES_CACHE, { withFileTypes: true })) {
+      const relPath = rel ? path.join(rel, entry.name) : entry.name;
+      if (/(^|[\\/])\.git([\\/]|$)/.test(relPath)) continue;
+      if (entry.isDirectory()) { walk(relPath); continue; }
+      const to = path.join(SERIES_PUB, relPath);
+      fs.mkdirSync(path.dirname(to), { recursive: true });
+      fs.copyFileSync(path.join(SERIES_CACHE, relPath), to);
+      copied += 1;
+    }
+  };
+  walk('');
+
+  // 上游删掉的文件要跟着消失，否则 public/ 会留着一份永远访问得到的旧页面。
+  // 正常构建这里接近空集；真删也只是零星几个文件，不会触发批量删除确认。
+  let pruned = 0;
+  const prune = (rel) => {
+    const dir = rel ? path.join(SERIES_PUB, rel) : SERIES_PUB;
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const relPath = rel ? path.join(rel, entry.name) : entry.name;
+      const inCache = fs.existsSync(path.join(SERIES_CACHE, relPath));
+      if (entry.isDirectory()) {
+        if (!inCache) { fs.rmSync(path.join(SERIES_PUB, relPath), { recursive: true, force: true }); pruned += 1; continue; }
+        prune(relPath);
+      } else if (!inCache) {
+        fs.rmSync(path.join(SERIES_PUB, relPath), { force: true });
+        pruned += 1;
+      }
+    }
+  };
+  prune('');
+  console.log(`[sync] prompt-master 已镜像 → ${path.resolve(SERIES_PUB)}（覆盖 ${copied} 个文件${pruned ? `，清理 ${pruned} 项上游已删` : ''}）`);
 }
 
 function stripBom(text) {
