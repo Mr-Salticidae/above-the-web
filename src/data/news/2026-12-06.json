@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-06",
+  "headline": "YouTube 切断全 AI 音乐订阅分成，Minimax M4 支持图文生成",
+  "items": [
+    {
+      "title": "YouTube 将全 AI 生成歌曲排除出订阅分成",
+      "summary": "YouTube 宣布今后不再将完全由 AI 生成的歌曲纳入音乐订阅分成池，把更多收入留给人类创作者。平台同时上线了声音模仿检测工具，帮助参与计划的艺术家识别 AI 翻唱。对 AI 音乐创作者而言，依靠 YouTube 订阅分成的变现路径正在收窄。",
+      "category": "行业",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/youtube-cuts-fully-ai-songs-from-music-subscription-payouts-and-adds-voice-mimicry-detection-for-artists",
+      "featured": true
+    },
+    {
+      "title": "Minimax 发布 M4 模型，支持文本与图像生成",
+      "summary": "Minimax 发布了新模型 M4，支持文本和图像生成任务，在基准测试中与 Kimi K3.1 Pro 持平，且单次任务成本不到后者一半。该模型可在华为芯片上运行。对于需要兼顾图文输出的国内创作者，M4 提供了一个更低成本的选项。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/minimax-m4-ties-kimi-k3-1-pro-as-the-top-open-chinese-ai-model-while-cutting-task-costs-by-more-than-half",
+      "featured": true
+    },
+    {
+      "title": "Disney 新片被指大量使用 AI 生成画面",
+      "summary": "Disney World 推出的电影《Holiday Ever After》遭到观众和媒体质疑，被指画面呈现明显的 AI 生成痕迹。Creative Bloq 评论称难以理解 Disney 为何允许此类制作水准上线。这反映出主流影视项目中 AI 辅助制作的边界仍在接受市场审视。",
+      "category": "行业",
+      "source": "Creative Bloq",
+      "url": "https://www.creativebloq.com/news/festive-disney-world-movie-faces-ai-slop-accusations",
+      "featured": false
+    },
+    {
+      "title": "AI 普及反向带动手写体字体需求增长",
+      "summary": "Monotype 设计师 Jordan Bell 指出，随着 AI 生成内容趋于同质化，市场对带有「人类不完美感」的手写体字体需求正在上升。这一趋势表明，AI 创作的规模化反而让部分传统设计元素重新获得商业价值。字体设计者和排版工作者可关注这一审美转向。",
+      "category": "行业",
+      "source": "Creative Bloq",
+      "url": "https://www.creativebloq.com/features/how-ai-sparked-an-unlikely-resurgence-of-handwriting-fonts",
+      "featured": false
+    },
+    {
+      "title": "Freehand：让大模型自主管理 Bash 与记忆",
+      "summary": "开源框架 Freehand 为语言模型提供 Bash shell 并让其自行管理记忆，在与 OpenAI、Anthropic、Google 主力模型的测试中，11 项对比均优于开发者自建流程，平均任务成本约降低一半。值得注意的是，较小模型在配合固定指令时表现更好。这对搭建 AI 创作工作流的开发者具有参考意义。",
+      "category": "工具",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/the-bitter-lesson-lesson-now-applies-to-the-software-that-runs-ai-agents",
+      "featured": false
+    },
+    {
+      "title": "OpenAI 与 Anthropic 确认未发布模型发现加密漏洞",
+      "summary": "两家公司发表联合声明，首次确认其尚未发布的模型在互联网加密体系中发现了漏洞，并计划于 2027 年中前将自身系统迁移至 NIST 后量子标准。具体受影响的算法未公开。此事虽不直接涉及创作工具，但可能影响创作者使用的云端服务安全策略。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/openai-and-anthropic-confirm-unreleased-ai-models-found-weak-spots-in-internet-encryption-prompting-a-mid-2027-upgrade",
+      "featured": false
+    },
+    {
+      "title": "中国开发者转向蒸馏 Gemini 4 系列模型",
+      "summary": "据 The Information 报道，由于 OpenAI 和 Anthropic 收紧了最新模型的安全限制，中国 AI 开发者正越来越多地针对 Google 的 Gemini 4 Carbon 和 Gemini 4 Neon 进行蒸馏。这意味着国内基于开源或半开源模型二次开发的创作工具，未来可能更多依赖 Gemini 系能力。",
+      "category": "行业",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/chinese-ai-developers-target-googles-gemini-4-for-distillation-after-anthropic-and-openai-lock-down-their-models",
+      "featured": false
+    }
+  ]
+}
