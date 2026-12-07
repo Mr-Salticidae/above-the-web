@@ -32,6 +32,7 @@ const SLUG_LEDGER = {
   'kitahara-chiya': ['courtroom-flow', 'evidence-release', 'timeline-review', 'closing-rehearsal'],
   zhongqiang: ['seven-panel-check', 'theater-rehearsal', 'board-check', 'closing-order'],
   'just-sleeping-together': ['flow-one-line', 'role-matching', 'prop-and-money', 'ending-branch'],
+  'hurry-up-and-divorce': ['cast-and-flow', 'wedding-ledger', 'dual-deck-cues', 'court-and-debrief'],
   'martinez-museum': ['identity-dictionary', 'world-switch', 'mechanism-triad', 'truth-layers'],
 };
 
