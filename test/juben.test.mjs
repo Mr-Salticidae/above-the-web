@@ -34,6 +34,7 @@ const SLUG_LEDGER = {
   'just-sleeping-together': ['flow-one-line', 'role-matching', 'prop-and-money', 'ending-branch'],
   'hurry-up-and-divorce': ['cast-and-flow', 'wedding-ledger', 'dual-deck-cues', 'court-and-debrief'],
   'martinez-museum': ['identity-dictionary', 'world-switch', 'mechanism-triad', 'truth-layers'],
+  'folk-horror-village': ['hosting-sheet', 'clue-release', 'host-rehearsal', 'debrief'],
 };
 
 test('模块 slug 是稳定 ID：格式合法、卷内唯一、与台账一致', () => {

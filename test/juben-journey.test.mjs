@@ -69,6 +69,12 @@ const EXPECTED_DOC_IDS = {
     '07_归纳卡片',
     '00_开本速查卡',
   ],
+  'folk-horror-village': [
+    '10_过本单',
+    '04_线索总表/线索与发放',
+    '00_开本速查卡',
+    '00_DM主持学习手册',
+  ],
 };
 
 const manifestFor = (item, docs = EXPECTED_DOC_IDS[item.id]) => ({
