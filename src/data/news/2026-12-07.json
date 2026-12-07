@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-07",
+  "headline": "YouTube 上线声音相似度检测，讯飞 TTS 与 Vercel 看板更新",
+  "items": [
+    {
+      "title": "YouTube 上线声音相似度检测工具",
+      "summary": "继将全 AI 生成音乐排除出订阅分成后，YouTube 推出新的声音相似度检测工具，用于标记盗用艺术家声音的 AI 模仿内容。此前该功能仅用于视频画面识别。对使用 AI 翻唱或声音克隆的音乐创作者而言，平台合规门槛正在进一步收紧。",
+      "category": "工具",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051064/youtube-demonetizing-ai-music",
+      "featured": true
+    },
+    {
+      "title": "讯飞 TTS 模型升级，改善合成语音机械感",
+      "summary": "InfoQ 报道了科大讯飞在 TTS（文本转语音）技术上的最新进展，重点在于降低合成语音中的「AI 味」。这对需要高质量旁白和配音的音视频创作者是一个值得关注的底层能力迭代。",
+      "category": "模型",
+      "source": "InfoQ",
+      "url": "https://www.infoq.cn/article/GiFVJYtamrq1oowvsNA1",
+      "featured": false
+    },
+    {
+      "title": "Vercel 推出人机协同任务调度实验性看板",
+      "summary": "Vercel 发布了一个实验性看板功能，旨在实现人类开发者与代码智能体之间的协同任务调度。对于日常使用 AI 辅助编程的创作者来说，这提供了一种更结构化的工作流管理方式。",
+      "category": "工具",
+      "source": "InfoQ",
+      "url": "https://www.infoq.cn/article/XmvfSmNkTp214EKmZA4g",
+      "featured": false
+    },
+    {
+      "title": "Pangram CEO 承认其 AI 检测工具并非绝对可靠",
+      "summary": "AI 检测初创公司 Pangram 的 CEO Max Spero 公开表示，不应将其产品视为绝对准确。公司内部测试显示，该工具在处理人机混合写作时分类准确率仅为 65%。鉴于大多数创作者的实际工作方式正是人机协作，这一数据提醒用户谨慎对待 AI 检测结论。",
+      "category": "行业",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible",
+      "featured": false
+    },
+    {
+      "title": "Vibe-coding 应用 Anything 关停 AI 构建器",
+      "summary": "曾达到 1 亿美元估值的 Vibe-coding 初创公司 Anything 宣布关闭其 AI 应用构建服务，并建议现有客户迁移至 Replit。这为依赖自然语言直接生成应用的开发模式提供了一个现实的商业案例参考。",
+      "category": "行业",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation",
+      "featured": false
+    },
+    {
+      "title": "斯坦福研究：不同大模型可能共享知识空间",
+      "summary": "斯坦福研究人员在无需重新训练的情况下，通过简单的数学变换实现了 8 个系列、12 个语言模型之间的内部信号转移，使一个模型能读取另一个模型存储的事实。该发现支持了不同模型可能在底层共享通用知识空间的假设。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/ai-models-may-be-building-platos-vision-of-one-shared-factual-world",
+      "featured": false
+    }
+  ]
+}
