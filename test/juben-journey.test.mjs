@@ -75,6 +75,12 @@ const EXPECTED_DOC_IDS = {
     '00_开本速查卡',
     '00_DM主持学习手册',
   ],
+  'bitter-moon': [
+    '00_开本速查卡',
+    '10_过本单',
+    '08_上帝视角时间线_DM复盘底稿',
+    '07_归纳卡片',
+  ],
 };
 
 const manifestFor = (item, docs = EXPECTED_DOC_IDS[item.id]) => ({
