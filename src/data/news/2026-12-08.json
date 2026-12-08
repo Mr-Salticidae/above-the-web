@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-08",
+  "headline": "Suno 推新标签重定义 AI 音乐，Tidal 清理近三千万首无人听的 AI 歌曲",
+  "items": [
+    {
+      "title": "Suno 推出新标签，重新界定 AI 生成音乐",
+      "summary": "Suno 发布新的内容标签，用于重新定义什么算作 AI 生成的音乐。该标签并不表示创作过程中没有或极少使用 AI。对音乐创作者而言，这意味着平台正在细化 AI 参与度的标注方式，而非简单的一刀切。",
+      "category": "行业",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label",
+      "featured": true
+    },
+    {
+      "title": "Tidal 将下架 2900 万首 AI 生成歌曲",
+      "summary": "流媒体平台 Tidal 宣布清理约 2900 万首 AI 生成的歌曲。数据显示，目前每天约有 8.5 万首 AI 歌曲上传至该平台，其中 96% 从未被播放过。这对试图用 AI 批量铺量获取版税的投机行为是一次直接打击。",
+      "category": "行业",
+      "source": "Ars Technica",
+      "url": "https://arstechnica.com/gadgets/2026/12/tidal-is-kicking-ai-music-off-its-streaming-service",
+      "featured": true
+    },
+    {
+      "title": "Cohere 开源 Transcribe 2 语音识别模型",
+      "summary": "Cohere 发布了开源权重模型 Transcribe 2 及轻量版 Transcribe 2 Nano，在自动语音识别基准测试中取得领先成绩。模型包含适合听写场景的语音清理模式。音频与视频创作者可以将其作为本地化语音转写的备选方案。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/coheres-transcribe-2-tops-open-weight-speech-recognition-benchmarks",
+      "featured": false
+    },
+    {
+      "title": "RMIT 大学开发 Sans AI 字体干扰爬虫抓取",
+      "summary": "澳大利亚 RMIT 大学开发了名为 Sans AI 的字体，通过 Chrome 扩展随机替换字母底层代码，使网页文本对人类正常可读，但 AI 爬虫抓取后变为乱码。该工具无法保护截图中的文字。对于希望防止作品被未经授权抓取的图文创作者，这提供了一种前端防护思路。",
+      "category": "工具",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/sans-ai-font-turns-scraped-web-text-into-gibberish-for-ai-bots",
+      "featured": false
+    },
+    {
+      "title": "新加坡一男子因分享 AI 生成鳄鱼图片入狱",
+      "summary": "一名男子在新加坡因使用 AI 生成一张咸水鳄在公共水域游泳的图片并分享，被判处五周监禁。这一判例提示创作者，在特定司法管辖区，发布逼真的 AI 生成图像可能面临实质性的法律风险。",
+      "category": "政策",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2026/12/07/man-is-jailed-for-five-weeks-for-sharing-ai-generated-photo-of-crocodile",
+      "featured": false
+    },
+    {
+      "title": "Paradox 承认《十字军之王 3》使用 AI 辅助写作",
+      "summary": "在玩家察觉文本异常并提出质疑后，游戏开发商 Paradox 承认在《十字军之王 3》中使用了 AI 辅助写作。此事也暴露出 Steam 现行的 AI 披露规则存在不足。对从事游戏叙事和文本创作的从业者来说，这是一个关于透明度的反面案例。",
+      "category": "行业",
+      "source": "Ars Technica",
+      "url": "https://arstechnica.com/ai/2026/12/crusader-kings-3-director-admits-undisclosed-ai-use-led-to-low-quality-writing",
+      "featured": false
+    },
+    {
+      "title": "可口可乐今年圣诞广告未再使用 AI 生成画面",
+      "summary": "继去年 AI 生成的圣诞广告引发争议后，可口可乐在今年的营销中调整了策略，似乎放弃了使用 AI 生成素材。这表明主流品牌在面对公众情绪时，正在重新评估 AI 视觉内容的投放边界。",
+      "category": "行业",
+      "source": "Creative Bloq",
+      "url": "https://www.creativebloq.com/news/looks-like-coca-cola-really-doesnt-want-another-ai-christmas-ad-controversy",
+      "featured": false
+    }
+  ]
+}
