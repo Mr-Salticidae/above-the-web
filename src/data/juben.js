@@ -796,7 +796,7 @@ export const jubenCases = [
     statusKey: 'ready',
     players: '6 人（2 女 4 男）+ DM',
     duration: '中长本（两轮庭审 + 多证人演绎）',
-    genre: '法庭辩论 · 推理还原',
+    genre: '硬核推理',
     level: '进阶',
     tone: 'slate',
     intro: '从一场法庭审判进入：先在控辩交锋里练习举证与质证，再把零散案件串成一条完整的因果线。',
