@@ -63,10 +63,11 @@ function runDecision(reference) {
 
 function renderRunDecision(decision) {
   if (!decision) return '';
-  const controls = (decision.inputs || []).filter((key) => Object.hasOwn(runChoices, key)).map((key) => {
-    const [label, options] = runChoices[key];
-    return `<label>${label}<select data-run-choice="${key}"><option value="">请选择</option>${Object.entries(options)
-      .map(([value, text]) => `<option value="${value}">${text}</option>`).join('')}</select></label>`;
+  const catalog = { ...runChoices, ...(decision.choices && typeof decision.choices === 'object' ? decision.choices : {}) };
+  const controls = (decision.inputs || []).filter((key) => Object.hasOwn(catalog, key)).map((key) => {
+    const [label, options] = catalog[key];
+    return `<label>${escapeHtml(label)}<select data-run-choice="${escapeHtml(key)}"><option value="">请选择</option>${Object.entries(options)
+      .map(([value, text]) => `<option value="${escapeHtml(value)}">${escapeHtml(text)}</option>`).join('')}</select></label>`;
   });
   const notes = (decision.notes || []).map(([keys, text]) => `<p data-run-branch="${escapeHtml(keys)}" hidden>${highlightRunbookText(text)}</p>`);
   return controls.length || notes.length ? `<aside class="md-run-decision" aria-label="本场判定">${controls.join('')}<div aria-live="polite">${notes.join('')}</div></aside>` : '';
@@ -257,14 +258,21 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
   const opener = entry.querySelector('[data-run-open]');
   const clocks = steps.map((step) => ({ left: Number(step.dataset.minutes) * 60_000, end: 0, announced: false }));
   const key = `atw-juben-${entry.dataset.runCase}-run-v1`;
-  const choices = { edition: '', verdict: '', ending: '' };
   const choiceInputs = [...dialog.querySelectorAll('[data-run-choice]')];
+  const choiceOptions = new Map();
+  for (const input of choiceInputs) {
+    const name = input.dataset.runChoice;
+    if (!choiceOptions.has(name)) choiceOptions.set(name, new Set([...input.options].map((option) => option.value).filter(Boolean)));
+  }
+  const choices = Object.fromEntries([...Object.keys(runChoices), ...choiceOptions.keys()].map((name) => [name, '']));
   const branchNotes = [...dialog.querySelectorAll('[data-run-branch]')];
   let index = 0;
   try {
     const saved = JSON.parse(localStorage.getItem(key));
-    for (const [name, [, options]] of Object.entries(runChoices)) {
-      if (Object.hasOwn(options, saved?.choices?.[name])) choices[name] = saved.choices[name];
+    for (const name of Object.keys(choices)) {
+      const value = saved?.choices?.[name];
+      const valid = choiceOptions.has(name) ? choiceOptions.get(name).has(value) : Object.hasOwn(runChoices[name]?.[1] || {}, value);
+      if (valid) choices[name] = value;
     }
     if (Array.isArray(saved?.clocks) && saved.clocks.length === clocks.length) {
       saved.clocks.forEach((clock, i) => {

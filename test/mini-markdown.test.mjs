@@ -124,6 +124,17 @@ test('BGM 位于步骤外，线索录音在对应步骤内', () => {
   assert.match(html, /src="data:audio\/mpeg;base64,SUQz"/);
 });
 
+test('带本可在步骤里自定义分支选项，选项与台词按分支隐藏且转义', () => {
+  const reference = JSON.stringify({ decision: { inputs: ['claim'], choices: { claim: ['是否索赔 <x>', { no: '无人', yes: '有人' }] }, scenes: ['claim=yes'], notes: [['claim=no', '每人奖 1']] } });
+  const scene = JSON.stringify([['开庭', [['DM 念 · 法官', '开庭']]]]);
+  const row = ['院长|5|还有人追究吗？|收选择|私账|账清', scene, reference].join('|');
+  const html = renderMarkdown(['```dm-runbook', row, '```'].join('\n'), { whiteboardImages: true });
+  assert.match(html, /是否索赔 &lt;x&gt;<select data-run-choice="claim">/);
+  assert.match(html, /<option value="yes">有人<\/option>/);
+  assert.match(html, /data-run-branch="claim=no" hidden>每人奖/);
+  assert.match(html, /md-run-scene" data-run-branch="claim=yes" hidden/);
+});
+
 test('GFM 表格渲染成真正的 table，而不是一行管道横杠', () => {
   const html = renderMarkdown(
     ['| 文件 | 用途 |', '| --- | --- |', '| 00_对外学习包/ | 可直接转发 |', '| 07_归纳卡片.md | 五维归纳 |'].join('\n'),
