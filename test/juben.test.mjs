@@ -36,6 +36,7 @@ const SLUG_LEDGER = {
   'martinez-museum': ['identity-dictionary', 'world-switch', 'mechanism-triad', 'truth-layers'],
   'folk-horror-village': ['hosting-sheet', 'clue-release', 'host-rehearsal', 'debrief'],
   'bitter-moon': ['cast-and-dual-track', 'flow-with-switch', 'emotion-layers', 'three-questions'],
+  'yamayuri-winter-night': ['two-phase-skeleton', 'court-rule-drill', 'witness-rehearsal', 'clue-release-map'],
 };
 
 test('模块 slug 是稳定 ID：格式合法、卷内唯一、与台账一致', () => {

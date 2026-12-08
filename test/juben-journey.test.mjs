@@ -81,6 +81,12 @@ const EXPECTED_DOC_IDS = {
     '08_上帝视角时间线_DM复盘底稿',
     '07_归纳卡片',
   ],
+  'yamayuri-winter-night': [
+    '00_学习路径笔记',
+    '00_DM主持学习手册',
+    '00_开本速查卡',
+    '00_开本速查卡',
+  ],
 };
 
 const manifestFor = (item, docs = EXPECTED_DOC_IDS[item.id]) => ({
