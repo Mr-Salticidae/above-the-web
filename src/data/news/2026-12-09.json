@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-09",
+  "headline": "Nano Banana 3 支持图层与透明通道，Canva 上线 AI Agent Cora",
+  "items": [
+    {
+      "title": "Nano Banana 3 发布：支持图层拆分与透明通道",
+      "summary": "Google 发布图像模型 Nano Banana 3，可将生成图像拆分为最多六个图层并导出可编辑的 SVG 文件，同时原生支持透明通道和最高 8K 分辨率。该模型已在全球范围内的 Google 服务以及 Adobe Firefly、Figma Weave 等工具中上线，价格不变。对图像创作者而言，这意味着 AI 出图后可以直接进入分层编辑流程，减少在 Photoshop 等软件中的二次处理成本。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/google-takes-aim-at-photoshop-with-its-new-nano-banana-3-image-model",
+      "featured": true
+    },
+    {
+      "title": "Canva 推出 AI Agent Cora，支持跨格式设计",
+      "summary": "Canva 发布名为 Cora 的 AI Agent，能够调用其创意套件生成演示文稿、文档、表格、网站、社交媒体帖子和视频等内容。Cora 被定位为对平台格式和工具有更深理解的创作助手，可在整个 Canva 生态内执行设计任务。这是 Canva 在增长放缓背景下的一次产品升级，为依赖该平台的设计师提供了更自动化的工作流选项。",
+      "category": "工具",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch",
+      "featured": true
+    },
+    {
+      "title": "Anthropic 禁止使用 Claude 进行密码学研究",
+      "summary": "Anthropic 更新了使用政策，明确禁止用户利用 Claude 开发或改进破解加密算法的方法。此举源于近期其 AI 模型在互联网通用加密体系中发现了漏洞。虽然 Anthropic 内部数学家表示借助 Claude 在数论证明上取得了进展，但新设的安全护栏也可能误拦部分基础数学研究。对于习惯用大语言模型辅助技术写作的开发者，需注意相关提示词可能触发新的过滤机制。",
+      "category": "政策",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+      "featured": false
+    },
+    {
+      "title": "纽约时报起诉 SpaceX，指控 Grok 侵权训练",
+      "summary": "纽约时报向旧金山联邦法院提起诉讼，指控 SpaceX 未经授权使用其新闻文章训练并运行 AI 聊天机器人 Grok。诉状称 Grok 在输出中直接复述或高度模仿了受版权保护的内容，纽约时报要求销毁所有基于其文章训练的 Grok 模型。这是继 OpenAI、Microsoft 和 Perplexity 之后，纽约时报发起的又一起针对 AI 公司的版权诉讼，进一步收紧了文本类 AIGC 训练数据的合规边界。",
+      "category": "行业",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright",
+      "featured": false
+    },
+    {
+      "title": "Niantic Spatial 发布 Vega，照片快速转 3D 地图",
+      "summary": "由 Niantic（Pokémon Go 开发商）分拆出的公司 Niantic Spatial 发布了 AI 模型 Vega，能够将照片和传感器数据转化为高精度的真实世界 3D 地图，速度显著快于现有方案。该模型旨在帮助机器更好地理解物理空间。对从事环境概念设计或需要快速构建 3D 场景参考的视觉创作者来说，这类工具可以缩短从实景素材到三维资产的前期准备时间。",
+      "category": "模型",
+      "source": "MIT Technology Review",
+      "url": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world",
+      "featured": false
+    },
+    {
+      "title": "Roblox 将 AI 游戏创作工具 Build 引入美国市场",
+      "summary": "Roblox 宣布将其 AI 游戏创作工具 Build 正式推向美国市场。据官方数据，Build 此前已被超过 130 万玩家使用，累计生成了逾 30 万个游戏。该工具允许用户通过自然语言交互来搭建游戏内容。这标志着 UGC 游戏平台正在将 AI 辅助创作作为标准能力下放给普通玩家。",
+      "category": "工具",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/08/roblox-brings-its-ai-game-creation-tool-build-to-the-us",
+      "featured": false
+    },
+    {
+      "title": "Gemini 4 Neon 缓存移至 SSD，命中可享半价",
+      "summary": "Google 将 Gemini 4 Neon 模型的上下文缓存迁移至 SSD 存储，提供最长 12 小时的免费存储周期。当请求命中缓存时，调用费用降至原价的五折。对于高频调用大模型进行批量文本生成或风格测试的创作者，这一调整能直接降低 API 的使用成本。",
+      "category": "模型",
+      "source": "InfoQ",
+      "url": "https://www.infoq.cn/article/II7PNvZrUrONEogUFpfM",
+      "featured": false
+    }
+  ]
+}
