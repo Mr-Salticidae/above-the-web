@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-11",
+  "headline": "Black Forest Labs 收购机器人公司，音频与图像模型密集更新",
+  "items": [
+    {
+      "title": "Black Forest Labs 收购 mimic robotics 进军制造机器人",
+      "summary": "AI 图像与视频初创公司 Black Forest Labs 宣布收购苏黎世机器人公司 mimic robotics，成立拥有 60 多名专家的机器人部门。团队包含来自 ETH Zurich、Google DeepMind 及 Tesla Optimus 项目的人才，计划向工业客户提供含硬件的完整机器人系统。以 FLUX 闻名的生成式 AI 团队开始涉足物理世界，意味着视觉模型能力正加速向实体制造延伸。",
+      "category": "行业",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/ai-image-and-video-startup-black-forest-labs-moves-into-manufacturing-robots-by-acquiring-mimic-robotics",
+      "featured": true
+    },
+    {
+      "title": "昆仑万维推出全音频一体化模型 SkyAudio",
+      "summary": "昆仑万维 Skywork AI 发布全球首个全音频一体化模型 SkyAudio，将语音、音乐、音效等处理能力整合进单一模型架构。对中文 AIGC 创作者而言，这意味着未来可能无需在多个专用工具间切换即可完成完整的音频制作流程。",
+      "category": "模型",
+      "source": "InfoQ",
+      "url": "https://www.infoq.cn/article/ISMkoZNtxhHdZz5YcRG0",
+      "featured": true
+    },
+    {
+      "title": "Nano Banana 3 跑分落后 GPT Image 2.6，实测更实用",
+      "summary": "网友实测发现，尽管 Nano Banana 3 在基准跑分上不及 GPT Image 2.6，但在实际工作流中表现出更高的生产力。这表明对于图像创作者来说，模型的综合可控性与出图稳定性比单纯榜单分数更具参考价值。",
+      "category": "模型",
+      "source": "InfoQ",
+      "url": "https://www.infoq.cn/article/PZOkZFrteRTrU2H4XtDH",
+      "featured": false
+    },
+    {
+      "title": "Google 更新 SynthID Detector 并推出 Verify AI API",
+      "summary": "Google 更新了 SynthID Detector，新增对 C2PA Content Credentials 的支持，同时发布了 Verify AI API。随着各平台对 AI 生成内容的标识要求趋严，图像和视频创作者需要关注这类检测工具的升级，以避免作品被误判或限流。",
+      "category": "工具",
+      "source": "Google",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector",
+      "featured": false
+    },
+    {
+      "title": "Phonon TTS 扩展支持 15 种语言",
+      "summary": "开源文本转语音模型 Phonon TTS 现已支持 15 种语言。多语言能力的扩展为有声书制作、播客配音以及跨语种视频创作者提供了更多本地化语音合成的选择。",
+      "category": "模型",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/blog/phonon-15-languages",
+      "featured": false
+    },
+    {
+      "title": "OpenAI ChatGPT 文本水印在实际使用中可靠性不足",
+      "summary": "The Decoder 测试显示，OpenAI 的 textGrain 能在约 90% 的未修改 GPT-5.4 样本中检测到水印，但随机删除 20% 的词后检出率降至 47%，替换约 6% 的同义词则降至 80%。OpenAI 承认可靠检测与文本质量之间存在权衡。对文字创作者而言，目前的水印机制尚不足以作为判定 AI 代写的硬性依据。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/openais-chatgpt-text-watermark-is-too-unreliable-for-everyday-use",
+      "featured": false
+    },
+    {
+      "title": "Claude 上线 explore 页面，支持浏览同事创建的 artifacts",
+      "summary": "Anthropic 为 Claude 推出了 explore 页面，用户可以在其中查找同事创建的 artifacts，官方同时发布了一个公共 artifacts 策展页面。这为写作和设计创作者提供了一个在团队内复用和参考已有 AI 生成内容的入口。",
+      "category": "工具",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues",
+      "featured": false
+    }
+  ]
+}
