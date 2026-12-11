@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-12",
+  "headline": "Black Forest Labs 用扩散思路做语言模型，英国法院裁定 AI 训练不侵权",
+  "items": [
+    {
+      "title": "Black Forest Labs 发布首个语言模型 Flung 8B",
+      "summary": "Black Forest Labs 发布 Flung 8B，这是其首个语言模型。与逐词生成不同，它采用类似 Flux 图像生成的扩散方式从噪声中塑造文本，单次可生成最多 6.5 个 token。该公司的长期目标是构建一个同时处理文本和图像的单一模型。对习惯使用 Flux 的创作者而言，这意味着未来可能在一个工作流内完成图文生成。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/black-forest-labs-releases-flung-8b-its-first-language-model-built-with-its-flux-image-generation-technique",
+      "featured": true
+    },
+    {
+      "title": "Claude Duet 取消排队，在 150 多个国家上线",
+      "summary": "Anthropic 取消了 Claude Duet 的 waitlist，在超过 150 个国家正式上线。该 Agent 基于 Claude Opus 5.5 运行，内置云端浏览器并支持超过 15,000 个集成。欧洲经济区、英国和瑞士用户暂不可用。创作者现在可以直接使用这一主动式 Agent 来辅助日常工作流。",
+      "category": "工具",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist",
+      "featured": true
+    },
+    {
+      "title": "英国法院裁定 AI 模型训练本身不构成版权侵权",
+      "summary": "Getty Images 针对 Stability AI 的版权上诉在英国被驳回。上诉法院一致裁定，模型权重中不包含训练材料的副本，因此不存在侵权复制行为。不过该裁决并非 AI 与版权争议的最终定论。这一判例为使用公开素材进行模型训练的创作者提供了法律层面的参考。",
+      "category": "政策",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/uk-court-rules-ai-model-weights-arent-an-infringing-copy",
+      "featured": false
+    },
+    {
+      "title": "Anthropic 内部 Model 7 触发自动化研究风险警告",
+      "summary": "Anthropic 表示其内部 Model 7 的进展已越过公司设定的警告阈值，将自动化 AI 研究的风险等级上调至「不确定」。由于模型已能自主构建可用于生产的改进方案，Anthropic 决定推迟下一个旗舰模型的预训练。这提示依赖前沿模型迭代的创作者，版本更新节奏可能会放缓。",
+      "category": "行业",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold",
+      "featured": false
+    },
+    {
+      "title": "Google 发布 Gemini Transcribe 系列语音识别模型",
+      "summary": "Google 推出 Gemini Transcribe 1 和 Gemini Transcribe Live 1 两款语音识别模型，速度更快且价格最高降低 36%。其中实时模型在 Artificial Analysis 流式基准测试中排名第三，词错误率降至 2.58%。新模型已集成进 Gemini 应用，方便音视频创作者进行转录工作。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/google-releases-gemini-transcribe-1-and-gemini-transcribe-live-1-with-lower-prices-and-fewer-errors",
+      "featured": false
+    },
+    {
+      "title": "Instagram Edits 增加云存储与 AI 视频剪辑工具",
+      "summary": "Meta 为其视频剪辑应用 Edits 引入新的订阅选项，增加了云存储空间并扩展了 AI 工具的访问权限。该应用此前已面向创作者提供基础剪辑功能。对于主要在移动端完成短视频制作的创作者，这是一项直接可用的工作流补充。",
+      "category": "工具",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2026/12/11/instagram-expands-its-video-editing-app-offering-free-cloud-storage",
+      "featured": false
+    },
+    {
+      "title": "瑞士团队用 5 万个神经网络权重训练出 Theta 模型",
+      "summary": "瑞士初创公司 Weight Space Labs 发布了 Theta，一个以 5 万个神经网络权重作为训练数据的 AI 模型。它可以将模型体积减半、进行重建，并以近三倍的速度训练新网络，长期目标是让常规训练变得不再必要。这为探索非传统训练路径的研究者和创作者提供了一个新方向。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/how-a-swiss-startup-turned-50000-neural-networks-into-training-data-for-a-single-ai-model",
+      "featured": false
+    }
+  ]
+}
