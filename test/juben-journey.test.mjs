@@ -82,7 +82,7 @@ const EXPECTED_DOC_IDS = {
     '07_归纳卡片',
   ],
   'yamayuri-winter-night': [
-    '00_学习路径笔记',
+    '00_DM故事读本',
     '00_DM主持学习手册',
     '00_开本速查卡',
     '00_开本速查卡',
