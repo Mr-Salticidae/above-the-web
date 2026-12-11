@@ -298,6 +298,7 @@ const shelfGroups = [...caseGroups, fallbackGroup]
   import { mountWhiteboardCards } from '../../scripts/whiteboard-cards.js';
   import { mountRelationGraphs } from '../../scripts/relation-graph.js';
   import { linkReviewBoard } from '../../scripts/juben-review-board.js';
+  import { mountClueChecklist } from '../../scripts/juben-clue-checklist.js';
   import { attachRunbookReferences, mountRunbook } from '../../scripts/juben-runbook.js';
   import { jubenCases } from '../../data/juben.js';
   import { nextMission, resolveVaultMission, vaultDocList } from '../../scripts/juben-journey.js';
@@ -429,28 +430,6 @@ const shelfGroups = [...caseGroups, fallbackGroup]
       return ['review', 'board', 'run', 'clues'].includes(view) ? view : '';
     }
 
-    function mountClueNavigation(host) {
-      const roles = [...host.querySelectorAll('h2')]
-        .map((heading) => ({ heading, name: heading.textContent.match(/^(.+?) · \d+ 张$/)?.[1] }))
-        .filter(({ name }) => name);
-      if (!roles.length) return;
-      const nav = document.createElement('nav');
-      nav.className = 'juben-clue-nav';
-      nav.setAttribute('aria-label', '跳到角色发卡表');
-      for (const { heading, name } of roles) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.textContent = name;
-        button.addEventListener('click', () => {
-          heading.tabIndex = -1;
-          heading.focus({ preventScroll: true });
-          heading.scrollIntoView({ behavior: 'instant', block: 'start' });
-        });
-        nav.append(button);
-      }
-      host.prepend(nav);
-    }
-
     const vaultDocPath = (caseId, docId) => `/juben/doc/${encodeURIComponent(caseId)}/${encodeURIComponent(docId)}`;
 
     async function loadVaultDoc(caseId, docId, current, signal) {
@@ -518,7 +497,7 @@ const shelfGroups = [...caseGroups, fallbackGroup]
         const doc = await loadVaultDoc(caseId, docId, current, signal);
         if (!current()) return;
         host.innerHTML = renderMarkdown(doc.markdown, { whiteboardImages: true, runbookCase: workspace });
-        if (workspace?.workspaces?.clues === docId) mountClueNavigation(host);
+        if (workspace?.workspaces?.clues === docId) mountClueChecklist(host, { owner: user.id, caseId, signal });
         const audioPath = (key) => `${vaultDocPath(caseId, docId)}/audio/${key}`;
         mountRunbook(host, view === 'run' && docId === run,
           (key) => api('GET', audioPath(key), undefined, { cache: 'no-store', responseType: 'blob', signal }),
@@ -1173,8 +1152,21 @@ const shelfGroups = [...caseGroups, fallbackGroup]
   :global(.juben-vault-doc-body table) { display: table; width: 100%; font-size: .75rem; }
   :global(.juben-vault-doc-body :is(th, td)) { padding: .5rem .65rem; }
   :global(.juben-clue-nav) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; position: sticky; top: var(--header-h); z-index: 1; padding: .45rem 0; background: var(--paper-2); }
-  :global(.juben-clue-nav button) { min-height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); cursor: pointer; font: inherit; font-size: .8rem; }
-  :global(.juben-clue-nav ~ h2) { scroll-margin-top: calc(var(--header-h) + 7rem); }
+  :global(.juben-clue-nav button), :global(.juben-clue-dashboard button), :global(.juben-clue-card button) { min-height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); cursor: pointer; font: inherit; font-size: .8rem; }
+  :global(.juben-clue-jump) { grid-column: 1 / -1; }
+  :global(.juben-clue-nav ~ h2), :global(.juben-clue-dashboard), :global(.juben-clue-card input) { scroll-margin-top: calc(var(--header-h) + 10.5rem); }
+  :global(.juben-clue-dashboard) { display: grid; gap: .45rem; margin: .55rem 0 1rem; }
+  :global(.juben-clue-dashboard details) { border: 1px solid var(--line); border-radius: 8px; padding: .35rem .65rem; }
+  :global(.juben-clue-dashboard summary) { cursor: pointer; padding: .55rem 0; font-size: .85rem; font-weight: 700; }
+  :global(.juben-clue-dashboard summary[data-pending="true"]) { color: var(--accent); }
+  :global(.juben-clue-dashboard ul) { columns: 2 13rem; padding-left: 0; list-style: none; }
+  :global(.juben-clue-dashboard li) { break-inside: avoid; margin-bottom: .25rem; }
+  :global(.juben-clue-dashboard li button) { width: 100%; text-align: start; padding: .25rem .5rem; }
+  :global(.juben-clue-dashboard > button) { justify-self: start; padding: .25rem .65rem; }
+  :global(.juben-clue-card label) { display: flex; align-items: center; gap: .35rem; min-height: 44px; cursor: pointer; line-height: 1.5; }
+  :global(.juben-clue-card input) { flex: none; width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--accent); }
+  :global(.juben-clue-card button) { padding: .2rem .35rem; }
+  :global(.juben-clue-card button[aria-pressed="true"]) { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); font-weight: 700; }
   :global(.juben-vault-doc-body hr) { margin: 1.6rem 0; border: 0; border-top: 1px solid var(--line); }
   @media (max-width: 900px) {
     :global(.juben-vault-mission) { grid-template-columns: 1fr; }
