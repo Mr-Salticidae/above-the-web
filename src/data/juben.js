@@ -789,7 +789,7 @@ export const jubenCases = [
   {
     id: 'yamayuri-winter-night',
     vaultCaseId: '山百合怒放的冬夜',
-    workspaces: { run: '00_开本速查卡', review: '00_DM故事读本', board: '09_白板演示_逐笔跟画' },
+    workspaces: { run: '00_开本速查卡', review: '00_DM故事读本', board: '09_白板演示_逐笔跟画', clues: '04_两轮搜证现场发卡表' },
     title: '山百合怒放的冬夜',
     english: 'THE WINTER NIGHT OF BLOOMING YAMAYURI',
     status: '学习包完成 · 待首开',
@@ -834,7 +834,7 @@ export const jubenCases = [
         slug: 'clue-release-map',
         title: '画一张发放时机图',
         desc: '调查笔记按人分叠，公共线索与庭审证据各有发放节点。漏发一张，后续环节就推不动。',
-        docId: '00_开本速查卡',
+        docId: '04_两轮搜证现场发卡表',
         challenge: '按人列出各叠物料，写清对象、份数与发放条件，标出哪几张决定后续走向。',
         deliverable: '一张现场发放清单',
         checks: ['每叠都写了对象与时机', '我标出了必须转告他人的线索', '我核对了可呈堂标记'],

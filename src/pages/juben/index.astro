@@ -128,6 +128,7 @@ const shelfGroups = [...caseGroups, fallbackGroup]
             <div class="juben-study-shortcuts">
               {workspaceCase && <a id="review-link" href={`?case=${workspaceCase.id}&view=review#dm-vault`}>案件复盘 <i aria-hidden="true">↗</i></a>}
               {workspaceCase && <a id="board-link" href={`?case=${workspaceCase.id}&view=board#dm-vault`}>白板演练 <i aria-hidden="true">↗</i></a>}
+              <a id="clues-link" hidden>搜证发卡表 <i aria-hidden="true">↗</i></a>
               <a id="timeline-link" href={`?case=${first.id}&module=${first.modules[1].slug}#dm-vault`}>故事与时间线 <i aria-hidden="true">↗</i></a>
               <a id="npc-link" href={`${import.meta.env.BASE_URL}juben/npc/`} hidden>半仙演绎卡 <i aria-hidden="true">↗</i></a>
             </div>
@@ -425,7 +426,29 @@ const shelfGroups = [...caseGroups, fallbackGroup]
 
     function requestedWorkspace() {
       const view = new URLSearchParams(location.search).get('view');
-      return ['review', 'board', 'run'].includes(view) ? view : '';
+      return ['review', 'board', 'run', 'clues'].includes(view) ? view : '';
+    }
+
+    function mountClueNavigation(host) {
+      const roles = [...host.querySelectorAll('h2')]
+        .map((heading) => ({ heading, name: heading.textContent.match(/^(.+?) · \d+ 张$/)?.[1] }))
+        .filter(({ name }) => name);
+      if (!roles.length) return;
+      const nav = document.createElement('nav');
+      nav.className = 'juben-clue-nav';
+      nav.setAttribute('aria-label', '跳到角色发卡表');
+      for (const { heading, name } of roles) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = name;
+        button.addEventListener('click', () => {
+          heading.tabIndex = -1;
+          heading.focus({ preventScroll: true });
+          heading.scrollIntoView({ behavior: 'instant', block: 'start' });
+        });
+        nav.append(button);
+      }
+      host.prepend(nav);
     }
 
     const vaultDocPath = (caseId, docId) => `/juben/doc/${encodeURIComponent(caseId)}/${encodeURIComponent(docId)}`;
@@ -495,6 +518,7 @@ const shelfGroups = [...caseGroups, fallbackGroup]
         const doc = await loadVaultDoc(caseId, docId, current, signal);
         if (!current()) return;
         host.innerHTML = renderMarkdown(doc.markdown, { whiteboardImages: true, runbookCase: workspace });
+        if (workspace?.workspaces?.clues === docId) mountClueNavigation(host);
         const audioPath = (key) => `${vaultDocPath(caseId, docId)}/audio/${key}`;
         mountRunbook(host, view === 'run' && docId === run,
           (key) => api('GET', audioPath(key), undefined, { cache: 'no-store', responseType: 'blob', signal }),
@@ -1148,6 +1172,9 @@ const shelfGroups = [...caseGroups, fallbackGroup]
   :global(.juben-vault-doc-body .md-table) { max-width: 100%; }
   :global(.juben-vault-doc-body table) { display: table; width: 100%; font-size: .75rem; }
   :global(.juben-vault-doc-body :is(th, td)) { padding: .5rem .65rem; }
+  :global(.juben-clue-nav) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; position: sticky; top: var(--header-h); z-index: 1; padding: .45rem 0; background: var(--paper-2); }
+  :global(.juben-clue-nav button) { min-height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); cursor: pointer; font: inherit; font-size: .8rem; }
+  :global(.juben-clue-nav ~ h2) { scroll-margin-top: calc(var(--header-h) + 7rem); }
   :global(.juben-vault-doc-body hr) { margin: 1.6rem 0; border: 0; border-top: 1px solid var(--line); }
   @media (max-width: 900px) {
     :global(.juben-vault-mission) { grid-template-columns: 1fr; }
@@ -1667,7 +1694,7 @@ const shelfGroups = [...caseGroups, fallbackGroup]
       selectedMissionSlug = missionAt(item, requestedModule || firstMission.module.slug).module.slug;
       document.getElementById('private-link').href = missionHref(url('juben/'), id, item.modules[0].slug);
       document.getElementById('timeline-link').href = missionHref(url('juben/'), id, item.modules[1].slug);
-      for (const view of ['run', 'review', 'board']) {
+      for (const view of ['run', 'review', 'board', 'clues']) {
         const link = document.getElementById(`${view}-link`);
         if (!link) continue;
         link.hidden = !item.workspaces?.[view];
