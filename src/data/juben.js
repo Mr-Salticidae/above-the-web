@@ -789,7 +789,7 @@ export const jubenCases = [
   {
     id: 'yamayuri-winter-night',
     vaultCaseId: '山百合怒放的冬夜',
-    workspaces: { run: '00_开本速查卡', review: '00_DM主持学习手册', board: '00_学习路径笔记' },
+    workspaces: { run: '00_开本速查卡', review: '00_DM主持学习手册', board: '09_白板演示_逐笔跟画' },
     title: '山百合怒放的冬夜',
     english: 'THE WINTER NIGHT OF BLOOMING YAMAYURI',
     status: '学习包完成 · 待首开',
@@ -853,7 +853,7 @@ export const jubenCases = [
       truth: '多案串联的因果结构（仅说明叙事类型，不含答案）',
       dm: '法庭节奏控制、证人演绎、发放时机与不可逆环节',
       material: '角色本、调查笔记、公共线索、庭审证据与卷宗',
-      board: '本卷无官方白板图，以流程卡与发放清单替代',
+      board: '从空板逐笔跟画，四案分行记录，关系图用实线和虚线',
       learnkit: '四层导航手册 + 速查卡 + 学习路径笔记（含自测卷）',
     },
   },
