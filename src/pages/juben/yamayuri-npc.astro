@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&view=npc-guide#dm-vault';
+---
+
+<BaseLayout title="山百合怒放的冬夜 · NPC 演绎手册" description="两场庭审的证人、搜证私演和休息厅交接。" section="juben" noindex={true}>
+  <div class="rehearsal">
+    <header class="rehearsal-head">
+      <a href={vaultUrl}>← 返回本卷 DM 档案</a>
+      <p>山百合怒放的冬夜</p>
+      <h1>NPC 演绎手册</h1>
+    </header>
+
+    <div class="rehearsal-status" id="rehearsal-status">
+      <p id="rehearsal-message" role="status">正在读取演绎手册…</p>
+      <a id="rehearsal-login" hidden>登录并继续</a>
+      <button type="button" id="rehearsal-retry" hidden>重试</button>
+    </div>
+
+    <section id="rehearsal-deck" aria-label="演绎翻页卡" hidden>
+      <div class="rehearsal-controls">
+        <label for="rehearsal-select">跳到角色或场次</label>
+        <select id="rehearsal-select"></select>
+        <p id="rehearsal-count" aria-live="polite"></p>
+      </div>
+      <article id="rehearsal-card" tabindex="-1"></article>
+      <nav class="rehearsal-nav" aria-label="演绎手册翻页">
+        <button type="button" id="rehearsal-prev">← 上一页</button>
+        <button type="button" id="rehearsal-next">下一页 →</button>
+      </nav>
+      <p class="rehearsal-hint">可按 ← → 或左右滑动翻页</p>
+    </section>
+    <noscript>此页需要启用 JavaScript 才能在登录后读取手册。</noscript>
+  </div>
+</BaseLayout>
+
+<style>
+  .rehearsal { max-width: 49rem; min-height: 72vh; padding: 1.75rem 1rem 4rem; margin: 0 auto; }
+  .rehearsal-head { margin-bottom: 1.35rem; }
+  .rehearsal-head a { color: var(--accent); font-size: .85rem; }
+  .rehearsal-head p { margin: 1.25rem 0 .15rem; color: var(--ink-soft); font-size: .85rem; }
+  .rehearsal-head h1 { margin: 0; font: 700 clamp(1.8rem, 5vw, 2.7rem)/1.15 var(--serif); }
+  .rehearsal-status, #rehearsal-card { background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem, 4vw, 1.6rem); }
+  .rehearsal-status p { margin: 0 0 .5rem; }
+  .rehearsal-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .3rem .75rem; margin-bottom: .8rem; }
+  .rehearsal-controls label { grid-column: 1 / -1; color: var(--ink-soft); font-size: .82rem; }
+  #rehearsal-select, .rehearsal button { font: inherit; font-size: .94rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: .65rem; padding: .55rem .75rem; min-height: 2.75rem; }
+  #rehearsal-count { margin: 0; color: var(--ink-soft); font-size: .8rem; white-space: nowrap; }
+  #rehearsal-card { line-height: 1.75; overflow-wrap: anywhere; touch-action: pan-y pinch-zoom; scroll-margin-top: calc(var(--header-h, 0px) + .7rem); }
+  #rehearsal-card :global(h2), #rehearsal-card :global(h3) { font: 700 1.25rem/1.45 var(--serif); margin: 0 0 .85rem; }
+  #rehearsal-card :global(p) { margin: .75rem 0; }
+  #rehearsal-card :global(blockquote) { color: var(--ink-soft); margin: .75rem 0; border-left: 3px solid var(--accent); padding-left: .75rem; }
+  #rehearsal-card :global(ul) { padding-left: 1.35rem; }
+  #rehearsal-card :global(.md-table) { touch-action: auto; }
+  .rehearsal-nav { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; margin-top: .8rem; }
+  .rehearsal button:not(:disabled), #rehearsal-select { cursor: pointer; }
+  .rehearsal button:disabled { opacity: .45; }
+  #rehearsal-next:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); }
+  .rehearsal-hint { text-align: center; font-size: .8rem; color: var(--ink-soft); margin: .65rem 0 0; }
+</style>
+
+<script>
+  import { api, getCachedUser, getToken, isDm, loginUrl, onAuthChange } from '../../scripts/account-core.js';
+  import { jubenCases } from '../../data/juben.js';
+  import { renderMarkdown } from '../../scripts/mini-markdown.js';
+
+  const item = jubenCases.find(({ id }) => id === 'yamayuri-winter-night')!;
+  const docId = item.workspaces!['npc-guide'];
+  const path = '/juben/doc/' + encodeURIComponent(item.vaultCaseId) + '/' + encodeURIComponent(docId);
+  const status = document.querySelector<HTMLElement>('#rehearsal-status')!;
+  const message = document.querySelector<HTMLElement>('#rehearsal-message')!;
+  const login = document.querySelector<HTMLAnchorElement>('#rehearsal-login')!;
+  const retry = document.querySelector<HTMLButtonElement>('#rehearsal-retry')!;
+  const deck = document.querySelector<HTMLElement>('#rehearsal-deck')!;
+  const select = document.querySelector<HTMLSelectElement>('#rehearsal-select')!;
+  const count = document.querySelector<HTMLElement>('#rehearsal-count')!;
+  const card = document.querySelector<HTMLElement>('#rehearsal-card')!;
+  const prev = document.querySelector<HTMLButtonElement>('#rehearsal-prev')!;
+  const next = document.querySelector<HTMLButtonElement>('#rehearsal-next')!;
+
+  let slides: { title: string; nodes: Element[] }[] = [];
+  let index = 0;
+  let request: AbortController | undefined;
+  let requestedToken: string | undefined;
+  let requestedDm: boolean | undefined;
+
+  function splitCards(markdown: string) {
+    const template = document.createElement('template');
+    template.innerHTML = renderMarkdown(markdown);
+    const cards: typeof slides = [];
+    const introduction: Element[] = [];
+    let current: (typeof slides)[number] | undefined;
+    for (const element of [...template.content.children].slice(1)) {
+      if (element.matches('h2, h3')) {
+        const title = element.textContent?.trim() || '';
+        if (current && current.nodes.length > 1) cards.push(current);
+        current = { title, nodes: [element] };
+        if (introduction.length) current.nodes.push(...introduction.splice(0));
+      } else if (current) {
+        current.nodes.push(element);
+      } else {
+        introduction.push(element);
+      }
+    }
+    if (current && current.nodes.length > 1) cards.push(current);
+    return cards;
+  }
+
+  function showPage(indexToShow: number, updateUrl = false) {
+    if (deck.hidden || indexToShow < 0 || indexToShow >= slides.length) return;
+    index = indexToShow;
+    const slide = slides[index];
+    card.replaceChildren(...slide.nodes);
+    select.value = String(index);
+    count.textContent = `第 ${index + 1} / ${slides.length} 页`;
+    prev.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+    if (!updateUrl) return;
+    history.replaceState(history.state, '', `#card-${index + 1}`);
+    card.focus({ preventScroll: true });
+    card.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+
+  function showLinkedPage() {
+    const match = location.hash.match(/^#card-([1-9]\d*)$/);
+    const linkedIndex = match ? Number(match[1]) - 1 : 0;
+    showPage(linkedIndex < slides.length ? linkedIndex : 0);
+  }
+
+  async function load() {
+    request?.abort();
+    const controller = new AbortController();
+    request = controller;
+    const token = getToken();
+    requestedToken = token;
+    requestedDm = isDm(getCachedUser());
+    deck.hidden = true;
+    slides = [];
+    select.replaceChildren();
+    card.replaceChildren();
+    status.hidden = false;
+    login.hidden = Boolean(token);
+    login.href = loginUrl(location.pathname + location.search + location.hash);
+    retry.hidden = true;
+    message.textContent = token ? '正在读取演绎手册…' : '演绎手册含剧透，请用 DM 账号登录。';
+    if (!token) return;
+
+    try {
+      const { doc } = await api('GET', path, undefined, { token, signal: controller.signal, requireJson: true });
+      if (controller.signal.aborted || token !== getToken()) return;
+      if (doc?.id !== docId || typeof doc.markdown !== 'string') throw new Error('手册暂时未加载。');
+      slides = splitCards(doc.markdown);
+      if (!slides.length) throw new Error('手册暂时未加载。');
+      select.replaceChildren(...slides.map(({ title }, position) => new Option(title.split(' · ')[0], String(position))));
+      status.hidden = true;
+      deck.hidden = false;
+      showLinkedPage();
+    } catch (error) {
+      if (controller.signal.aborted || token !== getToken()) return;
+      const denied = (error as { status?: number })?.status === 403;
+      message.textContent = denied ? '当前账号需要 DM 权限才能打开演绎手册。' : '演绎手册暂时打不开，请重试。';
+      retry.hidden = denied;
+    }
+  }
+
+  select.addEventListener('change', () => showPage(Number(select.value), true));
+  prev.addEventListener('click', () => showPage(index - 1, true));
+  next.addEventListener('click', () => showPage(index + 1, true));
+  retry.addEventListener('click', load);
+  window.addEventListener('hashchange', showLinkedPage);
+  window.addEventListener('keydown', (event) => {
+    if (deck.hidden || event.defaultPrevented || event.altKey || event.metaKey || event.ctrlKey
+      || (event.target as HTMLElement)?.closest?.('input, select, textarea, [contenteditable], .md-table')) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    showPage(index + (event.key === 'ArrowRight' ? 1 : -1), true);
+  });
+  let touchStart: Touch | undefined;
+  card.addEventListener('touchstart', (event) => {
+    touchStart = event.touches.length === 1 && !(event.target as Element)?.closest('.md-table, a')
+      ? event.touches[0] : undefined;
+  }, { passive: true });
+  card.addEventListener('touchcancel', () => { touchStart = undefined; });
+  card.addEventListener('touchend', (event) => {
+    if (!touchStart) return;
+    const end = [...event.changedTouches].find((touch) => touch.identifier === touchStart?.identifier);
+    const x = end ? end.clientX - touchStart.clientX : 0;
+    const y = end ? end.clientY - touchStart.clientY : 0;
+    touchStart = undefined;
+    if (Math.abs(x) > 65 && Math.abs(x) > 1.5 * Math.abs(y)) showPage(index + (x < 0 ? 1 : -1), true);
+  }, { passive: true });
+  onAuthChange(() => {
+    if (getToken() !== requestedToken || isDm(getCachedUser()) !== requestedDm) void load();
+  });
+  void load();
+</script>

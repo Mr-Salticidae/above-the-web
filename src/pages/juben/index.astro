@@ -130,7 +130,7 @@ const shelfGroups = [...caseGroups, fallbackGroup]
               {workspaceCase && <a id="board-link" href={`?case=${workspaceCase.id}&view=board#dm-vault`}>白板演练 <i aria-hidden="true">↗</i></a>}
               <a id="clues-link" hidden>搜证发卡表 <i aria-hidden="true">↗</i></a>
               <a id="case-map-link" hidden>全案关系图 <i aria-hidden="true">↗</i></a>
-              <a id="npc-guide-link" hidden>NPC 演绎手册 <i aria-hidden="true">↗</i></a>
+              <a id="npc-guide-link" href={import.meta.env.BASE_URL + 'juben/yamayuri-npc/'} hidden>NPC 演绎手册 <i aria-hidden="true">↗</i></a>
               <a id="timeline-link" href={`?case=${first.id}&module=${first.modules[1].slug}#dm-vault`}>故事与时间线 <i aria-hidden="true">↗</i></a>
               <a id="npc-link" href={`${import.meta.env.BASE_URL}juben/npc/`} hidden>半仙演绎卡 <i aria-hidden="true">↗</i></a>
             </div>
@@ -1688,12 +1688,13 @@ const shelfGroups = [...caseGroups, fallbackGroup]
       selectedMissionSlug = missionAt(item, requestedModule || firstMission.module.slug).module.slug;
       document.getElementById('private-link').href = missionHref(url('juben/'), id, item.modules[0].slug);
       document.getElementById('timeline-link').href = missionHref(url('juben/'), id, item.modules[1].slug);
-      for (const view of ['run', 'review', 'board', 'clues', 'case-map', 'npc-guide']) {
+      for (const view of ['run', 'review', 'board', 'clues', 'case-map']) {
         const link = document.getElementById(`${view}-link`);
         if (!link) continue;
         link.hidden = !item.workspaces?.[view];
         if (!link.hidden) link.href = `?case=${encodeURIComponent(id)}&view=${view}#dm-vault`;
       }
+      document.getElementById('npc-guide-link').hidden = !item.workspaces?.['npc-guide'];
       // 半仙演绎卡：素材公开，出逃连体村卷直接露出入口，无需登录
       const npcLink = document.getElementById('npc-link');
       if (npcLink) npcLink.hidden = item.vaultCaseId !== '出逃连体村';
