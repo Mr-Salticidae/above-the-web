@@ -61,10 +61,11 @@ const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&v
   #rehearsal-progress::-webkit-progress-value { background: linear-gradient(90deg, #a97c28, #c8642a); }
   #rehearsal-progress::-moz-progress-bar { background: linear-gradient(90deg, #a97c28, #c8642a); }
   .rehearsal-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin: .25rem 0 .45rem; }
-  #rehearsal-dots { display: flex; }
-  #rehearsal-dots button { display: grid; place-items: center; width: clamp(18px, 5.7vw, 24px); height: 28px; border: 0; background: transparent; padding: 0; }
-  #rehearsal-dots button::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #d4c4a9; }
-  #rehearsal-dots button[aria-current="page"]::after { width: 10px; height: 10px; background: var(--card-gold); }
+  #rehearsal-dots { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+  #rehearsal-dots :global(button) { display: grid; place-items: center; width: 28px; height: 32px; border: 0; border-radius: 999px; background: transparent; padding: 0; cursor: pointer; }
+  #rehearsal-dots :global(button:hover), #rehearsal-dots :global(button:focus-visible) { background: rgba(148, 105, 30, .14); }
+  #rehearsal-dots :global(button::after) { content: ''; width: 9px; height: 9px; border-radius: 999px; background: #d4c4a9; transition: width .2s ease, background-color .2s ease; }
+  #rehearsal-dots :global(button[aria-current="page"]::after) { width: 18px; height: 9px; background: var(--card-gold); }
   .rehearsal-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .75rem; margin-bottom: .8rem; }
   .rehearsal-controls label { color: var(--ink-soft); font-size: .82rem; }
   #rehearsal-select, .rehearsal button { font: inherit; font-size: .94rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: .65rem; padding: .55rem .75rem; min-height: 2.75rem; }

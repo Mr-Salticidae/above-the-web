@@ -226,6 +226,7 @@ test('NPC 演绎资料目录收录出逃连体村与山百合入口，且两页�
   assert.match(npcIndex, /juben\/yamayuri-npc\//);
   assert.match(escapeNpc, /juben\/npc\//);
   assert.match(yamayuriNpc, /juben\/npc\//);
+  assert.match(yamayuriNpc, /#rehearsal-dots :global\(button\)/);
   assert.match(page, /juben\/npc\//);
   assert.match(page, /juben\/npc\/escape-conjoined-village\//);
 });

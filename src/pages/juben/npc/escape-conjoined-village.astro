@@ -56,10 +56,10 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
   .npc-bar{height:5px;background:#efe7d8;border-radius:3px;overflow:hidden;margin-bottom:8px}
   .npc-bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--npc-gold),var(--npc-ember));border-radius:3px;transition:width .32s ease}
   .npc-meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--npc-sub);margin-bottom:12px}
-  .npc-dots{display:flex;gap:6px}
-  .npc-dots b{width:7px;height:7px;border-radius:50%;background:#ddd2bf;cursor:pointer;transition:.2s}
-  .npc-dots b.on{background:var(--npc-gold);transform:scale(1.35)}
-  .npc-dots b.seen{background:#c8ad78}
+  .npc-dots{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
+  .npc-dots b{width:9px;height:9px;padding:7px;box-sizing:content-box;border-radius:50%;background:#ddd2bf;background-clip:content-box;cursor:pointer;transition:.2s}
+  .npc-dots b.on{background:var(--npc-gold);background-clip:content-box;transform:scale(1.25)}
+  .npc-dots b.seen{background:#c8ad78;background-clip:content-box}
   .npc-stage{flex:1}
   .npc-page .page{display:none;animation:npc-fade .3s ease}
   .npc-page .page.active{display:block}
