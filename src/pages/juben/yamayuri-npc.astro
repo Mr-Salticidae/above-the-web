@@ -167,7 +167,10 @@ const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&v
     if (!token) return;
 
     try {
-      const { doc } = await api('GET', path, undefined, { token, signal: controller.signal, requireJson: true });
+      const options = { token, signal: controller.signal, requireJson: true };
+      // 档案清单会在缓存过期时刷新私有正文。独立页也需要完成这一步。
+      await api('GET', '/juben/manifest', undefined, options);
+      const { doc } = await api('GET', path, undefined, options);
       if (controller.signal.aborted || token !== getToken()) return;
       if (doc?.id !== docId || typeof doc.markdown !== 'string') throw new Error('手册暂时未加载。');
       slides = splitCards(doc.markdown);
