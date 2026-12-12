@@ -789,7 +789,7 @@ export const jubenCases = [
   {
     id: 'yamayuri-winter-night',
     vaultCaseId: '山百合怒放的冬夜',
-    workspaces: { run: '00_开本速查卡', review: '00_DM故事读本', board: '09_白板演示_逐笔跟画', clues: '04_两轮搜证现场发卡表' },
+    workspaces: { run: '00_开本速查卡', review: '00_DM故事读本', board: '09_白板演示_逐笔跟画', clues: '04_两轮搜证现场发卡表', 'case-map': '10_全案关系图' },
     title: '山百合怒放的冬夜',
     english: 'THE WINTER NIGHT OF BLOOMING YAMAYURI',
     status: '学习包完成 · 待首开',
