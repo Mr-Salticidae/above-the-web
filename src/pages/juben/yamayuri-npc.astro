@@ -28,6 +28,11 @@ const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&v
         <label for="rehearsal-select">跳到角色或场次</label>
         <select id="rehearsal-select"></select>
       </div>
+      <ul class="rehearsal-legend" aria-label="重点颜色说明">
+        <li data-cue="line">可说台词</li>
+        <li data-cue="trigger">追问与触发</li>
+        <li data-cue="stop">退场与控场</li>
+      </ul>
       <article id="rehearsal-card" tabindex="-1"></article>
       <nav class="rehearsal-nav" aria-label="演绎手册翻页">
         <button type="button" id="rehearsal-prev">← 上一页</button>
@@ -67,6 +72,18 @@ const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&v
   #rehearsal-card :global(blockquote) { color: var(--ink-soft); margin: .75rem 0; border-left: 3px solid var(--accent); padding-left: .75rem; }
   #rehearsal-card :global(ul) { padding-left: 1.35rem; }
   #rehearsal-card :global(.md-table) { touch-action: auto; }
+  .rehearsal :global([data-cue="line"]) { --cue-ink: #145c47; --cue-bg: #e9f6ef; --cue-edge: #438871; }
+  .rehearsal :global([data-cue="trigger"]) { --cue-ink: #244f86; --cue-bg: #edf4ff; --cue-edge: #5279aa; }
+  .rehearsal :global([data-cue="stop"]) { --cue-ink: #8b332f; --cue-bg: #fbefed; --cue-edge: #b85b54; }
+  :global(:root[data-theme="dark"]) .rehearsal :global([data-cue="line"]) { --cue-ink: #a1dfc4; --cue-bg: #1e342d; --cue-edge: #72b39b; }
+  :global(:root[data-theme="dark"]) .rehearsal :global([data-cue="trigger"]) { --cue-ink: #b3d1fa; --cue-bg: #222f44; --cue-edge: #7d9dc8; }
+  :global(:root[data-theme="dark"]) .rehearsal :global([data-cue="stop"]) { --cue-ink: #ffbdb5; --cue-bg: #422a29; --cue-edge: #d78b83; }
+  .rehearsal-legend { display: flex; flex-wrap: wrap; gap: .32rem; padding: 0; margin: 0 0 .7rem; list-style: none; }
+  .rehearsal-legend li { background: var(--cue-bg); color: var(--cue-ink); border: 1px solid var(--cue-edge); border-radius: .4rem; padding: .15rem .4rem; font-size: .77rem; }
+  #rehearsal-card :global(p[data-cue]) { border-inline-start: 3px solid var(--cue-edge); border-radius: .4rem; background: var(--cue-bg); padding: .55rem .75rem; }
+  #rehearsal-card :global(p[data-cue] > strong), #rehearsal-card :global(td[data-cue] > strong) { color: var(--cue-ink); }
+  #rehearsal-card :global(th[data-cue]) { background: var(--cue-bg); color: var(--cue-ink); }
+  #rehearsal-card :global(.rehearsal-spoken) { color: var(--cue-ink); font-weight: 650; }
   .rehearsal-nav { display: grid; grid-template-columns: 1fr 2fr; gap: .65rem; margin-top: .8rem; }
   .rehearsal button:not(:disabled), #rehearsal-select { cursor: pointer; }
   .rehearsal button:disabled { opacity: .45; }
@@ -102,9 +119,66 @@ const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&v
   let requestedToken: string | undefined;
   let requestedDm: boolean | undefined;
 
+  const paragraphCues = new Map([
+    ['开口', 'line'],
+    ['被追问', 'trigger'],
+    ['按场上进度发', 'trigger'],
+    ['收场', 'stop'],
+    ['DM 上场口令', 'stop'],
+    ['DM 计问', 'stop'],
+  ]);
+  const tableCues = new Map([
+    ['玩家问到', 'trigger'],
+    ['第一反应', 'line'],
+    ['继续追问', 'line'],
+    ['由哪张卡触发', 'trigger'],
+    ['DM 当场要确认', 'stop'],
+    ['收场一句或动作', 'stop'],
+  ]);
+
+  function markSpoken(container: Element) {
+    for (const text of [...container.childNodes]) {
+      if (text.nodeType !== Node.TEXT_NODE || !text.textContent?.includes('“')) continue;
+      const nodes = text.textContent.split(/(“[^”]+”)/).map((part) => {
+        if (!part.startsWith('“') || !part.endsWith('”')) return document.createTextNode(part);
+        const line = document.createElement('span');
+        line.className = 'rehearsal-spoken';
+        line.dataset.cue = 'line';
+        line.textContent = part;
+        return line;
+      });
+      text.replaceWith(...nodes);
+    }
+  }
+
+  function markCues(fragment: DocumentFragment) {
+    for (const paragraph of fragment.querySelectorAll('p')) {
+      const label = paragraph.firstElementChild;
+      if (paragraph.firstChild !== label || !label?.matches('strong')) continue;
+      const cue = paragraphCues.get(label.textContent?.trim() || '');
+      if (!cue) continue;
+      paragraph.dataset.cue = cue;
+      markSpoken(paragraph);
+    }
+    for (const table of fragment.querySelectorAll('table')) {
+      for (const column of table.querySelectorAll('thead th')) {
+        const cue = tableCues.get(column.textContent?.trim() || '');
+        if (!cue) continue;
+        column.dataset.cue = cue;
+        for (const row of table.querySelectorAll('tbody tr')) {
+          const cell = row.cells[column.cellIndex];
+          if (!cell) continue;
+          cell.dataset.cue = cue;
+          markSpoken(cell);
+        }
+      }
+    }
+  }
+
   function splitCards(markdown: string) {
     const template = document.createElement('template');
     template.innerHTML = renderMarkdown(markdown);
+    markCues(template.content);
     const cards: typeof slides = [];
     const introduction: Element[] = [];
     let current: (typeof slides)[number] | undefined;
