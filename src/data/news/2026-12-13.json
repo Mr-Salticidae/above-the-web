@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-13",
+  "headline": "Midjourney V9 全量上线，OpenAI 与阿里通义分别更新多模态模型",
+  "items": [
+    {
+      "title": "Midjourney V9 全量上线，新增思考模式与 4K 放大",
+      "summary": "Midjourney 将所有用户迁移至 V9 图像模型。新版本支持更长的提示词，可生成排版文字和图表，并引入 Thinking 模式处理复杂任务。同步上线的还有 4K 放大器、保持人脸一致性的编辑模型以及带实时预览的新网页界面。对图像创作者而言，这是一次覆盖生成、编辑到工作流的全面升级。",
+      "category": "工具",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/midjourney-is-back-with-a-major-v9-update-to-its-ai-image-generator",
+      "featured": true
+    },
+    {
+      "title": "OpenAI 发布 GPT-6.3 Astra，原生处理音视频",
+      "summary": "OpenAI 在前代发布不到一个月后推出 GPT-6.3 Astra。新模型不再依赖转录文本或静态帧，可直接处理音频和视频输入，并新增可持续运行超过一天的 persistent mode。据 Artificial Analysis 数据，其单任务成本有所降低，但综合表现仍略低于 Claude Fable 5.2。视频和音频创作者可以关注其原生多模态能力带来的工作流变化。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/openai-launches-gpt-6-3-astra-with-direct-audio-video-processing-and-a-day-long-persistent-mode",
+      "featured": true
+    },
+    {
+      "title": "阿里 Qwen 团队发布 Qwen-SVG，用代码生成动画短片",
+      "summary": "Qwen 团队公布 Qwen-SVG 模型，能以代码形式生成包含画面、动画、字幕和声音的卡通场景。该模型不依赖内部数值表示，而是使用 SVG 和自定义音频格式 CodeAudio，所有元素均可二次编辑。目前尚未公开基准测试数据。对动态图形和短视频创作者来说，这种全代码可控的生成方式值得关注。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/alibabas-qwen-team-unveils-qwen-svg-an-ai-model-that-generates-images-animation-text-and-sound-as-code",
+      "featured": false
+    },
+    {
+      "title": "The Verge：当前 AI 短片仍缺乏低成本创作的人味",
+      "summary": "The Verge 评论文章指出，今年多数受关注的 AI 影片（如 Odysseus: The Fall）主要在模仿院线大片的视听风格，制作粗糙且缺少早期低成本粉丝电影的特质。文章认为现阶段的 AI 影像创作仍停留在视觉复刻层面。这对 AI 视频创作者是一个提醒：技术能模拟画质，但叙事质感仍需人为把控。",
+      "category": "行业",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
+      "featured": false
+    },
+    {
+      "title": "Allen AI 开源 Molmo 3，小参数实现 3D 空间理解",
+      "summary": "Allen Institute for AI 发布开源视觉模型 Molmo 3，提供 4B 和 8B 两个版本，可估算距离、判断表面朝向并在 3D 空间中检测物体。在深度估计任务上，其表现优于 Gemini 4 Argon 和 GPT-6 Astra 等更大规模的 API 模型。需要为机器人控制或 3D 场景理解寻找轻量方案的开发者可以评估此模型。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/molmo-3-brings-open-source-3d-spatial-understanding-to-compact-vision-models",
+      "featured": false
+    },
+    {
+      "title": "Creative Bloq：Adobe 与 Canva 正过度依赖大模型接口",
+      "summary": "Creative Bloq 刊文指出，Adobe 和 Canva 持续将自身工具接入 ChatGPT、Claude 和 Copilot，但这种策略可能削弱其长期价值。作者提出疑问：当用户习惯直接通过大模型完成设计任务时，是否还需要这些传统平台。这关系到依赖此类工具的创作者未来是否需要调整工作流程。",
+      "category": "行业",
+      "source": "Creative Bloq",
+      "url": "https://www.creativebloq.com/news/i-fear-for-the-future-of-adobe-and-canva-and-heres-why",
+      "featured": false
+    },
+    {
+      "title": "研究显示头部大模型厂商共用同一批训练数据供应商",
+      "summary": "一项发布于 arXiv 的研究分析了 1,950 条供应商关系，发现 OpenAI、Google 和 Anthropic 的训练数据来自高度重叠的小型供应商群体。研究指出，若 Scale AI 等关键节点出现中断或数据篡改，多家竞争对手会同时受影响。了解数据供应链结构，有助于创作者评估不同模型输出同质化的潜在原因。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/openai-google-and-anthropic-rely-on-the-same-small-group-of-data-suppliers-study-finds",
+      "featured": false
+    }
+  ]
+}
