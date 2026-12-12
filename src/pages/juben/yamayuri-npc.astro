@@ -40,7 +40,10 @@ const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&v
       </nav>
       <p class="rehearsal-hint">点圆点跳页 · 电脑按 ← → · 手机左右滑动</p>
     </section>
-    <a class="rehearsal-back" href={vaultUrl}>← 返回本卷 DM 档案</a>
+    <nav class="rehearsal-back" aria-label="返回导航">
+      <a href={import.meta.env.BASE_URL + 'juben/npc/'}>← 返回 NPC 演绎资料目录</a>
+      <a href={vaultUrl}>本卷 DM 档案 ↗</a>
+    </nav>
     <noscript>此页需要启用 JavaScript 才能在登录后读取手册。</noscript>
   </div>
 </BaseLayout>
@@ -89,7 +92,8 @@ const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&v
   .rehearsal button:disabled { opacity: .45; }
   #rehearsal-next:not(:disabled) { color: white; background: var(--card-gold); border-color: var(--card-gold); }
   .rehearsal-hint { text-align: center; font-size: .8rem; color: var(--ink-soft); margin: .65rem 0 0; }
-  .rehearsal-back { display: block; width: fit-content; margin: 1rem auto 0; color: var(--card-gold); font-size: .85rem; }
+  .rehearsal-back { display: flex; justify-content: center; flex-wrap: wrap; gap: .3rem 1rem; margin: 1rem auto 0; font-size: .85rem; }
+  .rehearsal-back a { color: var(--card-gold); }
 </style>
 
 <script>

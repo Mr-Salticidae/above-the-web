@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+const guides = [
+  {
+    caseName: '出逃连体村',
+    title: '半仙 NPC 演绎复习卡',
+    description: '解惑大会的出场流程、逐人台词和收场提醒。',
+    access: '剧透 · 公开阅读',
+    path: 'juben/npc/escape-conjoined-village/',
+  },
+  {
+    caseName: '山百合怒放的冬夜',
+    title: 'NPC 演绎复习卡',
+    description: '两场庭审的七位证人、搜证私演和休息厅交接。',
+    access: '剧透 · 需 DM 登录',
+    path: 'juben/yamayuri-npc/',
+  },
+];
+---
+
+<BaseLayout title="NPC 演绎资料目录" description="按剧本查找 NPC 演绎复习卡和 DM 彩排资料。" section="juben">
+  <div class="npc-index">
+    <header>
+      <a class="npc-index-back" href={base + 'juben/'}>← 返回剧本研究室</a>
+      <h1>NPC 演绎资料目录</h1>
+      <p class="npc-index-desc">按剧本进入对应的 NPC 演绎复习卡与彩排资料；单页含剧透，勿在玩家面前打开。</p>
+    </header>
+    <ul class="npc-index-guides">
+      {guides.map((guide) => (
+        <li>
+          <a class="npc-index-guide" href={base + guide.path}>
+            <span class="npc-index-case">{guide.caseName}</span>
+            <h2>{guide.title}</h2>
+            <p>{guide.description}</p>
+            <footer><span>{guide.access}</span><span aria-hidden="true">打开 →</span></footer>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .npc-index { max-width: 52rem; min-height: 65vh; padding: 2rem 1rem 4rem; margin-inline: auto; }
+  .npc-index header { margin-bottom: 1.5rem; }
+  .npc-index-back { color: var(--accent); font-size: .85rem; }
+  .npc-index h1 { margin: .65rem 0 .45rem; font: 700 clamp(1.8rem, 5vw, 2.65rem)/1.2 var(--serif); }
+  .npc-index-desc { margin: 0; font-size: .92rem; color: var(--ink-soft); }
+  .npc-index-guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .8rem; padding: 0; margin: 0; list-style: none; }
+  .npc-index-guide { display: flex; flex-direction: column; height: 100%; padding: 1.1rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--paper); text-decoration: none; color: var(--ink); }
+  .npc-index-guide:hover, .npc-index-guide:focus-visible { border-color: var(--accent); }
+  .npc-index-case { color: var(--accent); font-size: .84rem; font-weight: 700; }
+  .npc-index-guide h2 { margin: .3rem 0 .4rem; font: 700 1.18rem/1.4 var(--serif); }
+  .npc-index-guide p { margin: 0 0 1rem; font-size: .9rem; color: var(--ink-soft); }
+  .npc-index-guide footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem; margin-top: auto; padding-top: .65rem; border-top: 1px solid var(--line); font-size: .8rem; color: var(--ink-soft); }
+  .npc-index-guide footer span:last-child { color: var(--accent); font-weight: 650; }
+</style>

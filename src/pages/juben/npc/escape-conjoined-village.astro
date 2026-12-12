@@ -3,7 +3,7 @@
 // 素材原文本身公开，这里做成纯静态页：拿到链接即可看，无需登录 / 无需 DM 身份。
 // 页面 noindex，不进搜索引擎索引；顶部保留软提示，别在玩家面前打开即可。
 // 剧透数据是下方 script 里的静态常量，不依赖私库本地路径，构建自包含。
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
@@ -31,7 +31,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <button type="button" id="npc-next" class="is-main">下一页 →</button>
       </div>
       <div class="npc-hintkey">点按钮翻页 · 电脑按 ← → · 手机左右滑动 · 圆点可跳页</div>
-      <a class="npc-back" href={import.meta.env.BASE_URL + 'juben/'}>← 返回剧本研究室</a>
+      <nav class="npc-back" aria-label="返回导航">
+        <a href={import.meta.env.BASE_URL + 'juben/npc/'}>← 返回 NPC 演绎资料目录</a>
+        <a href={import.meta.env.BASE_URL + 'juben/?case=escape-conjoined-village#dm-vault'}>本卷 DM 档案 ↗</a>
+      </nav>
     </div>
   </div>
 </BaseLayout>
@@ -109,7 +112,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   .npc-nav button.is-main{background:var(--npc-gold);color:#fff;border-color:var(--npc-gold);flex:2}
   .npc-nav button.is-main:hover:not(:disabled){background:#956d20;color:#fff}
   .npc-hintkey{text-align:center;font-size:10.5px;color:#a99e8e;margin-top:10px}
-  .npc-back{display:inline-block;margin:18px auto 0;color:var(--npc-gold);font-size:12px;text-decoration:none}
+  .npc-back{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin:18px auto 0;font-size:12px}
+  .npc-back a{color:var(--npc-gold);text-decoration:none}
   @media (max-width:520px){
     .npc-page{padding:20px 14px 48px}
     .npc-head h1{font-size:21px}

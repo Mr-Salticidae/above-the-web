@@ -32,6 +32,7 @@ const shelfGroups = [...caseGroups, fallbackGroup]
       <nav class="juben-hero-nav" aria-label="栏目导航">
         <a href="#library-title">选择剧本 <span aria-hidden="true">↓</span></a>
         <a href="#dm-vault">DM 档案库 <span aria-hidden="true">↓</span></a>
+        <a href={import.meta.env.BASE_URL + 'juben/npc/'}>NPC 演绎目录 <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
@@ -132,7 +133,7 @@ const shelfGroups = [...caseGroups, fallbackGroup]
               <a id="case-map-link" hidden>全案关系图 <i aria-hidden="true">↗</i></a>
               <a id="npc-guide-link" href={import.meta.env.BASE_URL + 'juben/yamayuri-npc/'} hidden>NPC 演绎手册 <i aria-hidden="true">↗</i></a>
               <a id="timeline-link" href={`?case=${first.id}&module=${first.modules[1].slug}#dm-vault`}>故事与时间线 <i aria-hidden="true">↗</i></a>
-              <a id="npc-link" href={`${import.meta.env.BASE_URL}juben/npc/`} hidden>半仙演绎卡 <i aria-hidden="true">↗</i></a>
+              <a id="npc-link" href={import.meta.env.BASE_URL + 'juben/npc/escape-conjoined-village/'} hidden>半仙演绎卡 <i aria-hidden="true">↗</i></a>
             </div>
           </nav>
 

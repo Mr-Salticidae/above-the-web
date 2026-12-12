@@ -214,3 +214,18 @@ test('training rerenders retain checks and focus, scrolling honors reduced motio
   assert.match(page, /sync\.status\(\)\.state === 'synced'/);
   assert.match(page, /这条续读记录仅保证保留在本机/);
 });
+
+test('NPC 演绎资料目录收录出逃连体村与山百合入口，且两页均可返回目录', () => {
+  const npcIndex = readFileSync(new URL('../src/pages/juben/npc/index.astro', import.meta.url), 'utf8');
+  const escapeNpc = readFileSync(new URL('../src/pages/juben/npc/escape-conjoined-village.astro', import.meta.url), 'utf8');
+  const yamayuriNpc = readFileSync(new URL('../src/pages/juben/yamayuri-npc.astro', import.meta.url), 'utf8');
+
+  assert.match(npcIndex, /出逃连体村/);
+  assert.match(npcIndex, /juben\/npc\/escape-conjoined-village\//);
+  assert.match(npcIndex, /山百合怒放的冬夜/);
+  assert.match(npcIndex, /juben\/yamayuri-npc\//);
+  assert.match(escapeNpc, /juben\/npc\//);
+  assert.match(yamayuriNpc, /juben\/npc\//);
+  assert.match(page, /juben\/npc\//);
+  assert.match(page, /juben\/npc\/escape-conjoined-village\//);
+});
