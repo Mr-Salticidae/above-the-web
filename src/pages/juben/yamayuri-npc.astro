@@ -7,9 +7,9 @@ const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&v
 <BaseLayout title="山百合怒放的冬夜 · NPC 演绎手册" description="两场庭审的证人、搜证私演和休息厅交接。" section="juben" noindex={true}>
   <div class="rehearsal">
     <header class="rehearsal-head">
-      <a href={vaultUrl}>← 返回本卷 DM 档案</a>
-      <p>山百合怒放的冬夜</p>
-      <h1>NPC 演绎手册</h1>
+      <p class="rehearsal-kicker">山百合怒放的冬夜 · 庭审与还原</p>
+      <h1>NPC 演绎复习卡</h1>
+      <p class="rehearsal-warning">含剧透 · 仅供 DM 与演绎人员阅读</p>
     </header>
 
     <div class="rehearsal-status" id="rehearsal-status">
@@ -19,45 +19,60 @@ const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&v
     </div>
 
     <section id="rehearsal-deck" aria-label="演绎翻页卡" hidden>
+      <progress id="rehearsal-progress" aria-label="当前页进度" value="1" max="1"></progress>
+      <div class="rehearsal-meta">
+        <p id="rehearsal-count" aria-live="polite"></p>
+        <nav id="rehearsal-dots" aria-label="按页跳转"></nav>
+      </div>
       <div class="rehearsal-controls">
         <label for="rehearsal-select">跳到角色或场次</label>
         <select id="rehearsal-select"></select>
-        <p id="rehearsal-count" aria-live="polite"></p>
       </div>
       <article id="rehearsal-card" tabindex="-1"></article>
       <nav class="rehearsal-nav" aria-label="演绎手册翻页">
         <button type="button" id="rehearsal-prev">← 上一页</button>
         <button type="button" id="rehearsal-next">下一页 →</button>
       </nav>
-      <p class="rehearsal-hint">可按 ← → 或左右滑动翻页</p>
+      <p class="rehearsal-hint">点圆点跳页 · 电脑按 ← → · 手机左右滑动</p>
     </section>
+    <a class="rehearsal-back" href={vaultUrl}>← 返回本卷 DM 档案</a>
     <noscript>此页需要启用 JavaScript 才能在登录后读取手册。</noscript>
   </div>
 </BaseLayout>
 
 <style>
-  .rehearsal { max-width: 49rem; min-height: 72vh; padding: 1.75rem 1rem 4rem; margin: 0 auto; }
-  .rehearsal-head { margin-bottom: 1.35rem; }
-  .rehearsal-head a { color: var(--accent); font-size: .85rem; }
-  .rehearsal-head p { margin: 1.25rem 0 .15rem; color: var(--ink-soft); font-size: .85rem; }
-  .rehearsal-head h1 { margin: 0; font: 700 clamp(1.8rem, 5vw, 2.7rem)/1.15 var(--serif); }
+  .rehearsal { --card-gold: #94691e; max-width: 760px; min-height: 72vh; padding: 1.75rem 1rem 4rem; margin: 0 auto; }
+  .rehearsal-head { text-align: center; margin-bottom: 1rem; }
+  .rehearsal-kicker { margin: 0; color: var(--card-gold); font-size: .76rem; letter-spacing: .15em; font-weight: 700; }
+  .rehearsal-head h1 { margin: .3rem 0 .7rem; font: 700 clamp(1.3rem, 5vw, 1.5rem)/1.25 var(--serif); }
+  .rehearsal-warning { margin: 0; padding: .55rem .8rem; border: 1px solid #edcec8; border-radius: .65rem; color: #a13b30; background: #fdf0ee; font-size: .8rem; }
   .rehearsal-status, #rehearsal-card { background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem, 4vw, 1.6rem); }
   .rehearsal-status p { margin: 0 0 .5rem; }
-  .rehearsal-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .3rem .75rem; margin-bottom: .8rem; }
-  .rehearsal-controls label { grid-column: 1 / -1; color: var(--ink-soft); font-size: .82rem; }
+  #rehearsal-progress { display: block; width: 100%; height: 5px; border: 0; border-radius: 4px; overflow: hidden; appearance: none; background: var(--line); }
+  #rehearsal-progress::-webkit-progress-bar { background: var(--line); }
+  #rehearsal-progress::-webkit-progress-value { background: linear-gradient(90deg, #a97c28, #c8642a); }
+  #rehearsal-progress::-moz-progress-bar { background: linear-gradient(90deg, #a97c28, #c8642a); }
+  .rehearsal-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin: .25rem 0 .45rem; }
+  #rehearsal-dots { display: flex; }
+  #rehearsal-dots button { display: grid; place-items: center; width: clamp(18px, 5.7vw, 24px); height: 28px; border: 0; background: transparent; padding: 0; }
+  #rehearsal-dots button::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #d4c4a9; }
+  #rehearsal-dots button[aria-current="page"]::after { width: 10px; height: 10px; background: var(--card-gold); }
+  .rehearsal-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .75rem; margin-bottom: .8rem; }
+  .rehearsal-controls label { color: var(--ink-soft); font-size: .82rem; }
   #rehearsal-select, .rehearsal button { font: inherit; font-size: .94rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: .65rem; padding: .55rem .75rem; min-height: 2.75rem; }
   #rehearsal-count { margin: 0; color: var(--ink-soft); font-size: .8rem; white-space: nowrap; }
   #rehearsal-card { line-height: 1.75; overflow-wrap: anywhere; touch-action: pan-y pinch-zoom; scroll-margin-top: calc(var(--header-h, 0px) + .7rem); }
-  #rehearsal-card :global(h2), #rehearsal-card :global(h3) { font: 700 1.25rem/1.45 var(--serif); margin: 0 0 .85rem; }
+  #rehearsal-card :global(h2), #rehearsal-card :global(h3) { font: 700 1.2rem/1.45 var(--serif); margin: 0 0 .85rem; }
   #rehearsal-card :global(p) { margin: .75rem 0; }
   #rehearsal-card :global(blockquote) { color: var(--ink-soft); margin: .75rem 0; border-left: 3px solid var(--accent); padding-left: .75rem; }
   #rehearsal-card :global(ul) { padding-left: 1.35rem; }
   #rehearsal-card :global(.md-table) { touch-action: auto; }
-  .rehearsal-nav { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; margin-top: .8rem; }
+  .rehearsal-nav { display: grid; grid-template-columns: 1fr 2fr; gap: .65rem; margin-top: .8rem; }
   .rehearsal button:not(:disabled), #rehearsal-select { cursor: pointer; }
   .rehearsal button:disabled { opacity: .45; }
-  #rehearsal-next:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); }
+  #rehearsal-next:not(:disabled) { color: white; background: var(--card-gold); border-color: var(--card-gold); }
   .rehearsal-hint { text-align: center; font-size: .8rem; color: var(--ink-soft); margin: .65rem 0 0; }
+  .rehearsal-back { display: block; width: fit-content; margin: 1rem auto 0; color: var(--card-gold); font-size: .85rem; }
 </style>
 
 <script>
@@ -75,6 +90,8 @@ const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&v
   const deck = document.querySelector<HTMLElement>('#rehearsal-deck')!;
   const select = document.querySelector<HTMLSelectElement>('#rehearsal-select')!;
   const count = document.querySelector<HTMLElement>('#rehearsal-count')!;
+  const progress = document.querySelector<HTMLProgressElement>('#rehearsal-progress')!;
+  const dots = document.querySelector<HTMLElement>('#rehearsal-dots')!;
   const card = document.querySelector<HTMLElement>('#rehearsal-card')!;
   const prev = document.querySelector<HTMLButtonElement>('#rehearsal-prev')!;
   const next = document.querySelector<HTMLButtonElement>('#rehearsal-next')!;
@@ -114,6 +131,8 @@ const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&v
     card.replaceChildren(...slide.nodes);
     select.value = String(index);
     count.textContent = `第 ${index + 1} / ${slides.length} 页`;
+    progress.value = index + 1;
+    [...dots.children].forEach((dot, position) => dot.setAttribute('aria-current', position === index ? 'page' : 'false'));
     prev.disabled = index === 0;
     next.disabled = index === slides.length - 1;
     if (!updateUrl) return;
@@ -138,6 +157,7 @@ const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&v
     deck.hidden = true;
     slides = [];
     select.replaceChildren();
+    dots.replaceChildren();
     card.replaceChildren();
     status.hidden = false;
     login.hidden = Boolean(token);
@@ -153,6 +173,15 @@ const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&v
       slides = splitCards(doc.markdown);
       if (!slides.length) throw new Error('手册暂时未加载。');
       select.replaceChildren(...slides.map(({ title }, position) => new Option(title.split(' · ')[0], String(position))));
+      progress.max = slides.length;
+      dots.replaceChildren(...slides.map(({ title }, position) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.title = title;
+        dot.setAttribute('aria-label', `第 ${position + 1} 页，${title}`);
+        dot.addEventListener('click', () => showPage(position, true));
+        return dot;
+      }));
       status.hidden = true;
       deck.hidden = false;
       showLinkedPage();
