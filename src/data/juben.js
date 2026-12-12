@@ -789,7 +789,7 @@ export const jubenCases = [
   {
     id: 'yamayuri-winter-night',
     vaultCaseId: '山百合怒放的冬夜',
-    workspaces: { run: '00_开本速查卡', review: '00_DM故事读本', board: '09_白板演示_逐笔跟画', clues: '04_两轮搜证现场发卡表', 'case-map': '10_全案关系图' },
+    workspaces: { run: '00_开本速查卡', review: '00_DM故事读本', board: '09_白板演示_逐笔跟画', clues: '04_两轮搜证现场发卡表', 'case-map': '10_全案关系图', 'npc-guide': '11_NPC演绎手册' },
     title: '山百合怒放的冬夜',
     english: 'THE WINTER NIGHT OF BLOOMING YAMAYURI',
     status: '学习包完成 · 待首开',
@@ -824,8 +824,8 @@ export const jubenCases = [
       {
         slug: 'witness-rehearsal',
         title: '排练七证人演绎',
-        desc: '第二次庭审是本卷的灵魂。每位证人都有自己的立场与说法，主持人要能听出哪句是谎言。',
-        docId: '00_开本速查卡',
+        desc: '按一审两位、二审五位排练。翻角色卡确认开场证词、追问后的反应，以及退场时机。',
+        docId: '11_NPC演绎手册',
         challenge: '挑两位证人，各写三行表演要点，并标出他最想隐瞒的那一句。',
         deliverable: '一份证人演绎提纲',
         checks: ['我能区分证人的表面说法与真实动机', '我知道哪几位需要被驱离', '我准备了换装与人手方案'],

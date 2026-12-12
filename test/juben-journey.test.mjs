@@ -84,7 +84,7 @@ const EXPECTED_DOC_IDS = {
   'yamayuri-winter-night': [
     '00_DM故事读本',
     '00_DM主持学习手册',
-    '00_开本速查卡',
+    '11_NPC演绎手册',
     '04_两轮搜证现场发卡表',
   ],
 };
