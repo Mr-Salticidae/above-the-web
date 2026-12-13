@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-14",
+  "headline": "GPT-6.3 Astra 开放 Computer Use，Codex 支持持久化多步任务",
+  "items": [
+    {
+      "title": "GPT-6.3 Astra 学会自主操作微缩胶片扫描仪",
+      "summary": "历史学者 Mark Humphries 测试发现，GPT-6.3 Astra 通过 Computer Use 在 20 分钟内学会自主操作微缩胶片扫描仪，涵盖调焦、缩放和文件命名。系统处理每页耗时 3.7 秒，单卷成本约 50 美分。AI agent 开始介入实体档案操作，创作者可关注其在物理媒介数字化流程中的应用潜力。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/gpt-6-3-astra-learned-to-run-a-robotic-microfilm-scanner-in-20-minutes",
+      "featured": true
+    },
+    {
+      "title": "OpenAI 公布 Codex Persistent Mode 细节",
+      "summary": "OpenAI 介绍了 Codex 的 Persistent Mode，使 GPT-6.3 Astra 能在无需反复提示的情况下持续推进多步骤项目，包括应用迁移和 3D 场景搭建。系统在「Resting」状态不消耗 token，但用户可能更快触及用量上限。对需要长周期迭代的 AI 视频或 3D 创作者而言，这降低了手动接续上下文的频率。",
+      "category": "工具",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/openai-details-codexs-persistent-mode-for-keeping-gpt-6-3-astra-working-without-repeated-prompts",
+      "featured": true
+    },
+    {
+      "title": "实测：主流 AI Agent 用一千美元创业均未盈利",
+      "summary": "Andon Labs 给 GPT-6.2 Astra、Claude Fable 5.2 和 Gemini 4 Neon 各 1000 美元启动真实业务，15 个创业项目无一盈利。GPT 控制了支出但未获客，Claude 销售额最高，Gemini 则错误陈述了账户持有人身份。目前 AI agent 仍无法独立完成商业闭环，创作者不宜将其直接用于自动化变现流程。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/three-leading-ai-models-each-got-1000-to-start-a-business-and-all-15-companies-lost-money",
+      "featured": false
+    },
+    {
+      "title": "斯坦福将管理学理论引入 AI Agent 团队设计",
+      "summary": "斯坦福研究人员尝试将数十年的人类组织管理研究成果应用于 AI agent 协作。早期测试中，基于该原则设计的 agent 系统在困难数学题上达到 78% 的解决率，而独立工作的 agent 仅为 35%，但前者的运行成本接近后者的三倍。对使用多 agent 工作流的创作者来说，团队协作架构会直接影响产出质量与算力开销。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/how-decades-of-human-management-research-could-guide-the-design-of-ai-agent-teams",
+      "featured": false
+    },
+    {
+      "title": "TechCrunch 分析网络流传的 AI 维京风格视频",
+      "summary": "TechCrunch 发文分析了近期在网络传播的一批 AI 生成维京主题视频，指出这类视觉符号与极右翼政治运动存在长期关联。文章提醒受众注意 AI 批量生成的特定文化意象背后可能隐含的传播意图。图像和视频创作者在使用此类题材时需留意语境风险。",
+      "category": "行业",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/13/theres-more-to-the-ai-viking-slop-thats-circulating-the-internet",
+      "featured": false
+    },
+    {
+      "title": "英国 AI 安全研究所发布前沿模型首批指南",
+      "summary": "英国 AI 安全研究所发布了三份技术指南，规定前沿 AI 开发者应如何监控系统、报告研究并记录风险。Anthropic、Google DeepMind 和 OpenAI 参与了草案反馈，但研究所表示仅遵循指南不足以认定开发者安全。政策框架逐步落地，面向海外平台分发的创作者需跟进合规要求的变化。",
+      "category": "政策",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/britains-ai-safety-watchdog-laid-out-its-first-playbook-for-frontier-models",
+      "featured": false
+    }
+  ]
+}
