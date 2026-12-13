@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">蛛网之上</string>
+    <string name="offline_title">暂时连不上蛛网之上</string>
+    <string name="offline_desc">请检查手机网络连接，或稍后重试。</string>
+    <string name="offline_retry">重新加载</string>
+    <string name="back_exit_hint">再按一次退出蛛网之上</string>
+</resources>
