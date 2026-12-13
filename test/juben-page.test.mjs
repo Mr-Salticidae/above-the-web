@@ -35,28 +35,34 @@ test('an explicit valid case deep link ignores a different remote last-reading s
   assert.deepEqual(transitions, [['mark', 'explicit-case']]);
 });
 
-test('remote last-reading still resumes only without an explicit case and uses canonical replacement', () => {
+test('remote last-reading shows a resume hint without auto-opening when no case is selected', () => {
   const transitions = [];
   const store = {
     lastReading: () => ({ caseId: 'remote-case', at: Date.now() }),
-    markReading: () => false,
+    markReading: (caseId) => transitions.push(['mark', caseId]) && false,
   };
   const settleSpot = new Function(
     'store', 'selected', 'explicitCase', 'userPicked', 'sync', 'spotSettled',
-    'selectCase', 'showResume', 'RESUME_MAX_AGE', 'location',
+    'selectCase', 'showResume', 'RESUME_MAX_AGE',
     `${pageFunction('settleSpot')}; return settleSpot;`,
   )(
-    store, 'first-case', false, false, null, false,
+    store, null, false, false, null, false,
     (...args) => transitions.push(['select', ...args]),
-    () => transitions.push(['resume']),
+    (spot) => transitions.push(['resume', spot.caseId]),
     60 * 24 * 60 * 60_000,
-    { hash: '#dm-vault' },
   );
 
   settleSpot(true);
-  assert.equal(transitions[0][0], 'select');
-  assert.equal(transitions[0][1], 'remote-case');
-  assert.equal(transitions[0][2], 'replace');
+  assert.deepEqual(transitions, [['resume', 'remote-case']]);
+});
+
+test('default /juben/ view does not hardcode virtual-game or auto-open any case', () => {
+  assert.doesNotMatch(page, /item\.id === 'virtual-game'/);
+  assert.doesNotMatch(page, /const first = jubenCases\[0\]/);
+  assert.match(page, /<section class="juben-detail-wrap" id="juben-detail-wrap" aria-label="当前剧本" hidden>/);
+  assert.doesNotMatch(page, /caseId:\s*query\.get\('case'\)\s*\|\|\s*jubenCases\[0\]/);
+  assert.match(page, /if \(!pendingMission\?\.caseId\) return null;/);
+  assert.match(page, /if \(!byId\.has\(requestedCase\)\) \{\r?\n\s*clearSelection\(\);/);
 });
 
 test('history writer pushes explicit navigation, replaces canonicalization, and preserves hash when asked', () => {
@@ -84,7 +90,7 @@ test('history writer pushes explicit navigation, replaces canonicalization, and 
   assert.equal(calls.length, 2);
 
   assert.match(page, /window\.addEventListener\('popstate'/);
-  assert.match(page, /selectCase\(caseId, false, true, params\.get\('module'\) \|\| ''\)/);
+  assert.match(page, /selectCase\(requestedCase, false, true, params\.get\('module'\) \|\| ''\)/);
   assert.match(page, /function selectMission\(slug, historyMode = 'push'/);
 });
 

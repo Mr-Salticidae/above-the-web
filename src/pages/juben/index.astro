@@ -6,8 +6,6 @@ import { jubenCases, comparisonRows, methodSteps, caseFacets, caseGroups, fallba
 import { KB_REPO, KB_BRANCH } from '../../lib/site.mjs';
 import '../../styles/relation-graph.css';
 
-const first = jubenCases[0];
-const workspaceCase = jubenCases.find((item) => item.id === 'virtual-game');
 const deconstructSkillUrl = `${KB_REPO}/tree/${KB_BRANCH}/07_skill存档/juben-deconstruct`;
 
 // 对照表默认选前两卷：打开即有内容可看，不必先动手选。
@@ -77,7 +75,7 @@ const shelfGroups = [...caseGroups, fallbackGroup]
             <div class="juben-case-list">
               {group.cases.map((item) => (
                 <button
-                  class:list={['juben-case-card', { 'is-active': item.id === first.id }]}
+                  class="juben-case-card"
                   type="button"
                   data-case={item.id}
                   data-status={item.statusKey}
@@ -85,7 +83,7 @@ const shelfGroups = [...caseGroups, fallbackGroup]
                   data-level={item.level}
                   data-duration={durationBucketOf(item)}
                   data-search={`${item.title} ${item.english} ${item.genre} ${item.level} ${item.tags.join(' ')} ${item.compare.dm}`}
-                  aria-pressed={item.id === first.id ? 'true' : 'false'}
+                  aria-pressed="false"
                 >
                   <span class={`juben-status ${item.statusKey}`}>{item.status}</span>
                   <strong>{item.title}</strong>
@@ -99,40 +97,40 @@ const shelfGroups = [...caseGroups, fallbackGroup]
         ))}
       </div>
       <p class="juben-empty" id="juben-empty" hidden>没有找到对应档案，换个关键词或清空筛选试试。</p>
+      <div class="juben-resume" id="juben-resume" hidden></div>
     </section>
 
-    <section class="juben-detail-wrap" aria-label="当前剧本">
-      <article class="juben-detail" id="juben-detail" data-tone={first.tone}>
+    <section class="juben-detail-wrap" id="juben-detail-wrap" aria-label="当前剧本" hidden>
+      <article class="juben-detail" id="juben-detail">
           <header class="juben-detail-head">
             <div>
-              <p class="juben-detail-code" id="detail-code">{first.english}</p>
-              <h3 id="detail-title" aria-live="polite">{first.title}</h3>
+              <p class="juben-detail-code" id="detail-code"></p>
+              <h3 id="detail-title" aria-live="polite"></h3>
             </div>
-            <span class="juben-detail-status" id="detail-status">{first.status}</span>
+            <span class="juben-detail-status" id="detail-status"></span>
           </header>
 
-          <p class="juben-resume" id="juben-resume" hidden></p>
-          <p class="juben-detail-intro" id="detail-intro">{first.intro}</p>
+          <p class="juben-detail-intro" id="detail-intro"></p>
 
           <dl class="juben-facts" id="detail-facts">
-            <div><dt>配置</dt><dd id="fact-players">{first.players}</dd></div>
-            <div><dt>时长</dt><dd id="fact-duration">{first.duration}</dd></div>
-            <div><dt>类型</dt><dd id="fact-genre">{first.genre}</dd></div>
-            <div><dt>建议</dt><dd id="fact-level">{first.level}</dd></div>
+            <div><dt>配置</dt><dd id="fact-players"></dd></div>
+            <div><dt>时长</dt><dd id="fact-duration"></dd></div>
+            <div><dt>类型</dt><dd id="fact-genre"></dd></div>
+            <div><dt>建议</dt><dd id="fact-level"></dd></div>
           </dl>
 
           <nav class="juben-study-links" aria-label="本卷学习入口">
             <div class="juben-study-main">
-              {workspaceCase && <a class="juben-study-primary" id="run-link" href={`?case=${workspaceCase.id}&view=run#dm-vault`}><strong>现场带本</strong><span>主持步骤、计时与音频</span><i aria-hidden="true">↗</i></a>}
-              <a id="private-link" href={`?case=${first.id}&module=${first.modules[0].slug}#dm-vault`}><strong>DM 学习手册</strong><span>开场准备与流程拆解</span><i aria-hidden="true">↗</i></a>
+              <a class="juben-study-primary" id="run-link" href="#dm-vault" hidden><strong>现场带本</strong><span>主持步骤、计时与音频</span><i aria-hidden="true">↗</i></a>
+              <a id="private-link" href="#dm-vault"><strong>DM 学习手册</strong><span>开场准备与流程拆解</span><i aria-hidden="true">↗</i></a>
             </div>
             <div class="juben-study-shortcuts">
-              {workspaceCase && <a id="review-link" href={`?case=${workspaceCase.id}&view=review#dm-vault`}>案件复盘 <i aria-hidden="true">↗</i></a>}
-              {workspaceCase && <a id="board-link" href={`?case=${workspaceCase.id}&view=board#dm-vault`}>白板演练 <i aria-hidden="true">↗</i></a>}
+              <a id="review-link" href="#dm-vault" hidden>案件复盘 <i aria-hidden="true">↗</i></a>
+              <a id="board-link" href="#dm-vault" hidden>白板演练 <i aria-hidden="true">↗</i></a>
               <a id="clues-link" hidden>搜证发卡表 <i aria-hidden="true">↗</i></a>
               <a id="case-map-link" hidden>全案关系图 <i aria-hidden="true">↗</i></a>
               <a id="npc-guide-link" href={import.meta.env.BASE_URL + 'juben/yamayuri-npc/'} hidden>NPC 演绎手册 <i aria-hidden="true">↗</i></a>
-              <a id="timeline-link" href={`?case=${first.id}&module=${first.modules[1].slug}#dm-vault`}>故事与时间线 <i aria-hidden="true">↗</i></a>
+              <a id="timeline-link" href="#dm-vault">故事与时间线 <i aria-hidden="true">↗</i></a>
               <a id="npc-link" href={import.meta.env.BASE_URL + 'juben/npc/escape-conjoined-village/'} hidden>半仙演绎卡 <i aria-hidden="true">↗</i></a>
             </div>
           </nav>
@@ -145,11 +143,11 @@ const shelfGroups = [...caseGroups, fallbackGroup]
                 <h4 id="learning-title">四关主持训练</h4>
               </div>
               <div class="juben-learning-status">
-                <span id="progress-label">0 / {first.modules.length}</span>
+                <span id="progress-label">0 / 4</span>
                 <button type="button" class="juben-sync" id="sync-badge" data-state="guest" hidden>本机记录</button>
               </div>
             </div>
-            <div class="juben-progress-track" id="progress-track" role="progressbar" aria-label="当前剧本学习进度" aria-valuemin="0" aria-valuemax={first.modules.length} aria-valuenow="0">
+            <div class="juben-progress-track" id="progress-track" role="progressbar" aria-label="当前剧本学习进度" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
               <b id="progress-bar"></b>
             </div>
             <div class="juben-training-callout">
@@ -159,11 +157,7 @@ const shelfGroups = [...caseGroups, fallbackGroup]
             <div class="juben-mission-map" id="mission-map" aria-label="训练关卡"></div>
             <details class="juben-training-checklist">
             <summary>学习清单与进度</summary>
-            <div class="juben-module-list" id="module-list">
-              {first.modules.map((module, index) => (
-                <span>{index + 1}. {module.title}</span>
-              ))}
-            </div>
+            <div class="juben-module-list" id="module-list"></div>
             <div class="juben-learning-actions">
               <button type="button" id="copy-path">复制学习清单</button>
               <button type="button" id="reset-progress">清空本卷进度</button>
@@ -171,11 +165,11 @@ const shelfGroups = [...caseGroups, fallbackGroup]
             </details>
             <section class="juben-trainer" id="juben-trainer" aria-labelledby="trainer-title">
               <header>
-                <div><p class="juben-kicker" id="trainer-step">Mission 01 / 04</p><h5 id="trainer-title">{first.modules[0].title}</h5></div>
+                <div><p class="juben-kicker" id="trainer-step">Mission 01 / 04</p><h5 id="trainer-title"></h5></div>
                 <span id="trainer-state">进行中</span>
               </header>
-              <p class="juben-trainer-challenge" id="trainer-challenge">{first.modules[0].challenge}</p>
-              <p class="juben-trainer-deliverable"><span>本关产出</span><strong id="trainer-deliverable">{first.modules[0].deliverable}</strong></p>
+              <p class="juben-trainer-challenge" id="trainer-challenge"></p>
+              <p class="juben-trainer-deliverable"><span>本关产出</span><strong id="trainer-deliverable"></strong></p>
               <label class="juben-trainer-draft">
                 <span>脱稿草稿 <small>只保存在本机，可留空，直接口头复述也算</small></span>
                 <textarea id="trainer-draft" rows="4" maxlength="4000" placeholder="合上资料，用自己的话写几句；卡住的地方正是下一遍要看的。"></textarea>
@@ -186,7 +180,7 @@ const shelfGroups = [...caseGroups, fallbackGroup]
               </fieldset>
               <p class="juben-trainer-status" id="trainer-status" role="status" tabindex="-1"></p>
               <div class="juben-trainer-actions">
-                <a id="trainer-doc" href={`?case=${first.id}&module=${first.modules[0].slug}#dm-vault`}>打开本关档案 <span aria-hidden="true">→</span></a>
+                <a id="trainer-doc" href="#dm-vault">打开本关档案 <span aria-hidden="true">→</span></a>
                 <button type="button" id="trainer-complete">完成本关</button>
                 <button type="button" id="trainer-next" hidden>进入下一关 <span aria-hidden="true">→</span></button>
               </div>
@@ -196,7 +190,7 @@ const shelfGroups = [...caseGroups, fallbackGroup]
           <section class="juben-quiz" aria-labelledby="quiz-title">
             <div>
               <h4 id="quiz-title">脱稿复述一题</h4>
-              <p id="quiz-question">{first.questions[0]}</p>
+              <p id="quiz-question"></p>
               <button type="button" id="next-question">换一道 <span aria-hidden="true">→</span></button>
             </div>
           </section>
@@ -321,10 +315,16 @@ const shelfGroups = [...caseGroups, fallbackGroup]
     const recentDocs = new Map();
     let vaultGeneration = 0;
     const query = new URLSearchParams(location.search);
-    let pendingMission = {
-      caseId: query.get('case') || jubenCases[0]?.id,
-      moduleSlug: query.get('module') || jubenCases[0]?.modules[0]?.slug,
-    };
+    const askedCaseId = query.get('case');
+    const matchedInitialCase = askedCaseId
+      ? jubenCases.find((item) => item.id === askedCaseId || item.vaultCaseId === askedCaseId)
+      : null;
+    let pendingMission = matchedInitialCase
+      ? {
+        caseId: matchedInitialCase.id,
+        moduleSlug: query.get('module') || matchedInitialCase.modules[0]?.slug,
+      }
+      : null;
 
     const setState = (text) => { state.textContent = text; };
     const identityKey = (value) => value ? `${value.id}:${isDm(value) ? 'dm' : 'member'}` : 'guest';
@@ -400,6 +400,7 @@ const shelfGroups = [...caseGroups, fallbackGroup]
     }
 
     function missionTarget() {
+      if (!pendingMission?.caseId) return null;
       return resolveVaultMission(jubenCases, manifest?.cases || [], pendingMission.caseId, pendingMission.moduleSlug);
     }
 
@@ -414,7 +415,11 @@ const shelfGroups = [...caseGroups, fallbackGroup]
         directPrivateCase = null;
       }
       const target = missionTarget();
-      if (!target) return null;
+      if (!target) {
+        activeCase = null;
+        activeDoc = null;
+        return null;
+      }
       activeCase = target.vaultCaseId;
       activeDoc = target.manifestCase ? target.docId : null;
       const view = requestedWorkspace();
@@ -542,6 +547,7 @@ const shelfGroups = [...caseGroups, fallbackGroup]
     }
 
     function renderDocList() {
+      if (!activeCase) return '';
       const caseData = manifest.cases.find((entry) => entry.id === activeCase);
       if (!caseData) return '<p class="juben-vault-msg" data-tone="error">当前剧本的 DM 档案尚未发布。可从卷宗列表选择已发布的剧本。</p>';
       const flat = vaultDocList(caseData);
@@ -677,9 +683,11 @@ const shelfGroups = [...caseGroups, fallbackGroup]
       document.querySelector('[data-vault-return]')?.addEventListener('click', () => requestMission(pendingMission.caseId, pendingMission.moduleSlug, true));
 
       if (activeDoc) openDoc(activeCase, activeDoc);
-      else document.getElementById('vault-reader-doc').innerHTML = target && !target.manifestCase
-        ? '<p class="juben-vault-msg" data-tone="error">这卷公开训练还没有对应的 DM 档案，未打开其他卷宗代替。</p>'
-        : '<p class="juben-vault-loading">这一卷还没有文档。</p>';
+      else document.getElementById('vault-reader-doc').innerHTML = !activeCase && !directPrivateCase
+        ? '<p class="juben-vault-loading">请先从上方书架或卷宗列表选择一个剧本，再查阅 DM 档案正文。</p>'
+        : target && !target.manifestCase
+          ? '<p class="juben-vault-msg" data-tone="error">这卷公开训练还没有对应的 DM 档案，未打开其他卷宗代替。</p>'
+          : '<p class="juben-vault-loading">这一卷还没有文档。</p>';
     }
 
     async function renderForUser() {
@@ -709,7 +717,16 @@ const shelfGroups = [...caseGroups, fallbackGroup]
 
     window.addEventListener('atw-juben-mission', (event) => {
       const { caseId, moduleSlug } = event.detail || {};
-      if (!caseId || !moduleSlug) return;
+      if (!caseId) {
+        pendingMission = null;
+        directPrivateCase = null;
+        activeCase = null;
+        activeDoc = null;
+        if (!user) updateGateLinks();
+        if (manifest && isDm(user) && document.getElementById('vault-reader')) renderReader();
+        return;
+      }
+      if (!moduleSlug) return;
       pendingMission = { caseId, moduleSlug };
       directPrivateCase = null;
       if (!user) updateGateLinks();
@@ -825,9 +842,14 @@ const shelfGroups = [...caseGroups, fallbackGroup]
   .juben-case-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 12px 28px -20px rgba(var(--shadow), .7); }
   .juben-case-card.is-active { border-color: var(--accent); box-shadow: inset 3px 0 var(--accent); }
   .juben-status { grid-column: 2; grid-row: 1; align-self: center; justify-self: end; padding: .08rem .35rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-soft); font-size: .64rem; white-space: nowrap; }
-  /* 接着上次读：只在「没指定卷、由本机记录恢复」时出现一行，随后切卷即收起 */
-  .juben-resume { margin: 0; padding: .7rem 1.7rem 0; color: var(--ink-soft); font-size: .68rem; letter-spacing: .04em; }
-  .juben-resume b { color: var(--case-accent); font-weight: 600; }
+  /* 接着上次读：未选剧本时给一条轻提示入口，点击才展开，不再自动强开 */
+  .juben-resume { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1rem; margin: 1.15rem 0 0; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-2); color: var(--ink-soft); font-size: .74rem; letter-spacing: .03em; }
+  .juben-resume[hidden] { display: none; }
+  .juben-resume b { color: var(--accent); font-weight: 600; }
+  :global(.juben-resume-btn) { flex: none; padding: .38rem .75rem; border: 1px solid var(--accent); border-radius: 999px; background: transparent; color: var(--accent); font: inherit; font-size: .72rem; cursor: pointer; }
+  :global(.juben-resume-btn:hover) { background: var(--accent); color: var(--paper); }
+  .juben-detail-wrap { margin-top: 1.35rem; scroll-margin-top: var(--header-h); }
+  .juben-detail-wrap[hidden] { display: none; }
   .juben-status.learning { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
   .juben-case-card strong { grid-column: 1; grid-row: 1; font-family: var(--serif); font-size: 1.12rem; }
   .juben-case-card small { grid-column: 1 / -1; margin-top: .25rem; color: var(--ink-soft); font-size: .59rem; letter-spacing: .07em; }
@@ -1261,6 +1283,7 @@ const shelfGroups = [...caseGroups, fallbackGroup]
     const search = document.getElementById('juben-search');
     const empty = document.getElementById('juben-empty');
     const result = document.getElementById('juben-result');
+    const detailWrap = document.getElementById('juben-detail-wrap');
     const detail = document.getElementById('juben-detail');
     const moduleList = document.getElementById('module-list');
     // 多维筛选：每个维度独立记录选中值，组内互斥、组间取交集。
@@ -1330,23 +1353,16 @@ const shelfGroups = [...caseGroups, fallbackGroup]
       }
     }
 
-    // 打开时没指定卷：接着上次读到的那一卷（60 天内的记录，超了就当没读过）。
-    // 指定了 ?case= 就完全听链接的——从个人中心点某一卷进来不该被「上次」劫走。
+    // 打开时没指定卷：默认停留在书架，不自动展开任何剧本。
+    // 若 60 天内有上次阅读记录，仅展示轻提示入口，由用户点击决定是否继续。
+    // 指定了 ?case= 就完全听链接的——从个人中心或深链点进来直接展开该卷。
     const RESUME_MAX_AGE = 60 * 24 * 60 * 60_000;
     const askedCase = new URLSearchParams(location.search).get('case');
     const askedModule = new URLSearchParams(location.search).get('module') || '';
     const explicitCase = byId.has(askedCase);
-    let selected = askedCase;
-    let resumedFrom = null;
-    if (!byId.has(selected)) {
-      const last = store.lastReading();
-      if (last && Date.now() - last.at < RESUME_MAX_AGE) {
-        selected = last.caseId;
-        resumedFrom = last;
-      } else {
-        selected = cases[0]?.id;
-      }
-    }
+    let selected = explicitCase ? askedCase : null;
+    const initialLast = !explicitCase ? store.lastReading() : null;
+    const resumedFrom = initialLast && Date.now() - initialLast.at < RESUME_MAX_AGE ? initialLast : null;
 
     // ---------- 跨设备同步 ----------
     // 本地永远先认，网络只是后台对账；徽章常显状态，不弹窗打断。
@@ -1354,17 +1370,23 @@ const shelfGroups = [...caseGroups, fallbackGroup]
     const badge = document.getElementById('sync-badge');
 
     // 换设备首开时本机是空的，真正的「上次读到」要等首轮拉取下来才知道。
-    // 所以先别急着记位置（否则会用当前默认卷把服务端那条盖掉），拉完再定。
+    // 所以先别急着记位置，拉完再定。
     let spotSettled = false;
-    let userPicked = false; // 用户自己点过卷：之后不再自动跳转
+    let userPicked = false; // 用户自己点过卷：不再展示未选态的续读提示
 
     function showResume(spot) {
       const resume = document.getElementById('juben-resume');
-      if (!resume) return;
-      const title = byId.get(spot.caseId)?.title || '';
+      if (!resume || !spot) return;
+      const item = byId.get(spot.caseId);
+      if (!item) return;
       const synced = store.owner !== GUEST_OWNER && sync?.enabled && sync.status().state === 'synced';
       const restoreCopy = synced ? '此账号已同步，换台设备登录也会接上。' : '这条续读记录仅保证保留在本机。';
-      resume.innerHTML = `接着上次读：<b>《${title}》</b> · ${relativeTime(spot.at)}。${restoreCopy}`;
+      resume.innerHTML = `<span>上次读到：<b>《${item.title}》</b> · ${relativeTime(spot.at)}。${restoreCopy}</span><button type="button" class="juben-resume-btn">继续阅读 <span aria-hidden="true">→</span></button>`;
+      resume.querySelector('.juben-resume-btn')?.addEventListener('click', () => {
+        userPicked = true;
+        selectCase(spot.caseId);
+        detailWrap?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+      });
       resume.hidden = false;
     }
 
@@ -1373,16 +1395,13 @@ const shelfGroups = [...caseGroups, fallbackGroup]
       spotSettled = true;
       const last = store.lastReading();
       const fresh = last && Date.now() - last.at < RESUME_MAX_AGE;
-      // 服务端那份指向另一卷，且用户还没动手：跟过去，并说明为什么
-      if (fresh && last.caseId !== selected && !userPicked && !explicitCase) {
-        selected = last.caseId;
-        selectCase(last.caseId, 'replace', true, '', location.hash);
-        showResume(last);
+      // 未指定卷且用户尚未点选：只展示「上次读到」轻提示，不自动强开也不写入阅读记录
+      if (!selected && !userPicked && !explicitCase) {
+        if (fresh) showResume(last);
         return;
       }
-      // 否则按当前这一卷记一笔；十分钟内重复进入不会重复写
-      if (store.markReading(selected) && sync) sync.note();
-      if (remote && fresh && last.caseId === selected) showResume(last);
+      // 仅在确实选中了某卷时记一笔；十分钟内重复进入不会重复写
+      if (selected && store.markReading(selected) && sync) sync.note();
     }
 
     async function startSync() {
@@ -1435,8 +1454,10 @@ const shelfGroups = [...caseGroups, fallbackGroup]
       // 'remote' 是服务端自己下发的，不能反手再推一次（会变成乒乓）。
       if (sync && reason !== 'remote') sync.note();
       if (reason === 'toggle') return;
-      renderModules(byId.get(selected));
-      renderTrainer(byId.get(selected));
+      if (selected) {
+        renderModules(byId.get(selected));
+        renderTrainer(byId.get(selected));
+      }
       syncCardProgress();
     });
 
@@ -1664,10 +1685,24 @@ const shelfGroups = [...caseGroups, fallbackGroup]
       }
     }
 
+    function clearSelection() {
+      selected = null;
+      selectedMissionSlug = '';
+      if (detailWrap) detailWrap.hidden = true;
+      cards.forEach((card) => {
+        card.classList.remove('is-active');
+        card.setAttribute('aria-pressed', 'false');
+      });
+      const last = store.lastReading();
+      if (last && Date.now() - last.at < RESUME_MAX_AGE) showResume(last);
+      window.dispatchEvent(new CustomEvent('atw-juben-mission', { detail: { caseId: null, moduleSlug: null } }));
+    }
+
     function selectCase(id, historyMode = 'push', mark = true, requestedModule = '', hash = '') {
       const item = byId.get(id);
       if (!item) return;
       selected = id;
+      if (detailWrap) detailWrap.hidden = false;
       quizIndex = loadQuizIndex(id);
       detail.dataset.tone = item.tone;
       text('detail-code', item.english);
@@ -1842,11 +1877,13 @@ const shelfGroups = [...caseGroups, fallbackGroup]
     window.addEventListener('popstate', () => {
       const params = new URLSearchParams(location.search);
       const requestedCase = params.get('case');
-      const caseId = byId.has(requestedCase) ? requestedCase : cases[0]?.id;
-      if (!caseId) return;
       userPicked = true;
       spotSettled = true;
-      selectCase(caseId, false, true, params.get('module') || '');
+      if (!byId.has(requestedCase)) {
+        clearSelection();
+        return;
+      }
+      selectCase(requestedCase, false, true, params.get('module') || '');
       const target = location.hash === '#dm-vault'
         ? document.getElementById('dm-vault')
         : document.getElementById('juben-trainer');
@@ -1886,10 +1923,13 @@ const shelfGroups = [...caseGroups, fallbackGroup]
       setTimeout(() => { button.textContent = '复制学习清单'; }, 1800);
     });
 
-    // 首屏先画出来（本地优先），位置留到首轮同步回来再由 settleSpot 定
-    if (askedModule && location.hash !== '#dm-vault') document.getElementById('juben-practice').open = true;
-    selectCase(selected, false, false, askedModule);
+    // 首屏：有 ?case= 深链直接展开该卷；无参数时保持书架未选态，有上次记录则仅给轻提示入口
+    if (selected) {
+      if (askedModule && location.hash !== '#dm-vault') document.getElementById('juben-practice').open = true;
+      selectCase(selected, false, false, askedModule);
+    } else if (resumedFrom) {
+      showResume(resumedFrom);
+    }
     syncCardProgress();
-    if (resumedFrom) showResume(resumedFrom);
   })();
 </script>
