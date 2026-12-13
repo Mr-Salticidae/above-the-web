@@ -426,3 +426,63 @@ test("没配 token 的部署：通道优雅降级，兑换体系照常", async (
     db2.close();
   }
 });
+
+test("免登录可读取白名单内的 NPC 演绎卡，非白名单卷宗返回 404 且私有接口仍受 DM 门禁保护", async () => {
+  const npcRepo = {
+    "cases/山百合怒放的冬夜/11_NPC演绎手册.md": "# 山百合怒放的冬夜 · NPC 演绎手册\n\n## 第一场\n\n证人台词。\n",
+    "cases/山百合怒放的冬夜/00_DM主持学习手册.md": "# 山百合 · DM 手册\n\n仅供 DM。\n",
+  };
+  const npcConfig = getConfig({
+    ATW_MODE: "test",
+    ATW_PORT: "0",
+    ATW_DB_PATH: path.join(workdir, "npc-public.sqlite"),
+    ATW_TASKS_MANIFEST: path.join(workdir, "none.json"),
+    ATW_ADMIN_PASSWORD: "admin-password-1",
+    ATW_ADMIN_EMAIL: "admin@test.local",
+    ATW_JUBEN_TOKEN: "test-token",
+  });
+  const npcFetcher = async (url) => {
+    if (url.includes("/git/trees/")) {
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          tree: Object.keys(npcRepo).map((filePath) => ({
+            type: "blob",
+            path: filePath,
+            size: npcRepo[filePath].length,
+          })),
+        }),
+        text: async () => "",
+      };
+    }
+    for (const [filePath, content] of Object.entries(npcRepo)) {
+      if (url.endsWith(encodeURI(filePath))) {
+        return { ok: true, status: 200, text: async () => content, json: async () => ({}) };
+      }
+    }
+    return { ok: false, status: 404, text: async () => "not found", json: async () => ({}) };
+  };
+  const { server: s3, database: db3 } = createApplication(npcConfig, silent, { jubenFetcher: npcFetcher });
+  await new Promise((resolve) => s3.listen(0, "127.0.0.1", resolve));
+  const origin3 = `http://127.0.0.1:${s3.address().port}`;
+  try {
+    const publicRes = await fetch(`${origin3}/api/juben/npc/${encodeURIComponent("山百合怒放的冬夜")}`);
+    assert.equal(publicRes.status, 200);
+    const publicBody = await publicRes.json();
+    assert.equal(publicBody.configured, true);
+    assert.equal(publicBody.doc.id, "11_NPC演绎手册");
+    assert.match(publicBody.doc.markdown, /证人台词/);
+
+    const nonWhitelist = await fetch(`${origin3}/api/juben/npc/${encodeURIComponent("954-虚拟游戏")}`);
+    assert.equal(nonWhitelist.status, 404);
+
+    const dmDocBlocked = await fetch(
+      `${origin3}/api/juben/doc/${encodeURIComponent("山百合怒放的冬夜")}/${encodeURIComponent("00_DM主持学习手册")}`,
+    );
+    assert.equal(dmDocBlocked.status, 401);
+  } finally {
+    s3.close();
+    db3.close();
+  }
+});

@@ -368,6 +368,11 @@ function dateText(value, { fallback = "" } = {}) {
 // 这几个 slug 是任务书板块自己的页面，被任务占了会撞路由
 const RESERVED_SLUGS = new Set(["index", "spec", "detail", "new", "api"]);
 
+// 公开演绎卡白名单：只放行面向 NPC 演员复习用的演绎手册，其余 DM 档案仍受 requireDm 门禁保护。
+const PUBLIC_NPC_GUIDES = new Map([
+  ["山百合怒放的冬夜", "11_NPC演绎手册"],
+]);
+
 function normalizeSlug(value) {
   return clean(value)
     .toLowerCase()
@@ -1287,6 +1292,33 @@ export function createApplication(config, log = console, deps = {}) {
           dmAt: row.dm_at,
         }));
         reply(200, { invited });
+        return;
+      }
+
+      // 免登录演绎卡正文：仅白名单内的 NPC 演绎手册可公开读取，拉取前同样触发缓存刷新。
+      const publicNpcMatch = url.pathname.match(/^\/api\/juben\/npc\/([^/]+)$/);
+      if (publicNpcMatch && request.method === "GET") {
+        let caseId = "";
+        try {
+          caseId = decodeURIComponent(publicNpcMatch[1]);
+        } catch {
+          throw new HttpError(404, "DOC_NOT_FOUND", "没有这一篇");
+        }
+        const docId = PUBLIC_NPC_GUIDES.get(caseId);
+        if (!docId) throw new HttpError(404, "DOC_NOT_FOUND", "没有这一篇");
+        if (!juben.configured()) {
+          reply(200, { configured: false });
+          return;
+        }
+        try {
+          await juben.manifest();
+        } catch {
+          reply(502, { error: "JUBEN_UPSTREAM", message: "演绎手册暂时拉不动，稍后再试" });
+          return;
+        }
+        const doc = await juben.doc(caseId, docId);
+        if (!doc) throw new HttpError(404, "DOC_NOT_FOUND", "没有这一篇");
+        reply(200, { configured: true, doc });
         return;
       }
 

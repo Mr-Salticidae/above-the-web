@@ -9,12 +9,11 @@ const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&v
     <header class="rehearsal-head">
       <p class="rehearsal-kicker">山百合怒放的冬夜 · 庭审与还原</p>
       <h1>NPC 演绎复习卡</h1>
-      <p class="rehearsal-warning">含剧透 · 仅供 DM 与演绎人员阅读</p>
+      <p class="rehearsal-warning">含剧透 · 仅供 DM 与演绎人员阅读，别在玩家面前打开</p>
     </header>
 
     <div class="rehearsal-status" id="rehearsal-status">
       <p id="rehearsal-message" role="status">正在读取演绎手册…</p>
-      <a id="rehearsal-login" hidden>登录并继续</a>
       <button type="button" id="rehearsal-retry" hidden>重试</button>
     </div>
 
@@ -44,7 +43,7 @@ const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&v
       <a href={import.meta.env.BASE_URL + 'juben/npc/'}>← 返回 NPC 演绎资料目录</a>
       <a href={vaultUrl}>本卷 DM 档案 ↗</a>
     </nav>
-    <noscript>此页需要启用 JavaScript 才能在登录后读取手册。</noscript>
+    <noscript>此页需要启用 JavaScript 才能读取手册。</noscript>
   </div>
 </BaseLayout>
 
@@ -98,16 +97,15 @@ const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&v
 </style>
 
 <script>
-  import { api, getCachedUser, getToken, isDm, loginUrl, onAuthChange } from '../../scripts/account-core.js';
+  import { api } from '../../scripts/account-core.js';
   import { jubenCases } from '../../data/juben.js';
   import { renderMarkdown } from '../../scripts/mini-markdown.js';
 
   const item = jubenCases.find(({ id }) => id === 'yamayuri-winter-night')!;
   const docId = item.workspaces!['npc-guide'];
-  const path = '/juben/doc/' + encodeURIComponent(item.vaultCaseId) + '/' + encodeURIComponent(docId);
+  const path = '/juben/npc/' + encodeURIComponent(item.vaultCaseId);
   const status = document.querySelector<HTMLElement>('#rehearsal-status')!;
   const message = document.querySelector<HTMLElement>('#rehearsal-message')!;
-  const login = document.querySelector<HTMLAnchorElement>('#rehearsal-login')!;
   const retry = document.querySelector<HTMLButtonElement>('#rehearsal-retry')!;
   const deck = document.querySelector<HTMLElement>('#rehearsal-deck')!;
   const select = document.querySelector<HTMLSelectElement>('#rehearsal-select')!;
@@ -121,10 +119,9 @@ const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&v
   let slides: { title: string; nodes: Element[] }[] = [];
   let index = 0;
   let request: AbortController | undefined;
-  let requestedToken: string | undefined;
-  let requestedDm: boolean | undefined;
 
   const paragraphCues = new Map([
+    ['进场时机', 'trigger'],
     ['开口', 'line'],
     ['被追问', 'trigger'],
     ['按场上进度发', 'trigger'],
@@ -230,27 +227,19 @@ const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&v
     request?.abort();
     const controller = new AbortController();
     request = controller;
-    const token = getToken();
-    requestedToken = token;
-    requestedDm = isDm(getCachedUser());
     deck.hidden = true;
     slides = [];
     select.replaceChildren();
     dots.replaceChildren();
     card.replaceChildren();
     status.hidden = false;
-    login.hidden = Boolean(token);
-    login.href = loginUrl(location.pathname + location.search + location.hash);
     retry.hidden = true;
-    message.textContent = token ? '正在读取演绎手册…' : '演绎手册含剧透，请用 DM 账号登录。';
-    if (!token) return;
+    message.textContent = '正在读取演绎手册…';
 
     try {
-      const options = { token, signal: controller.signal, requireJson: true };
-      // 档案清单会在缓存过期时刷新私有正文。独立页也需要完成这一步。
-      await api('GET', '/juben/manifest', undefined, options);
+      const options = { signal: controller.signal, requireJson: true };
       const { doc } = await api('GET', path, undefined, options);
-      if (controller.signal.aborted || token !== getToken()) return;
+      if (controller.signal.aborted) return;
       if (doc?.id !== docId || typeof doc.markdown !== 'string') throw new Error('手册暂时未加载。');
       slides = splitCards(doc.markdown);
       if (!slides.length) throw new Error('手册暂时未加载。');
@@ -267,11 +256,10 @@ const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&v
       status.hidden = true;
       deck.hidden = false;
       showLinkedPage();
-    } catch (error) {
-      if (controller.signal.aborted || token !== getToken()) return;
-      const denied = (error as { status?: number })?.status === 403;
-      message.textContent = denied ? '当前账号需要 DM 权限才能打开演绎手册。' : '演绎手册暂时打不开，请重试。';
-      retry.hidden = denied;
+    } catch {
+      if (controller.signal.aborted) return;
+      message.textContent = '演绎手册暂时打不开，请重试。';
+      retry.hidden = false;
     }
   }
 
@@ -301,8 +289,5 @@ const vaultUrl = import.meta.env.BASE_URL + 'juben/?case=yamayuri-winter-night&v
     touchStart = undefined;
     if (Math.abs(x) > 65 && Math.abs(x) > 1.5 * Math.abs(y)) showPage(index + (x < 0 ? 1 : -1), true);
   }, { passive: true });
-  onAuthChange(() => {
-    if (getToken() !== requestedToken || isDm(getCachedUser()) !== requestedDm) void load();
-  });
   void load();
 </script>

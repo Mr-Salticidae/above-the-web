@@ -230,8 +230,11 @@ test('NPC 演绎资料目录收录出逃连体村与山百合入口，且两页�
   assert.match(npcIndex, /juben\/npc\/escape-conjoined-village\//);
   assert.match(npcIndex, /山百合怒放的冬夜/);
   assert.match(npcIndex, /juben\/yamayuri-npc\//);
+  assert.doesNotMatch(npcIndex, /需 DM 登录/);
   assert.match(escapeNpc, /juben\/npc\//);
   assert.match(yamayuriNpc, /juben\/npc\//);
+  assert.match(yamayuriNpc, /'\/juben\/npc\/'/);
+  assert.doesNotMatch(yamayuriNpc, /rehearsal-login|getToken|requireDm/);
   assert.match(yamayuriNpc, /#rehearsal-dots :global\(button\)/);
   assert.match(page, /juben\/npc\//);
   assert.match(page, /juben\/npc\/escape-conjoined-village\//);
