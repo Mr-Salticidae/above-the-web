@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-15",
+  "headline": "DeepSeek 更新 Agent 能力，Meta 扫描百万图书训练 AI 引争议",
+  "items": [
+    {
+      "title": "DeepSeek V4.1-Flash 更新，支持并行工具调用",
+      "summary": "DeepSeek 发布 V4.1-Flash-1214 版本，新增并行工具调用与扩展的计算机控制功能，旨在加快 Agent 任务完成速度。尽管基准测试分数有明显提升，但与头部闭源模型仍有差距。对依赖 API 调用的创作者而言，这意味着更低的 Agent 运行成本。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control",
+      "featured": true
+    },
+    {
+      "title": "Meta 被曝购入数百万实体书扫描用于 AI 训练",
+      "summary": "据 Politico 报道及诉讼披露的内部文件显示，Meta 曾推行代号 Project Vellum 的计划，购买大量实体书籍（尤其是 STEM 教材）并通过工业扫描仪数字化，以规避盗版风险用于 AI 模型训练。这一做法引发了出版商的版权诉讼。对文字类 AIGC 创作者来说，大模型训练数据的合规边界仍在博弈中。",
+      "category": "行业",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning",
+      "featured": true
+    },
+    {
+      "title": "英国法院驳回 Getty 对 Stability AI 的上诉",
+      "summary": "Getty Images 在伦敦法院败诉，未能推翻 2025 年 11 月高等法院针对 Stability AI 的裁决。这起围绕图像训练数据的版权纠纷仍在持续。对于使用 Stable Diffusion 等工具的图像创作者，相关法律风险的走向值得继续关注。",
+      "category": "政策",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2026/12/14/uk-court-rejects-gettys-appeal-over-stability-ai-lawsuit",
+      "featured": false
+    },
+    {
+      "title": "Anthropic 调查：超六成用户担忧过度依赖 AI",
+      "summary": "Anthropic 对近 50 万名 Claude 用户的调查显示，约 21.5 万人主动提及 AI 依赖问题，其中 62% 表示已察觉自己或他人过度依赖 AI，最核心的担忧是丧失独立思考能力。这提醒所有 AIGC 创作者重新审视人机协作中的主体性。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/people-worry-theyll-forget-how-to-think-for-themselves-anthropic-survey-finds",
+      "featured": false
+    },
+    {
+      "title": "多模态大模型如何实现不抽帧的实时视频理解",
+      "summary": "InfoQ 刊文探讨了在不抽帧、不上云的前提下，让多模态大模型实时看懂视频的技术路径。这对需要处理连续动态画面的视频生成与理解应用具有参考价值。从事 AI 视频创作的开发者可关注其工程实现细节。",
+      "category": "研究",
+      "source": "InfoQ",
+      "url": "https://www.infoq.cn/article/WSolFmmYpsRoNhxjjFqw",
+      "featured": false
+    },
+    {
+      "title": "微软亚研院探讨 Agent 时代的人机分工",
+      "summary": "微软亚洲研究院发文重新思考 Agent 时代的人机协作模式，提出在某些场景下人机协作效率可能不及 AI 独立完成。随着 Agent 自主性增强，AIGC 创作者的工作流可能需要从「操作者」向「监督者」转变。",
+      "category": "研究",
+      "source": "InfoQ",
+      "url": "https://www.infoq.cn/article/J1iQNXpkyyFw6E6xVP6C",
+      "featured": false
+    }
+  ]
+}
