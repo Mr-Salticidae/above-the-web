@@ -87,6 +87,12 @@ const EXPECTED_DOC_IDS = {
     '11_NPC演绎手册',
     '04_两轮搜证现场发卡表',
   ],
+  qinglou: [
+    '00_DM故事读本',
+    '11_NPC演绎手册',
+    '04_线索总表/线索与地点总表',
+    '00_开本速查卡',
+  ],
 };
 
 const manifestFor = (item, docs = EXPECTED_DOC_IDS[item.id]) => ({

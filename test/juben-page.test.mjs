@@ -221,21 +221,29 @@ test('training rerenders retain checks and focus, scrolling honors reduced motio
   assert.match(page, /这条续读记录仅保证保留在本机/);
 });
 
-test('NPC 演绎资料目录收录出逃连体村与山百合入口，且两页均可返回目录', () => {
+test('NPC 演绎资料目录统一收纳于 /juben/npc/，涵盖出逃连体村、山百合与青楼', () => {
   const npcIndex = readFileSync(new URL('../src/pages/juben/npc/index.astro', import.meta.url), 'utf8');
   const escapeNpc = readFileSync(new URL('../src/pages/juben/npc/escape-conjoined-village.astro', import.meta.url), 'utf8');
-  const yamayuriNpc = readFileSync(new URL('../src/pages/juben/yamayuri-npc.astro', import.meta.url), 'utf8');
+  const yamayuriNpc = readFileSync(new URL('../src/pages/juben/npc/yamayuri-winter-night.astro', import.meta.url), 'utf8');
+  const qinglouNpc = readFileSync(new URL('../src/pages/juben/npc/qinglou.astro', import.meta.url), 'utf8');
+  const legacyYamayuriNpc = readFileSync(new URL('../src/pages/juben/yamayuri-npc.astro', import.meta.url), 'utf8');
+  const deckComponent = readFileSync(new URL('../src/components/NpcRehearsalDeck.astro', import.meta.url), 'utf8');
 
   assert.match(npcIndex, /出逃连体村/);
   assert.match(npcIndex, /juben\/npc\/escape-conjoined-village\//);
   assert.match(npcIndex, /山百合怒放的冬夜/);
-  assert.match(npcIndex, /juben\/yamayuri-npc\//);
+  assert.match(npcIndex, /juben\/npc\/yamayuri-winter-night\//);
+  assert.match(npcIndex, /青楼/);
+  assert.match(npcIndex, /juben\/npc\/qinglou\//);
   assert.doesNotMatch(npcIndex, /需 DM 登录/);
   assert.match(escapeNpc, /juben\/npc\//);
-  assert.match(yamayuriNpc, /juben\/npc\//);
-  assert.match(yamayuriNpc, /'\/juben\/npc\/'/);
-  assert.doesNotMatch(yamayuriNpc, /rehearsal-login|getToken|requireDm/);
-  assert.match(yamayuriNpc, /#rehearsal-dots :global\(button\)/);
+  assert.match(yamayuriNpc, /caseId="yamayuri-winter-night"/);
+  assert.match(qinglouNpc, /caseId="qinglou"/);
+  assert.match(legacyYamayuriNpc, /juben\/npc\/yamayuri-winter-night\//);
+  assert.match(deckComponent, /juben\/npc\//);
+  assert.match(deckComponent, /'\/juben\/npc\/'/);
+  assert.doesNotMatch(deckComponent, /rehearsal-login|getToken|requireDm/);
+  assert.match(deckComponent, /#rehearsal-dots :global\(button\)/);
   assert.match(page, /juben\/npc\//);
   assert.match(page, /juben\/npc\/escape-conjoined-village\//);
 });

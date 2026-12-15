@@ -371,6 +371,7 @@ const RESERVED_SLUGS = new Set(["index", "spec", "detail", "new", "api"]);
 // 公开演绎卡白名单：只放行面向 NPC 演员复习用的演绎手册，其余 DM 档案仍受 requireDm 门禁保护。
 const PUBLIC_NPC_GUIDES = new Map([
   ["山百合怒放的冬夜", "11_NPC演绎手册"],
+  ["641-青楼", "11_NPC演绎手册"],
 ]);
 
 function normalizeSlug(value) {

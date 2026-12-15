@@ -129,7 +129,7 @@ const shelfGroups = [...caseGroups, fallbackGroup]
               <a id="board-link" href="#dm-vault" hidden>白板演练 <i aria-hidden="true">↗</i></a>
               <a id="clues-link" hidden>搜证发卡表 <i aria-hidden="true">↗</i></a>
               <a id="case-map-link" hidden>全案关系图 <i aria-hidden="true">↗</i></a>
-              <a id="npc-guide-link" href={import.meta.env.BASE_URL + 'juben/yamayuri-npc/'} hidden>NPC 演绎手册 <i aria-hidden="true">↗</i></a>
+              <a id="npc-guide-link" href={import.meta.env.BASE_URL + 'juben/npc/'} hidden>NPC 演绎手册 <i aria-hidden="true">↗</i></a>
               <a id="timeline-link" href="#dm-vault">故事与时间线 <i aria-hidden="true">↗</i></a>
               <a id="npc-link" href={import.meta.env.BASE_URL + 'juben/npc/escape-conjoined-village/'} hidden>半仙演绎卡 <i aria-hidden="true">↗</i></a>
             </div>
@@ -1730,7 +1730,13 @@ const shelfGroups = [...caseGroups, fallbackGroup]
         link.hidden = !item.workspaces?.[view];
         if (!link.hidden) link.href = `?case=${encodeURIComponent(id)}&view=${view}#dm-vault`;
       }
-      document.getElementById('npc-guide-link').hidden = !item.workspaces?.['npc-guide'];
+      const npcGuideLink = document.getElementById('npc-guide-link');
+      npcGuideLink.hidden = !item.workspaces?.['npc-guide'];
+      if (!npcGuideLink.hidden) {
+        npcGuideLink.href = item.npcGuidePath
+          ? url(item.npcGuidePath)
+          : `?case=${encodeURIComponent(id)}&view=npc-guide#dm-vault`;
+      }
       // 半仙演绎卡：素材公开，出逃连体村卷直接露出入口，无需登录
       const npcLink = document.getElementById('npc-link');
       if (npcLink) npcLink.hidden = item.vaultCaseId !== '出逃连体村';
