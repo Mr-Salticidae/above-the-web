@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-16",
+  "headline": "Canva 整合 AI 视频生成，字节 Seed3D 3.0 支持 8K 纹理，OpenAI 发布 Skydive",
+  "items": [
+    {
+      "title": "Canva 重构 Dream Lab，统一图像视频音频生成",
+      "summary": "Canva 推出重构版 Dream Lab，将 AI 图像、视频和音频生成整合进单一工作区。同时与 YouTube Shorts 合作，新增超 20,000 个设计模板并支持直接发布。对短视频创作者而言，从素材生成到发布的链路进一步缩短。",
+      "category": "工具",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2026/12/15/canva-relaunches-dream-lab-for-ai-video-generation",
+      "featured": true
+    },
+    {
+      "title": "字节 Seed3D 3.0 支持 4K 几何与 8K 纹理生成",
+      "summary": "ByteDance 发布 Seed3D 3.0，可生成具备 4K 几何精度和 8K 纹理的 3D 对象，提供五档精度选择。系统还能将复杂物体拆分为独立可编辑部件，并输出用于机器人测试的仿真模型。3D 创作者可直接将其用于从设计草图到 3D 打印的不同阶段。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/bytedances-seed3d-3-0-generates-3d-objects-with-4k-geometry-and-8k-textures",
+      "featured": true
+    },
+    {
+      "title": "OpenAI 发布 Skydive，ChatGPT 可实时操控 Mac",
+      "summary": "OpenAI 为 macOS 端 ChatGPT 推出 Skydive 功能，基于 GPT-6.1 Terra 模型，通过实时视频流而非逐帧截图来识别并操作桌面应用。用户可通过语音或文字下达指令并在执行过程中介入引导。这意味着视觉创作者可以直接用自然语言驱动本地软件完成重复性操作。",
+      "category": "工具",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use",
+      "featured": false
+    },
+    {
+      "title": "Claude 支持在 iOS 和 Android 生成自定义小组件",
+      "summary": "Anthropic 的 Claude 应用现允许用户通过文本提示词，在手机端生成自定义主屏小组件，无需经过应用商店审核。这些小组件本质上是运行在本地的微型应用。创作者可以用提示词快速搭建轻量级的专属交互界面。",
+      "category": "工具",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android",
+      "featured": false
+    },
+    {
+      "title": "Google 上线 Gemini Agent 与 Gemini 4 Live",
+      "summary": "Google 将 Gemini 升级为自主助手形态的 Agent，把问答、规划和后台任务合并至单一持续对话中，并连接 Google 系应用。Gemini 4 Live 同步在全球 70 多种语言中上线，Agent 功能首批在四个国家开放。多模态创作者可获得一个能主动执行跨应用任务的常驻助手。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/googles-new-gemini-agent-and-gemini-4-live-turn-ai-into-an-autonomous-assistant",
+      "featured": false
+    },
+    {
+      "title": "Hugging Face 开源三个小型 TTS 模型 Phonon",
+      "summary": "Hugging Face 开源了三个 Text-to-Speech 模型，体积控制在 12 MB 到 22 MB 之间。极小的参数量使其适合在本地设备或边缘端部署。音频创作者可以在低算力环境下进行语音合成实验。",
+      "category": "模型",
+      "source": "Hugging Face",
+      "url": "https://huggingface.co/blog/phonon-small",
+      "featured": false
+    },
+    {
+      "title": "The Verge：2026 年 AI 影视内容仍显粗糙",
+      "summary": "The Verge 发文回顾 2026 年 AI 在娱乐业的应用，指出虽然多家工作室和科技公司发布了展示当前 AI 屏幕表现力的项目，但实际产出质量依然参差不齐。相比去年停留在讨论阶段，今年有了更多落地尝试，但距离成熟的创作流程仍有差距。",
+      "category": "行业",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1049455/2026-ai-films-movies-david-fincher-interpositive-ash-koosha-darren-aronofsky",
+      "featured": false
+    }
+  ]
+}
