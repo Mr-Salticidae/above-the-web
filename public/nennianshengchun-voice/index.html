@@ -208,9 +208,7 @@
   }
   .hero-visual img {
     width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    object-position: center 20%;
+    height: auto;
     transition: transform 0.45s ease;
   }
   .hero-visual:hover img { transform: scale(1.025); }
@@ -355,8 +353,7 @@
   }
   .scene-media img {
     width: 100%;
-    max-height: 460px;
-    object-fit: cover;
+    height: auto;
     transition: transform 0.45s ease;
   }
   .scene-media:hover img { transform: scale(1.015); }
@@ -484,7 +481,7 @@
   /* 手机卡片预览墙 */
   .cards-wall {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 12px;
     margin-top: 14px;
   }
@@ -994,29 +991,41 @@
 
   <!-- 离线卡片与长图下载 -->
   <section class="block">
-    <div class="sec-kicker">OFFLINE CARDS · 方便存手机相册对照录音</div>
-    <h2 class="sec-title">5 张手机竖图卡片 &amp; 完整一图流长图</h2>
-    <p style="font-size:14.5px;color:var(--ink-2);">点击卡片可放大或长按保存，也可以直接下载完整长图，离线随时看。</p>
+    <div class="sec-kicker">OFFLINE CARDS · 方便存手机相册对照录音（完整原图比例，零裁剪）</div>
+    <h2 class="sec-title">8 张手机竖图卡片 &amp; 完整一图流长图</h2>
+    <p style="font-size:14.5px;color:var(--ink-2);">一幕一卡、完整呈现 16:9 画面，点击卡片可放大或长按保存，也可以直接下载完整长图离线看。</p>
     <div class="cards-wall">
       <a class="card-thumb" href="cards/01_封面与录音实操指南.png" target="_blank">
         <img src="cards/01_封面与录音实操指南.png" alt="卡片01" loading="lazy">
         <span>01 封面与录音指南</span>
       </a>
-      <a class="card-thumb" href="cards/02_开场与第一幕_折翼之寒.png" target="_blank">
-        <img src="cards/02_开场与第一幕_折翼之寒.png" alt="卡片02" loading="lazy">
-        <span>02 开场与第一幕</span>
+      <a class="card-thumb" href="cards/02_开场_焦土余烬.png" target="_blank">
+        <img src="cards/02_开场_焦土余烬.png" alt="卡片02" loading="lazy">
+        <span>02 开场 · 焦土余烬</span>
       </a>
-      <a class="card-thumb" href="cards/03_第二幕_暗夜亮相与开笼.png" target="_blank">
-        <img src="cards/03_第二幕_暗夜亮相与开笼.png" alt="卡片03" loading="lazy">
-        <span>03 第二幕亮相开笼</span>
+      <a class="card-thumb" href="cards/03_第一幕_折翼之寒.png" target="_blank">
+        <img src="cards/03_第一幕_折翼之寒.png" alt="卡片03" loading="lazy">
+        <span>03 第一幕 · 折翼之寒</span>
       </a>
-      <a class="card-thumb" href="cards/04_第三四五幕_雪谷护鸟与展翼.png" target="_blank">
-        <img src="cards/04_第三四五幕_雪谷护鸟与展翼.png" alt="卡片04" loading="lazy">
-        <span>04 三四五幕</span>
+      <a class="card-thumb" href="cards/04_第二幕_暗夜亮相与开笼.png" target="_blank">
+        <img src="cards/04_第二幕_暗夜亮相与开笼.png" alt="卡片04" loading="lazy">
+        <span>04 第二幕 · 亮相开笼</span>
       </a>
-      <a class="card-thumb" href="cards/05_第六幕与气口回传清单.png" target="_blank">
-        <img src="cards/05_第六幕与气口回传清单.png" alt="卡片05" loading="lazy">
-        <span>05 第六幕与回传</span>
+      <a class="card-thumb" href="cards/05_第三幕_雪谷并飞与折返.png" target="_blank">
+        <img src="cards/05_第三幕_雪谷并飞与折返.png" alt="卡片05" loading="lazy">
+        <span>05 第三幕 · 雪谷折返</span>
+      </a>
+      <a class="card-thumb" href="cards/06_第四幕_掌心护鸟.png" target="_blank">
+        <img src="cards/06_第四幕_掌心护鸟.png" alt="卡片06" loading="lazy">
+        <span>06 第四幕 · 掌心护鸟</span>
+      </a>
+      <a class="card-thumb" href="cards/07_第五幕_断链与凤凰展翼.png" target="_blank">
+        <img src="cards/07_第五幕_断链与凤凰展翼.png" alt="卡片07" loading="lazy">
+        <span>07 第五幕 · 凤凰展翼</span>
+      </a>
+      <a class="card-thumb" href="cards/08_第六幕_念念生春与回传清单.png" target="_blank">
+        <img src="cards/08_第六幕_念念生春与回传清单.png" alt="卡片08" loading="lazy">
+        <span>08 第六幕 · 生春回传</span>
       </a>
     </div>
     <div class="dl-row">
