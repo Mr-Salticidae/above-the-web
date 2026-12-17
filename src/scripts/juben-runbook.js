@@ -70,6 +70,68 @@ function runWorldBoard(reference) {
   }
 }
 
+function runStoneCheck(reference) {
+  try {
+    const cfg = JSON.parse(reference)?.stoneCheck;
+    return cfg && typeof cfg === 'object' && Array.isArray(cfg.players) && cfg.players.length >= 3 ? cfg : null;
+  } catch {
+    return null;
+  }
+}
+
+function runBattleBoard(reference) {
+  try {
+    const cfg = JSON.parse(reference)?.battleBoard;
+    return cfg && typeof cfg === 'object' && Array.isArray(cfg.players) && Array.isArray(cfg.cells) ? cfg : null;
+  } catch {
+    return null;
+  }
+}
+
+function renderBattleBoard(cfg, stepIndex) {
+  if (!cfg) return '';
+  const title = cfg.title || '搜宝与轮次结算板';
+  return `<section class="md-run-battle" data-run-battle="${stepIndex}" aria-label="${escapeHtml(title)}">
+    <header class="md-run-battle-head">
+      <div>
+        <h5>${escapeHtml(title)}</h5>
+        <p data-battle-sub></p>
+      </div>
+      <div class="md-run-battle-pills" data-battle-pills></div>
+    </header>
+    <div class="md-run-battle-flags" data-battle-flags></div>
+    <div class="md-run-battle-roster" data-battle-roster></div>
+    <div class="md-run-battle-tabs" role="tablist">
+      <button type="button" role="tab" data-battle-tab="map" aria-selected="true">① 搜宝格（20格）</button>
+      <button type="button" role="tab" data-battle-tab="combat" aria-selected="false">② 报杀与宣读结算</button>
+    </div>
+    <div class="md-run-battle-panel" data-battle-panel></div>
+    <details class="md-run-reference md-run-battle-history" data-battle-history>
+      <summary>历史轮次报杀记录 <span data-battle-history-count>(0)</span></summary>
+      <div data-battle-history-body></div>
+    </details>
+  </section>`;
+}
+
+function renderStoneCheck(cfg, stepIndex) {
+  if (!cfg) return '';
+  const title = cfg.title || '多人验身 · 自动判光卡';
+  const totalRounds = Number(cfg.totalRounds) || 5;
+  const groupSize = Number(cfg.groupSize) || 3;
+  return `<section class="md-run-stone" data-run-stone="${stepIndex}" aria-label="${escapeHtml(title)}">
+    <header class="md-run-stone-head">
+      <div>
+        <h5>${escapeHtml(title)}</h5>
+        <p>每轮 <strong>${groupSize}</strong> 人同按，共 <strong>${totalRounds}</strong> 轮（第 1 轮为票数最多 3 人，其余人各选 2 人）</p>
+      </div>
+      <span class="md-run-stone-progress" data-stone-progress>0 / ${totalRounds} 轮</span>
+    </header>
+    <div class="md-run-stone-rounds" role="tablist" aria-label="验身轮次" data-stone-rounds></div>
+    <div class="md-run-stone-stage" data-stone-stage></div>
+    <div class="md-run-stone-history" data-stone-history></div>
+  </section>`;
+}
+
 function renderWorldBoard(board, stepIndex) {
   if (!board) return '';
   const title = board.title || '动态搜证与世界变动记录板';
@@ -129,6 +191,8 @@ export function renderRunbook(rows, { id = 'virtual-game', title = '虚拟游戏
           <dl><div class="md-run-say"><dt>对玩家说</dt><dd>${highlightRunbookText(say)}</dd></div></dl>
           ${renderRunDecision(runDecision(reference))}
           ${renderWorldBoard(runWorldBoard(reference), index)}
+          ${renderStoneCheck(runStoneCheck(reference), index)}
+          ${renderBattleBoard(runBattleBoard(reference), index)}
           ${scene ? renderScene(scene, runDecision(reference)?.scenes) : ''}
           <dl class="md-run-actions"><div><dt>DM 操作</dt><dd><ol>${actions.split('；').map((item) => `<li>${highlightRunbookText(item)}</li>`).join('')}</ol></dd></div></dl>
           <div class="md-run-resources">
@@ -319,6 +383,43 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
     worldConfigs.set(stepIdx, cfg);
     boards[stepIdx] = createEmptyBoardState(cfg);
   }
+  const stoneNodes = [...dialog.querySelectorAll('[data-run-stone]')];
+  const stoneConfigs = new Map();
+  const stones = {};
+  const createEmptyStoneState = (cfg) => {
+    const total = Number(cfg.totalRounds) || 5;
+    return {
+      activeRound: 0,
+      rounds: Array.from({ length: total }, () => ({ picker: '', members: [], locked: false })),
+    };
+  };
+  for (const node of stoneNodes) {
+    const stepIdx = Number(node.dataset.runStone);
+    const cfg = runStoneCheck(steps[stepIdx]?.dataset.runReference || '');
+    if (!cfg) continue;
+    stoneConfigs.set(stepIdx, cfg);
+    stones[stepIdx] = createEmptyStoneState(cfg);
+  }
+  const battleNodes = [...dialog.querySelectorAll('[data-run-battle]')];
+  const battleConfigs = new Map();
+  const battles = {};
+  const createEmptyBattleState = (cfg) => ({
+    tab: 'map',
+    round: 1,
+    activePlayer: cfg.players?.[0]?.name || '',
+    dead: {},
+    flags: {},
+    searched: {},
+    kills: {},
+    resolved: {},
+  });
+  for (const node of battleNodes) {
+    const stepIdx = Number(node.dataset.runBattle);
+    const cfg = runBattleBoard(steps[stepIdx]?.dataset.runReference || '');
+    if (!cfg) continue;
+    battleConfigs.set(stepIdx, cfg);
+    battles[stepIdx] = createEmptyBattleState(cfg);
+  }
   let index = 0;
   try {
     const saved = JSON.parse(localStorage.getItem(key));
@@ -341,6 +442,42 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
         boards[stepIdx] = base;
       }
     }
+    if (saved?.stones && typeof saved.stones === 'object') {
+      for (const [stepIdx, cfg] of stoneConfigs) {
+        const stored = saved.stones[stepIdx];
+        if (!stored || !Array.isArray(stored.rounds)) continue;
+        const base = createEmptyStoneState(cfg);
+        if (Number.isInteger(stored.activeRound) && stored.activeRound >= 0 && stored.activeRound < base.rounds.length) {
+          base.activeRound = stored.activeRound;
+        }
+        base.rounds = base.rounds.map((empty, idx) => {
+          const item = stored.rounds[idx];
+          if (!item || typeof item !== 'object') return empty;
+          return {
+            picker: typeof item.picker === 'string' ? item.picker : '',
+            members: Array.isArray(item.members) ? item.members.filter((m) => typeof m === 'string') : [],
+            locked: Boolean(item.locked),
+          };
+        });
+        stones[stepIdx] = base;
+      }
+    }
+    if (saved?.battles && typeof saved.battles === 'object') {
+      for (const [stepIdx, cfg] of battleConfigs) {
+        const stored = saved.battles[stepIdx];
+        if (!stored || typeof stored !== 'object') continue;
+        const base = createEmptyBattleState(cfg);
+        if (stored.tab === 'map' || stored.tab === 'combat') base.tab = stored.tab;
+        if (Number.isInteger(stored.round) && stored.round >= 1) base.round = stored.round;
+        if (typeof stored.activePlayer === 'string' && cfg.players.some((p) => p.name === stored.activePlayer)) base.activePlayer = stored.activePlayer;
+        if (stored.dead && typeof stored.dead === 'object') base.dead = stored.dead;
+        if (stored.flags && typeof stored.flags === 'object') base.flags = stored.flags;
+        if (stored.searched && typeof stored.searched === 'object') base.searched = stored.searched;
+        if (stored.kills && typeof stored.kills === 'object') base.kills = stored.kills;
+        if (stored.resolved && typeof stored.resolved === 'object') base.resolved = stored.resolved;
+        battles[stepIdx] = base;
+      }
+    }
     if (Array.isArray(saved?.clocks) && saved.clocks.length === clocks.length) {
       saved.clocks.forEach((clock, i) => {
         if (Number(steps[i].dataset.minutes) && Number.isFinite(clock?.left) && clock.left >= 0
@@ -351,7 +488,7 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
   } catch { /* 本机存储不可用时，仍可在本页计时。 */ }
   let interval = 0;
   const save = () => {
-    try { localStorage.setItem(key, JSON.stringify({ clocks, index, choices, boards })); } catch { /* 仅保存在当前页面。 */ }
+    try { localStorage.setItem(key, JSON.stringify({ clocks, index, choices, boards, stones, battles })); } catch { /* 仅保存在当前页面。 */ }
   };
   function paintWorldBoard(stepIdx) {
     const node = worldNodes.find((el) => Number(el.dataset.runWorld) === stepIdx);
@@ -498,6 +635,320 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
   function paintAllWorldBoards() {
     for (const stepIdx of worldConfigs.keys()) paintWorldBoard(stepIdx);
   }
+  function evaluateStoneRound(cfg, members) {
+    const map = new Map(cfg.players.map((p) => [p.name, p]));
+    const detail = members.map((name) => map.get(name)).filter(Boolean);
+    const goodCount = detail.filter((p) => p.role === 'good').length;
+    const badCount = detail.length - goodCount;
+    const isGood = goodCount > badCount;
+    const res = isGood
+      ? (cfg.goodResult || { color: 'green', title: '🟢 青绿光', desc: '好人多于凶手' })
+      : (cfg.badResult || { color: 'red', title: '🔴 血红光', desc: '凶手多于好人' });
+    return { detail, goodCount, badCount, isGood, res };
+  }
+  function paintStoneCheck(stepIdx) {
+    const node = stoneNodes.find((el) => Number(el.dataset.runStone) === stepIdx);
+    const cfg = stoneConfigs.get(stepIdx);
+    const state = stones[stepIdx];
+    if (!node || !cfg || !state) return;
+    const groupSize = Number(cfg.groupSize) || 3;
+    const total = state.rounds.length;
+    const lockedCount = state.rounds.filter((r) => r.locked).length;
+    const progEl = node.querySelector('[data-stone-progress]');
+    if (progEl) progEl.textContent = `${lockedCount} / ${total} 轮已完成`;
+
+    const round1Members = state.rounds[0]?.members || [];
+    const eligiblePickers = round1Members.length === groupSize
+      ? cfg.players.map((p) => p.name).filter((name) => !round1Members.includes(name))
+      : [];
+    const usedPickers = new Set(state.rounds.slice(1).map((r) => r.picker).filter(Boolean));
+
+    const roundsHost = node.querySelector('[data-stone-rounds]');
+    if (roundsHost) {
+      roundsHost.innerHTML = state.rounds.map((r, i) => {
+        const isCurrent = i === state.activeRound;
+        let badge = '待选';
+        let colorCls = '';
+        if (r.members.length === groupSize) {
+          const ev = evaluateStoneRound(cfg, r.members);
+          badge = r.locked ? (ev.isGood ? '🟢绿' : '🔴红') : (ev.isGood ? '绿?' : '红?');
+          colorCls = ev.isGood ? ' is-green' : ' is-red';
+        }
+        const sub = i === 0 ? '统票3人' : (r.picker ? `${r.picker}选` : '待定发起');
+        return `<button type="button" role="tab" aria-selected="${isCurrent}" class="md-run-stone-tab${isCurrent ? ' is-active' : ''}${r.locked ? ' is-locked' : ''}${colorCls}" data-stone-round="${i}">
+          <strong>第${i + 1}轮</strong>
+          <span>${escapeHtml(sub)} · ${badge}</span>
+        </button>`;
+      }).join('');
+    }
+
+    const rIdx = state.activeRound;
+    const cur = state.rounds[rIdx];
+    const stageHost = node.querySelector('[data-stone-stage]');
+    if (stageHost && cur) {
+      const needPicker = rIdx > 0;
+      const ev = cur.members.length === groupSize ? evaluateStoneRound(cfg, cur.members) : null;
+      const pickerHtml = needPicker ? `<div class="md-run-stone-pickers">
+        <strong>① 本轮发起人（从非首轮的 4 人中选 1 人，自动入组）</strong>
+        ${eligiblePickers.length ? `<div class="md-run-stone-chips">${eligiblePickers.map((name) => {
+          const isPicker = cur.picker === name;
+          const usedElsewhere = !isPicker && usedPickers.has(name);
+          return `<button type="button" class="md-run-stone-chip${isPicker ? ' is-selected' : ''}${usedElsewhere ? ' is-used' : ''}" data-stone-picker="${escapeHtml(name)}">${escapeHtml(name)}${usedElsewhere ? '（已选过）' : ''}</button>`;
+        }).join('')}</div>` : '<p class="md-run-stone-hint">请先在第 1 轮选出统票最多的 3 人，系统会自动列出剩余 4 位可选人者。</p>'}
+      </div>` : '';
+
+      const memberTitle = rIdx === 0
+        ? `点选投凶票数最多的 ${groupSize} 人（已选 ${cur.members.length}/${groupSize}）`
+        : (cur.picker ? `② ${cur.picker} 挑选 2 名同伴同摸（已选 ${cur.members.length}/${groupSize}）` : `② 点选本轮参与摸石的 ${groupSize} 人（已选 ${cur.members.length}/${groupSize}）`);
+
+      const resultHtml = ev ? `<div class="md-run-stone-result is-${escapeHtml(ev.res.color)}">
+        <div class="md-run-stone-signal">
+          <strong>${escapeHtml(ev.res.title)}</strong>
+          <span>${escapeHtml(ev.res.desc)}（好人 ${ev.goodCount} · 凶手 ${ev.badCount}）</span>
+        </div>
+        <ul class="md-run-stone-breakdown">${ev.detail.map((p) => `<li class="is-${escapeHtml(p.role)}"><strong>${escapeHtml(p.name)}</strong><span>${escapeHtml(p.tag || (p.role === 'good' ? '好人' : '凶手'))}</span></li>`).join('')}</ul>
+        <div class="md-run-stone-actions">
+          <button type="button" class="md-run-stone-lock" data-stone-lock>${cur.locked ? '✓ 本轮已锁定（点此解锁重选）' : `锁定第 ${rIdx + 1} 轮${rIdx + 1 < total ? '并进入下一轮 →' : '（完成全部验身）'}`}</button>
+          <button type="button" data-stone-clear>清空本轮</button>
+        </div>
+      </div>` : `<div class="md-run-stone-result is-pending">
+        <span>还差 <strong>${Math.max(0, groupSize - cur.members.length)}</strong> 人即可自动判定光色（严禁让玩家看到手机屏幕）</span>
+        ${cur.members.length ? '<button type="button" data-stone-clear>清空本轮</button>' : ''}
+      </div>`;
+
+      stageHost.innerHTML = `${pickerHtml}
+        <div class="md-run-stone-members">
+          <strong>${escapeHtml(memberTitle)}</strong>
+          <div class="md-run-stone-grid">${cfg.players.map((p) => {
+            const selected = cur.members.includes(p.name);
+            const isPicker = needPicker && cur.picker === p.name;
+            const disabled = !selected && cur.members.length >= groupSize;
+            return `<button type="button" class="md-run-stone-person is-${escapeHtml(p.role)}${selected ? ' is-selected' : ''}" data-stone-member="${escapeHtml(p.name)}"${disabled ? ' disabled' : ''}>
+              <strong>${escapeHtml(p.name)}${isPicker ? ' · 发起' : ''}</strong>
+              <span>${escapeHtml(p.tag || (p.role === 'good' ? '好人' : '凶手'))}</span>
+            </button>`;
+          }).join('')}</div>
+        </div>
+        ${resultHtml}`;
+    }
+
+    const historyHost = node.querySelector('[data-stone-history]');
+    if (historyHost) {
+      const doneList = state.rounds.map((r, i) => ({ r, i })).filter(({ r }) => r.members.length === groupSize);
+      if (!doneList.length) {
+        historyHost.innerHTML = '';
+      } else {
+        historyHost.innerHTML = `<div class="md-run-stone-log">
+          <strong>五轮验身记录</strong>
+          <ol>${doneList.map(({ r, i }) => {
+            const ev = evaluateStoneRound(cfg, r.members);
+            const who = i === 0 ? '统票3人' : (r.picker ? `${r.picker}发起` : `第${i + 1}轮`);
+            return `<li class="is-${escapeHtml(ev.res.color)}">
+              <button type="button" data-stone-round="${i}">第${i + 1}轮</button>
+              <span>${escapeHtml(who)}：${escapeHtml(r.members.join('、'))}</span>
+              <strong>${ev.isGood ? '🟢 青绿' : '🔴 血红'}（${ev.goodCount}好${ev.badCount}凶）</strong>
+            </li>`;
+          }).join('')}</ol>
+        </div>`;
+      }
+    }
+  }
+  function paintAllStoneChecks() {
+    for (const stepIdx of stoneConfigs.keys()) paintStoneCheck(stepIdx);
+  }
+  function paintBattleBoard(stepIdx) {
+    const node = battleNodes.find((el) => Number(el.dataset.runBattle) === stepIdx);
+    const cfg = battleConfigs.get(stepIdx);
+    const state = battles[stepIdx];
+    if (!node || !cfg || !state) return;
+
+    const alivePlayers = cfg.players.filter((p) => !state.dead[p.name]);
+    const activeObj = cfg.players.find((p) => p.name === state.activePlayer) || cfg.players[0];
+    const isHalfPrice = Boolean(activeObj?.halfPrice);
+
+    const allSlots = cfg.cells.flatMap((c) => [
+      { key: `${c.id}:top`, loc: c.name, layer: '上层', ...c.top },
+      { key: `${c.id}:bot`, loc: c.name, layer: '下层', ...c.bot },
+    ]);
+    const itemSlots = allSlots.filter((s) => s.kind === 'item');
+    const itemsLeft = itemSlots.filter((s) => !state.searched[s.key]).length;
+    const totalSearched = allSlots.filter((s) => state.searched[s.key]).length;
+
+    const subEl = node.querySelector('[data-battle-sub]');
+    if (subEl) {
+      subEl.textContent = alivePlayers.length <= 2
+        ? `⚠️ 存活仅剩 ${alivePlayers.length} 人，已达终局条件，可结束本轮进入灵石结局！`
+        : itemsLeft === 0
+          ? '⚠️ 宝箱物品已全部搜空！即日起停止搜宝，仅进行报杀结算。'
+          : `固定顺序不可倒序 · 当前第 ${state.round} 时辰`;
+    }
+    const pillsEl = node.querySelector('[data-battle-pills]');
+    if (pillsEl) {
+      pillsEl.innerHTML = `<span class="md-run-battle-pill${alivePlayers.length <= 2 ? ' is-warn' : ''}">存活 ${alivePlayers.length}/${cfg.players.length}</span>
+        <span class="md-run-battle-pill${itemsLeft === 0 ? ' is-warn' : ''}">剩宝 ${itemsLeft}/${itemSlots.length}</span>
+        <span class="md-run-battle-pill">已搜 ${totalSearched}/${allSlots.length}</span>`;
+    }
+
+    const flagsHost = node.querySelector('[data-battle-flags]');
+    if (flagsHost) {
+      const flags = Array.isArray(cfg.flags) ? cfg.flags : [];
+      flagsHost.innerHTML = flags.map((f) => {
+        const done = Boolean(state.flags[f.id]);
+        return `<button type="button" class="md-run-battle-flag${done ? ' is-done' : ''}" data-battle-flag="${escapeHtml(f.id)}">${done ? '✓ ' : '☐ '}${escapeHtml(f.label)}</button>`;
+      }).join('');
+    }
+
+    const rosterHost = node.querySelector('[data-battle-roster]');
+    if (rosterHost) {
+      rosterHost.innerHTML = cfg.players.map((p, idx) => {
+        const isDead = Boolean(state.dead[p.name]);
+        const isActive = p.name === state.activePlayer;
+        return `<div class="md-run-battle-player${isActive ? ' is-active' : ''}${isDead ? ' is-dead' : ''}">
+          <button type="button" class="md-run-battle-pselect" data-battle-player="${escapeHtml(p.name)}">
+            <strong>${idx + 1}. ${escapeHtml(p.name)}${isDead ? ' ☠' : ''}</strong>
+            <span>${escapeHtml(p.skill || '无技能')}</span>
+          </button>
+          <button type="button" class="md-run-battle-pdead" data-battle-dead="${escapeHtml(p.name)}" title="切换存活/阵亡">${isDead ? '复活' : '阵亡'}</button>
+        </div>`;
+      }).join('');
+    }
+
+    for (const tabBtn of node.querySelectorAll('[data-battle-tab]')) {
+      const active = tabBtn.dataset.battleTab === state.tab;
+      tabBtn.setAttribute('aria-selected', String(active));
+      tabBtn.classList.toggle('is-active', active);
+    }
+
+    const panel = node.querySelector('[data-battle-panel]');
+    if (panel) {
+      if (state.tab === 'map') {
+        const renderSlot = (locId, layerKey, layerLabel, slot) => {
+          const key = `${locId}:${layerKey}`;
+          const takenBy = state.searched[key];
+          const price = Number(slot.price) || 0;
+          const displayPrice = price ? (isHalfPrice ? `${Math.round(price / 2)}两(半价)` : `${price}两`) : '';
+          return `<button type="button" class="md-run-battle-slot is-${escapeHtml(slot.kind || 'coin')}${takenBy ? ' is-taken' : ''}" data-battle-slot="${escapeHtml(key)}">
+            <span class="md-run-battle-slot-top"><em>${layerLabel}</em><strong>${escapeHtml(slot.name)}</strong></span>
+            <span class="md-run-battle-slot-sub">${takenBy ? `✓ ${escapeHtml(takenBy)}已搜` : (displayPrice || '直接领银')}</span>
+          </button>`;
+        };
+        panel.innerHTML = `<div class="md-run-battle-map-bar">
+            <span>当前接待：<strong>${escapeHtml(activeObj?.name || '')}</strong>${isHalfPrice ? ' <mark class="md-run-highlight is-gate">开箱半价已自动折算</mark>' : ''}${activeObj?.searches === 2 ? ' <mark class="md-run-highlight is-number">每轮可搜 2 地</mark>' : ''}</span>
+          </div>
+          <div class="md-run-battle-grid">${cfg.cells.map((c) => `<div class="md-run-battle-cell">
+            <h6>${escapeHtml(c.name)}</h6>
+            <div class="md-run-battle-layers">
+              ${renderSlot(c.id, 'top', '上', c.top)}
+              ${renderSlot(c.id, 'bot', '下', c.bot)}
+            </div>
+          </div>`).join('')}</div>`;
+      } else {
+        const rKey = String(state.round);
+        const list = Array.isArray(state.kills[rKey]) ? state.kills[rKey] : [];
+        const weapons = Array.isArray(cfg.weapons) ? cfg.weapons : [];
+        const weaponMap = new Map(weapons.map((w) => [w.name, w]));
+
+        // 检测异常：同轮武器传用 / 超限报杀 / 同轮重复击杀同一目标
+        const warnings = [];
+        const weaponOwners = new Map();
+        const killerCounts = new Map();
+        const killerTargets = new Map();
+        for (const k of list) {
+          if (weaponOwners.has(k.weapon) && weaponOwners.get(k.weapon) !== k.killer) {
+            warnings.push(`⚠️ 【${k.weapon}】在本时辰被 ${weaponOwners.get(k.weapon)} 与 ${k.killer} 重复使用（严禁同轮传用）！`);
+          } else {
+            weaponOwners.set(k.weapon, k.killer);
+          }
+          killerCounts.set(k.killer, (killerCounts.get(k.killer) || 0) + 1);
+          const tKey = `${k.killer}->${k.target}`;
+          killerTargets.set(tKey, (killerTargets.get(tKey) || 0) + 1);
+        }
+        for (const [killer, cnt] of killerCounts) {
+          const pObj = cfg.players.find((p) => p.name === killer);
+          const limit = Number(pObj?.maxKills) || 1;
+          if (cnt > limit) warnings.push(`⚠️ ${killer} 本时辰已报杀 ${cnt} 次（上限 ${limit} 次）！`);
+        }
+        for (const [tKey, cnt] of killerTargets) {
+          if (cnt > 1) {
+            const [killer, target] = tKey.split('->');
+            warnings.push(`⚠️ ${killer} 同轮重复击杀 ${target}（不可同杀 1 人）！`);
+          }
+        }
+
+        // 生成脱敏宣读稿（绝不报武器名）
+        const byTarget = new Map();
+        for (const k of list) {
+          const w = weaponMap.get(k.weapon);
+          const sev = w?.severity || '致伤';
+          if (!byTarget.has(k.target)) byTarget.set(k.target, []);
+          byTarget.get(k.target).push(sev);
+        }
+
+        const announceHtml = byTarget.size
+          ? `<ul class="md-run-battle-announce-list">${[...byTarget.entries()].map(([target, sevs]) => {
+              const resKey = `${rKey}:${target}`;
+              const status = state.resolved[resKey] || '';
+              const needText = sevs.map((s) => (s === '致命' ? '【致命】需免死防具' : '【致伤】需防伤防具')).join(' ＋ ');
+              return `<li class="${status ? `is-${status}` : ''}">
+                <div>
+                  <strong>${escapeHtml(target)}</strong> 受到 <em>${escapeHtml(needText)}</em>
+                  ${status === 'blocked' ? ' <small>（已验防具并收回）</small>' : status === 'killed' ? ' <small>（无防具已阵亡 · 收全卡）</small>' : ''}
+                </div>
+                <div class="md-run-battle-resolve-btns">
+                  <button type="button" data-battle-resolve="${escapeHtml(target)}:blocked">✓ 防具抵挡</button>
+                  <button type="button" data-battle-resolve="${escapeHtml(target)}:killed">☠ 标记阵亡</button>
+                </div>
+              </li>`;
+            }).join('')}</ul>`
+          : '<p class="md-run-world-empty">本时辰暂无报杀记录。</p>';
+
+        panel.innerHTML = `<div class="md-run-battle-round-bar">
+            <strong>第 ${state.round} 时辰 · 杀人报备（仅 DM 可见）</strong>
+            <div>
+              ${state.round > 1 ? '<button type="button" data-battle-round-step="-1">← 上一时辰</button>' : ''}
+              <button type="button" data-battle-round-step="1">进入第 ${state.round + 1} 时辰 →</button>
+            </div>
+          </div>
+          <div class="md-run-battle-form">
+            <label>报杀人<select data-battle-killer>${cfg.players.map((p) => `<option value="${escapeHtml(p.name)}"${p.name === state.activePlayer ? ' selected' : ''}>${escapeHtml(p.name)}${state.dead[p.name] ? '（已亡）' : ''}</option>`).join('')}</select></label>
+            <label>使用武器<select data-battle-weapon>${weapons.map((w) => `<option value="${escapeHtml(w.name)}">${escapeHtml(w.name)}（${escapeHtml(w.severity)}）</option>`).join('')}</select></label>
+            <label>被杀目标<select data-battle-target>${cfg.players.map((p) => `<option value="${escapeHtml(p.name)}"${p.name !== state.activePlayer && !state.dead[p.name] ? '' : ''}>${escapeHtml(p.name)}${state.dead[p.name] ? '（已亡）' : ''}</option>`).join('')}</select></label>
+            <button type="button" class="md-run-battle-add-kill" data-battle-add-kill>＋ 记录报杀</button>
+          </div>
+          ${warnings.length ? `<div class="md-run-battle-warnings">${warnings.map((w) => `<p>${escapeHtml(w)}</p>`).join('')}</div>` : ''}
+          <div class="md-run-battle-kill-list">
+            <strong>秘密报备明细（含武器名 · 严禁朗读武器名）</strong>
+            ${list.length ? `<ol>${list.map((k, idx) => {
+              const sev = weaponMap.get(k.weapon)?.severity || '';
+              return `<li><span><strong>${escapeHtml(k.killer)}</strong> 用 <em>${escapeHtml(k.weapon)}</em>（${escapeHtml(sev)}）杀 <strong>${escapeHtml(k.target)}</strong></span><button type="button" data-battle-del-kill="${idx}">删</button></li>`;
+            }).join('')}</ol>` : '<p class="md-run-world-empty">尚未录入本时辰报杀。</p>'}
+          </div>
+          <div class="md-run-battle-announce">
+            <strong>📢 公开宣读稿（已隐藏武器名 · 宣读前禁临时交易）</strong>
+            ${announceHtml}
+          </div>`;
+      }
+    }
+
+    const histCount = node.querySelector('[data-battle-history-count]');
+    const histBody = node.querySelector('[data-battle-history-body]');
+    if (histCount && histBody) {
+      const roundsWithKills = Object.entries(state.kills)
+        .filter(([, arr]) => Array.isArray(arr) && arr.length > 0)
+        .sort((a, b) => Number(a[0]) - Number(b[0]));
+      const totalKills = roundsWithKills.reduce((sum, [, arr]) => sum + arr.length, 0);
+      histCount.textContent = `(${totalKills})`;
+      histBody.innerHTML = roundsWithKills.length
+        ? `<ul class="md-run-world-log-list">${roundsWithKills.map(([rNum, arr]) => `<li>
+            <strong>第${escapeHtml(rNum)}时辰</strong>
+            <span>${escapeHtml(arr.map((k) => `${k.killer}→${k.target}(${k.weapon})`).join('；'))}</span>
+          </li>`).join('')}</ul>`
+        : '<p class="md-run-world-empty">尚无报杀记录。</p>';
+    }
+  }
+  function paintAllBattleBoards() {
+    for (const stepIdx of battleConfigs.keys()) paintBattleBoard(stepIdx);
+  }
   function paintChoices() {
     for (const input of choiceInputs) input.value = choices[input.dataset.runChoice];
     for (const note of branchNotes) {
@@ -566,8 +1017,12 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
       clocks[i] = { left: Number(step.dataset.minutes) * 60_000, end: 0, announced: false };
     });
     for (const [stepIdx, cfg] of worldConfigs) boards[stepIdx] = createEmptyBoardState(cfg);
+    for (const [stepIdx, cfg] of stoneConfigs) stones[stepIdx] = createEmptyStoneState(cfg);
+    for (const [stepIdx, cfg] of battleConfigs) battles[stepIdx] = createEmptyBattleState(cfg);
     paintChoices();
     paintAllWorldBoards();
+    paintAllStoneChecks();
+    paintAllBattleBoards();
     goTo(0);
   });
   dialog.addEventListener('close', () => { clearInterval(interval); opener.focus({ preventScroll: true }); });
@@ -580,6 +1035,179 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
     save();
   });
   dialog.addEventListener('click', (event) => {
+    const battleNode = event.target.closest('[data-run-battle]');
+    if (battleNode) {
+      const stepIdx = Number(battleNode.dataset.runBattle);
+      const state = battles[stepIdx];
+      if (state) {
+        const flagBtn = event.target.closest('[data-battle-flag]');
+        if (flagBtn) {
+          const fid = flagBtn.dataset.battleFlag;
+          state.flags[fid] = !state.flags[fid];
+          save();
+          paintBattleBoard(stepIdx);
+          return;
+        }
+        const playerBtn = event.target.closest('[data-battle-player]');
+        if (playerBtn) {
+          state.activePlayer = playerBtn.dataset.battlePlayer;
+          save();
+          paintBattleBoard(stepIdx);
+          return;
+        }
+        const deadBtn = event.target.closest('[data-battle-dead]');
+        if (deadBtn) {
+          const name = deadBtn.dataset.battleDead;
+          state.dead[name] = !state.dead[name];
+          save();
+          paintBattleBoard(stepIdx);
+          return;
+        }
+        const tabBtn = event.target.closest('[data-battle-tab]');
+        if (tabBtn) {
+          state.tab = tabBtn.dataset.battleTab;
+          save();
+          paintBattleBoard(stepIdx);
+          return;
+        }
+        const slotBtn = event.target.closest('[data-battle-slot]');
+        if (slotBtn) {
+          const key = slotBtn.dataset.battleSlot;
+          if (state.searched[key]) delete state.searched[key];
+          else state.searched[key] = state.activePlayer || '已搜';
+          save();
+          paintBattleBoard(stepIdx);
+          return;
+        }
+        const roundStepBtn = event.target.closest('[data-battle-round-step]');
+        if (roundStepBtn) {
+          const delta = Number(roundStepBtn.dataset.battleRoundStep);
+          state.round = Math.max(1, state.round + delta);
+          save();
+          paintBattleBoard(stepIdx);
+          return;
+        }
+        if (event.target.closest('[data-battle-add-kill]')) {
+          const killer = battleNode.querySelector('[data-battle-killer]')?.value;
+          const weapon = battleNode.querySelector('[data-battle-weapon]')?.value;
+          const target = battleNode.querySelector('[data-battle-target]')?.value;
+          if (killer && weapon && target) {
+            const rKey = String(state.round);
+            const list = Array.isArray(state.kills[rKey]) ? [...state.kills[rKey]] : [];
+            list.push({ killer, weapon, target });
+            state.kills[rKey] = list;
+            save();
+            paintBattleBoard(stepIdx);
+          }
+          return;
+        }
+        const delKillBtn = event.target.closest('[data-battle-del-kill]');
+        if (delKillBtn) {
+          const idx = Number(delKillBtn.dataset.battleDelKill);
+          const rKey = String(state.round);
+          const list = Array.isArray(state.kills[rKey]) ? [...state.kills[rKey]] : [];
+          if (Number.isInteger(idx) && idx >= 0 && idx < list.length) {
+            list.splice(idx, 1);
+            state.kills[rKey] = list;
+            save();
+            paintBattleBoard(stepIdx);
+          }
+          return;
+        }
+        const resolveBtn = event.target.closest('[data-battle-resolve]');
+        if (resolveBtn) {
+          const [target, mode] = resolveBtn.dataset.battleResolve.split(':');
+          const resKey = `${state.round}:${target}`;
+          if (state.resolved[resKey] === mode) {
+            delete state.resolved[resKey];
+            if (mode === 'killed') state.dead[target] = false;
+          } else {
+            state.resolved[resKey] = mode;
+            if (mode === 'killed') state.dead[target] = true;
+          }
+          save();
+          paintBattleBoard(stepIdx);
+          return;
+        }
+      }
+    }
+    const stoneNode = event.target.closest('[data-run-stone]');
+    if (stoneNode) {
+      const stepIdx = Number(stoneNode.dataset.runStone);
+      const cfg = stoneConfigs.get(stepIdx);
+      const state = stones[stepIdx];
+      if (cfg && state) {
+        const groupSize = Number(cfg.groupSize) || 3;
+        const roundBtn = event.target.closest('[data-stone-round]');
+        if (roundBtn) {
+          const nextRound = Number(roundBtn.dataset.stoneRound);
+          if (Number.isInteger(nextRound) && nextRound >= 0 && nextRound < state.rounds.length) {
+            state.activeRound = nextRound;
+            save();
+            paintStoneCheck(stepIdx);
+          }
+          return;
+        }
+        const cur = state.rounds[state.activeRound];
+        const pickerBtn = event.target.closest('[data-stone-picker]');
+        if (pickerBtn && cur && state.activeRound > 0) {
+          const name = pickerBtn.dataset.stonePicker;
+          if (cur.picker !== name) {
+            const oldPicker = cur.picker;
+            cur.picker = name;
+            const others = cur.members.filter((m) => m !== oldPicker && m !== name);
+            cur.members = [name, ...others].slice(0, groupSize);
+            cur.locked = false;
+            save();
+            paintStoneCheck(stepIdx);
+          }
+          return;
+        }
+        const memberBtn = event.target.closest('[data-stone-member]');
+        if (memberBtn && cur) {
+          const name = memberBtn.dataset.stoneMember;
+          const pos = cur.members.indexOf(name);
+          if (pos >= 0) {
+            if (state.activeRound > 0 && cur.picker === name) return;
+            cur.members.splice(pos, 1);
+            cur.locked = false;
+          } else if (cur.members.length < groupSize) {
+            cur.members.push(name);
+            cur.locked = false;
+          }
+          save();
+          paintStoneCheck(stepIdx);
+          return;
+        }
+        if (event.target.closest('[data-stone-clear]') && cur) {
+          cur.members = state.activeRound > 0 && cur.picker ? [cur.picker] : [];
+          cur.locked = false;
+          save();
+          paintStoneCheck(stepIdx);
+          return;
+        }
+        if (event.target.closest('[data-stone-lock]') && cur && cur.members.length === groupSize) {
+          cur.locked = !cur.locked;
+          if (cur.locked && state.activeRound + 1 < state.rounds.length) {
+            const nextIdx = state.activeRound + 1;
+            const nextRound = state.rounds[nextIdx];
+            if (!nextRound.picker) {
+              const r1 = state.rounds[0]?.members || [];
+              const used = new Set(state.rounds.slice(1).map((r) => r.picker).filter(Boolean));
+              const nextPicker = cfg.players.map((p) => p.name).find((n) => !r1.includes(n) && !used.has(n));
+              if (nextPicker) {
+                nextRound.picker = nextPicker;
+                if (!nextRound.members.includes(nextPicker)) nextRound.members = [nextPicker];
+              }
+            }
+            state.activeRound = nextIdx;
+          }
+          save();
+          paintStoneCheck(stepIdx);
+          return;
+        }
+      }
+    }
     const worldNode = event.target.closest('[data-run-world]');
     if (worldNode) {
       const stepIdx = Number(worldNode.dataset.runWorld);
@@ -700,6 +1328,8 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
   });
   paintChoices();
   paintAllWorldBoards();
+  paintAllStoneChecks();
+  paintAllBattleBoards();
   goTo(index);
   if (autoOpen) open();
 }
