@@ -1089,6 +1089,70 @@ const shelfGroups = [...caseGroups, fallbackGroup]
   :global(.md-run-decision select) { width: 100%; min-height: 44px; padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper-2); color: var(--ink); font: inherit; }
   :global(.juben-vault-doc-body .md-run-decision p) { margin: .25rem 0; color: var(--ink); }
   :global(.md-runbook [data-run-branch][hidden]) { display: none; }
+  :global(.md-run-world) { margin: .85rem 0; padding: .75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--paper-2); display: grid; gap: .65rem; }
+  :global(.md-run-world-head) { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; flex-wrap: wrap; }
+  :global(.md-run-world-head h5) { margin: 0; font-size: .95rem; font-family: var(--serif); color: var(--ink); }
+  :global(.juben-vault-doc-body .md-run-world-head p) { margin: .15rem 0 0; font-size: .78rem; color: var(--muted, var(--ink-soft, #666)); }
+  :global(.md-run-world-summary) { padding: .2rem .55rem; border-radius: 999px; font-size: .76rem; font-weight: 650; border: 1px solid var(--line); background: var(--paper-3); color: var(--ink); }
+  :global(.md-run-world-summary.is-dirty) { border-color: #c2410c; color: #c2410c; background: color-mix(in srgb, #c2410c 12%, var(--paper-2)); }
+  :global(.md-run-world-players) { display: flex; gap: .35rem; overflow-x: auto; padding-bottom: .15rem; -webkit-overflow-scrolling: touch; }
+  :global(.md-run-world-player) { flex: 0 0 auto; display: grid; gap: .08rem; min-height: 44px; padding: .35rem .6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper-3); color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
+  :global(.md-run-world-player strong) { font-size: .84rem; line-height: 1.2; }
+  :global(.md-run-world-player span) { font-size: .7rem; opacity: .78; font-variant-numeric: tabular-nums; }
+  :global(.md-run-world-player.is-active) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, var(--paper-2)); color: var(--accent); }
+  :global(.md-run-world-player.is-done:not(.is-active)) { border-color: #2f855a; background: color-mix(in srgb, #2f855a 10%, var(--paper-2)); }
+  :global(.md-run-world-banner[hidden]) { display: none; }
+  :global(.md-run-world-exclusive-tip) { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; padding: .5rem .65rem; border-inline-start: 3px solid #c2410c; border-radius: 6px; background: color-mix(in srgb, #c2410c 10%, var(--paper-2)); font-size: .82rem; line-height: 1.45; }
+  :global(.md-run-world-exclusive-tip.is-given) { border-inline-start-color: #2f855a; background: color-mix(in srgb, #2f855a 10%, var(--paper-2)); }
+  :global(.md-run-world-exclusive-tip button) { padding: .28rem .55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper-2); color: var(--ink); font: inherit; font-size: .76rem; cursor: pointer; }
+  :global(.md-run-world-groups) { display: grid; gap: .55rem; }
+  :global(.md-run-world-group h6) { margin: 0 0 .3rem; font-size: .76rem; font-weight: 700; color: var(--accent); display: flex; align-items: baseline; gap: .4rem; }
+  :global(.md-run-world-group h6 small) { font-weight: 400; opacity: .75; color: var(--ink); }
+  :global(.md-run-world-grid) { display: flex; flex-wrap: wrap; gap: .35rem; }
+  :global(.md-run-world-place) { display: inline-flex; align-items: center; gap: .3rem; min-height: 36px; padding: .28rem .55rem; border: 1px solid var(--line); border-radius: 7px; background: var(--paper-3); color: var(--ink); font: inherit; font-size: .82rem; cursor: pointer; }
+  :global(.md-run-world-place.is-selected) { border-color: var(--ink); background: var(--ink); color: var(--paper-2); }
+  :global(.md-run-world-place.is-mine:not(.is-selected)) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--paper-2)); }
+  :global(.md-run-world-place.has-change:not(.is-selected)) { border-color: #c2410c; }
+  :global(.md-run-world-badges) { display: inline-flex; gap: .18rem; align-items: center; }
+  :global(.md-run-world-badges em) { font-style: normal; font-size: .68rem; line-height: 1.2; padding: .06rem .26rem; border-radius: 4px; }
+  :global(.md-run-world-badges .is-changed) { background: #c2410c; color: #fff; font-weight: 700; }
+  :global(.md-run-world-badges .is-action) { background: color-mix(in srgb, #be7828 24%, var(--paper-2)); color: #9a5b13; }
+  :global(.md-run-world-badges .is-exclusive) { background: color-mix(in srgb, #7750bd 22%, var(--paper-2)); color: #5b36a3; }
+  :global(.md-run-world-badges .is-visited) { background: color-mix(in srgb, var(--ink) 12%, transparent); color: inherit; }
+  :global(.md-run-world-place.is-selected .md-run-world-badges .is-action),
+  :global(.md-run-world-place.is-selected .md-run-world-badges .is-exclusive) { background: rgba(255, 255, 255, .18); color: inherit; }
+  :global(.md-run-world-card) { display: grid; gap: .6rem; padding: .75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper-3); }
+  :global(.md-run-world-card-head) { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; flex-wrap: wrap; }
+  :global(.md-run-world-card-head h6) { margin: 0; font-size: 1.05rem; font-family: var(--serif); color: var(--ink); }
+  :global(.md-run-world-card-head small) { display: block; margin-top: .12rem; font-size: .76rem; opacity: .75; }
+  :global(.md-run-world-visit-btn) { min-height: 38px; padding: .3rem .65rem; border: 1px solid var(--accent); border-radius: 7px; background: var(--paper-2); color: var(--accent); font: inherit; font-size: .8rem; font-weight: 650; cursor: pointer; }
+  :global(.md-run-world-visit-btn.is-active) { background: var(--accent); color: var(--paper-2); }
+  :global(.md-run-world-tell), :global(.md-run-world-secret), :global(.md-run-world-exclusive), :global(.md-run-world-changes) { padding: .55rem .65rem; border-radius: 7px; background: var(--paper-2); border: 1px solid var(--line); }
+  :global(.md-run-world-tell) { border-inline-start: 3px solid #7750bd; }
+  :global(.md-run-world-secret) { border-inline-start: 3px solid #be7828; background: color-mix(in srgb, #be7828 8%, var(--paper-2)); }
+  :global(.md-run-world-exclusive) { border-inline-start: 3px solid #7750bd; display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; }
+  :global(.md-run-world-exclusive.is-match) { border-inline-start-color: #c2410c; background: color-mix(in srgb, #c2410c 10%, var(--paper-2)); }
+  :global(.md-run-world-changes) { border-inline-start: 3px solid #c2410c; display: grid; gap: .45rem; }
+  :global(.md-run-world-tell > strong), :global(.md-run-world-secret-head > strong), :global(.md-run-world-exclusive strong), :global(.md-run-world-changes > strong) { display: block; font-size: .78rem; color: var(--accent); margin-bottom: .22rem; }
+  :global(.md-run-world-changes > strong) { color: #c2410c; margin-bottom: 0; }
+  :global(.juben-vault-doc-body .md-run-world-card p) { margin: 0; font-size: .9rem; line-height: 1.6; }
+  :global(.md-run-world-secret-head) { display: flex; justify-content: space-between; align-items: center; gap: .4rem; flex-wrap: wrap; margin-bottom: .25rem; }
+  :global(.md-run-world-secret-head button), :global(.md-run-world-exclusive button) { padding: .28rem .55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper-3); color: var(--ink); font: inherit; font-size: .76rem; font-weight: 600; cursor: pointer; }
+  :global(.juben-vault-doc-body .md-run-world-changes ol) { margin: 0; padding-left: 1.15rem; display: grid; gap: .35rem; }
+  :global(.md-run-world-changes li) { display: flex; justify-content: space-between; align-items: flex-start; gap: .45rem; padding: .35rem .5rem; border-radius: 6px; background: color-mix(in srgb, #c2410c 9%, var(--paper-3)); font-size: .85rem; line-height: 1.45; }
+  :global(.md-run-world-changes li button) { flex: 0 0 auto; padding: .15rem .42rem; border: 1px solid var(--line); border-radius: 5px; background: var(--paper-2); color: var(--ink); font: inherit; font-size: .72rem; cursor: pointer; }
+  :global(.md-run-world-empty) { font-size: .8rem; opacity: .72; }
+  :global(.md-run-world-quick) { display: flex; flex-wrap: wrap; gap: .3rem; }
+  :global(.md-run-world-quick button) { padding: .22rem .5rem; border: 1px dashed var(--line); border-radius: 999px; background: var(--paper-3); color: var(--ink); font: inherit; font-size: .74rem; cursor: pointer; }
+  :global(.md-run-world-form) { display: grid; gap: .4rem; }
+  :global(.md-run-world-form input[type="text"]) { width: 100%; box-sizing: border-box; min-height: 40px; padding: .35rem .55rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper-3); color: var(--ink); font: inherit; font-size: .86rem; }
+  :global(.md-run-world-form-actions) { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; }
+  :global(.md-run-world-form-actions label) { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; cursor: pointer; }
+  :global(.md-run-world-form-actions button) { min-height: 38px; padding: .3rem .75rem; border: 1px solid #c2410c; border-radius: 6px; background: #c2410c; color: #fff; font: inherit; font-size: .82rem; font-weight: 650; cursor: pointer; }
+  :global(.md-run-world-log) { margin: 0; background: var(--paper-3); }
+  :global(.juben-vault-doc-body .md-run-world-log-list) { list-style: none; margin: .25rem 0 .45rem; padding: 0; display: grid; gap: .35rem; }
+  :global(.md-run-world-log-list li) { display: flex; align-items: baseline; gap: .45rem; font-size: .84rem; line-height: 1.45; }
+  :global(.md-run-world-log-list button) { flex: 0 0 auto; padding: .15rem .45rem; border: 1px solid var(--line); border-radius: 5px; background: var(--paper-2); color: var(--accent); font: inherit; font-size: .76rem; font-weight: 650; cursor: pointer; }
   :global(.md-run-check) { border-color: #be7828; background: color-mix(in srgb, #be7828 11%, var(--paper-2)); }
   :global(.md-run-highlight) { color: inherit; font-weight: 700; border-radius: 3px; box-decoration-break: clone; }
   :global(.md-run-highlight.is-number) { background: color-mix(in srgb, #8e63e3 24%, var(--paper-2)); }

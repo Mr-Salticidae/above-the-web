@@ -61,6 +61,40 @@ function runDecision(reference) {
   try { return JSON.parse(reference)?.decision; } catch { return null; }
 }
 
+function runWorldBoard(reference) {
+  try {
+    const board = JSON.parse(reference)?.worldBoard;
+    return board && typeof board === 'object' && Array.isArray(board.groups) && board.groups.length ? board : null;
+  } catch {
+    return null;
+  }
+}
+
+function renderWorldBoard(board, stepIndex) {
+  if (!board) return '';
+  const title = board.title || '动态搜证与世界变动记录板';
+  const maxPlaces = Number(board.maxPlaces) || 3;
+  const maxActions = Number(board.maxActions) || 1;
+  const players = Array.isArray(board.players) ? board.players : [];
+  return `<section class="md-run-world" data-run-world="${stepIndex}" aria-label="${escapeHtml(title)}">
+    <header class="md-run-world-head">
+      <div>
+        <h5>${escapeHtml(title)}</h5>
+        <p>每人限搜 <strong>${maxPlaces}</strong> 地 · <strong>${maxActions}</strong> 行动点（变动会自动同步给后续搜查者）</p>
+      </div>
+      <span class="md-run-world-summary" data-world-summary>已变动 0 处</span>
+    </header>
+    ${players.length ? `<div class="md-run-world-players" role="tablist" aria-label="当前接待玩家" data-world-players></div>` : ''}
+    <div class="md-run-world-banner" data-world-banner hidden></div>
+    <div class="md-run-world-groups" data-world-groups></div>
+    <article class="md-run-world-card" data-world-card></article>
+    <details class="md-run-reference md-run-world-log" data-world-log>
+      <summary>本场全部世界变动 <span data-world-log-count>(0)</span></summary>
+      <div data-world-log-body></div>
+    </details>
+  </section>`;
+}
+
 function renderRunDecision(decision) {
   if (!decision) return '';
   const catalog = { ...runChoices, ...(decision.choices && typeof decision.choices === 'object' ? decision.choices : {}) };
@@ -94,6 +128,7 @@ export function renderRunbook(rows, { id = 'virtual-game', title = '虚拟游戏
             <button type="button" data-run-clock="toggle">开始</button><button type="button" data-run-clock="add">＋5 分钟</button><button type="button" data-run-clock="reset">重置</button></div>` : ''}
           <dl><div class="md-run-say"><dt>对玩家说</dt><dd>${highlightRunbookText(say)}</dd></div></dl>
           ${renderRunDecision(runDecision(reference))}
+          ${renderWorldBoard(runWorldBoard(reference), index)}
           ${scene ? renderScene(scene, runDecision(reference)?.scenes) : ''}
           <dl class="md-run-actions"><div><dt>DM 操作</dt><dd><ol>${actions.split('；').map((item) => `<li>${highlightRunbookText(item)}</li>`).join('')}</ol></dd></div></dl>
           <div class="md-run-resources">
@@ -266,6 +301,24 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
   }
   const choices = Object.fromEntries([...Object.keys(runChoices), ...choiceOptions.keys()].map((name) => [name, '']));
   const branchNotes = [...dialog.querySelectorAll('[data-run-branch]')];
+  const worldNodes = [...dialog.querySelectorAll('[data-run-world]')];
+  const worldConfigs = new Map();
+  const boards = {};
+  const createEmptyBoardState = (cfg) => ({
+    activePlayer: cfg.players?.[0] || '',
+    selectedPlace: cfg.groups?.[0]?.places?.[0]?.id || '',
+    visits: {},
+    actionsUsed: {},
+    exclusives: {},
+    changes: {},
+  });
+  for (const node of worldNodes) {
+    const stepIdx = Number(node.dataset.runWorld);
+    const cfg = runWorldBoard(steps[stepIdx]?.dataset.runReference || '');
+    if (!cfg) continue;
+    worldConfigs.set(stepIdx, cfg);
+    boards[stepIdx] = createEmptyBoardState(cfg);
+  }
   let index = 0;
   try {
     const saved = JSON.parse(localStorage.getItem(key));
@@ -273,6 +326,20 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
       const value = saved?.choices?.[name];
       const valid = choiceOptions.has(name) ? choiceOptions.get(name).has(value) : Object.hasOwn(runChoices[name]?.[1] || {}, value);
       if (valid) choices[name] = value;
+    }
+    if (saved?.boards && typeof saved.boards === 'object') {
+      for (const [stepIdx, cfg] of worldConfigs) {
+        const stored = saved.boards[stepIdx];
+        if (!stored || typeof stored !== 'object') continue;
+        const base = createEmptyBoardState(cfg);
+        if (typeof stored.activePlayer === 'string' && (!cfg.players?.length || cfg.players.includes(stored.activePlayer))) base.activePlayer = stored.activePlayer;
+        if (typeof stored.selectedPlace === 'string') base.selectedPlace = stored.selectedPlace;
+        if (stored.visits && typeof stored.visits === 'object') base.visits = stored.visits;
+        if (stored.actionsUsed && typeof stored.actionsUsed === 'object') base.actionsUsed = stored.actionsUsed;
+        if (stored.exclusives && typeof stored.exclusives === 'object') base.exclusives = stored.exclusives;
+        if (stored.changes && typeof stored.changes === 'object') base.changes = stored.changes;
+        boards[stepIdx] = base;
+      }
     }
     if (Array.isArray(saved?.clocks) && saved.clocks.length === clocks.length) {
       saved.clocks.forEach((clock, i) => {
@@ -284,8 +351,153 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
   } catch { /* 本机存储不可用时，仍可在本页计时。 */ }
   let interval = 0;
   const save = () => {
-    try { localStorage.setItem(key, JSON.stringify({ clocks, index, choices })); } catch { /* 仅保存在当前页面。 */ }
+    try { localStorage.setItem(key, JSON.stringify({ clocks, index, choices, boards })); } catch { /* 仅保存在当前页面。 */ }
   };
+  function paintWorldBoard(stepIdx) {
+    const node = worldNodes.find((el) => Number(el.dataset.runWorld) === stepIdx);
+    const cfg = worldConfigs.get(stepIdx);
+    const state = boards[stepIdx];
+    if (!node || !cfg || !state) return;
+    const maxPlaces = Number(cfg.maxPlaces) || 3;
+    const maxActions = Number(cfg.maxActions) || 1;
+    const allPlaces = cfg.groups.flatMap((g) => g.places || []);
+    const placeMap = new Map(allPlaces.map((p) => [p.id, p]));
+    if (!placeMap.has(state.selectedPlace) && allPlaces[0]) state.selectedPlace = allPlaces[0].id;
+    const active = state.activePlayer || '';
+    const activeVisits = Array.isArray(state.visits[active]) ? state.visits[active] : [];
+    const activeActions = Number(state.actionsUsed[active]) || 0;
+
+    const changedPlaces = allPlaces.filter((p) => Array.isArray(state.changes[p.id]) && state.changes[p.id].length > 0);
+    const summaryEl = node.querySelector('[data-world-summary]');
+    if (summaryEl) {
+      summaryEl.textContent = changedPlaces.length ? `已变动 ${changedPlaces.length} 处` : '尚无世界变动';
+      summaryEl.classList.toggle('is-dirty', changedPlaces.length > 0);
+    }
+
+    const playersHost = node.querySelector('[data-world-players]');
+    if (playersHost && Array.isArray(cfg.players)) {
+      playersHost.innerHTML = cfg.players.map((pName) => {
+        const vCount = Array.isArray(state.visits[pName]) ? state.visits[pName].length : 0;
+        const aCount = Number(state.actionsUsed[pName]) || 0;
+        const done = vCount >= maxPlaces;
+        const isCurrent = pName === active;
+        return `<button type="button" role="tab" aria-selected="${isCurrent}" class="md-run-world-player${isCurrent ? ' is-active' : ''}${done ? ' is-done' : ''}" data-world-player="${escapeHtml(pName)}">
+          <strong>${escapeHtml(pName)}</strong>
+          <span>${vCount}/${maxPlaces}地 · ${aCount}/${maxActions}点</span>
+        </button>`;
+      }).join('');
+    }
+
+    const bannerEl = node.querySelector('[data-world-banner]');
+    if (bannerEl) {
+      const myExclusives = allPlaces.filter((p) => p.exclusive?.player === active);
+      if (myExclusives.length) {
+        bannerEl.hidden = false;
+        bannerEl.innerHTML = myExclusives.map((p) => {
+          const given = Boolean(state.exclusives[p.id]);
+          return `<div class="md-run-world-exclusive-tip${given ? ' is-given' : ''}">
+            <span>${given ? '✓ 已发' : '🔴 必给专属'}：<strong>${escapeHtml(p.exclusive.label)}</strong>（地点：${escapeHtml(p.name)}）— ${escapeHtml(p.exclusive.note || '')}</span>
+            <button type="button" data-world-jump="${escapeHtml(p.id)}">查看地点</button>
+          </div>`;
+        }).join('');
+      } else {
+        bannerEl.hidden = true;
+        bannerEl.innerHTML = '';
+      }
+    }
+
+    const groupsHost = node.querySelector('[data-world-groups]');
+    if (groupsHost) {
+      groupsHost.innerHTML = cfg.groups.map((group) => `<div class="md-run-world-group">
+        <h6>${escapeHtml(group.name)}${group.note ? ` <small>${escapeHtml(group.note)}</small>` : ''}</h6>
+        <div class="md-run-world-grid">${(group.places || []).map((place) => {
+          const visitedByActive = activeVisits.includes(place.id);
+          const totalVisitors = Object.values(state.visits).filter((arr) => Array.isArray(arr) && arr.includes(place.id)).length;
+          const changeCount = Array.isArray(state.changes[place.id]) ? state.changes[place.id].length : 0;
+          const isSelected = place.id === state.selectedPlace;
+          const isMyExclusive = place.exclusive?.player === active && !state.exclusives[place.id];
+          const badges = [
+            changeCount ? `<em class="is-changed">改${changeCount}</em>` : '',
+            place.action ? '<em class="is-action" title="含耗行动点暗格">⚡</em>' : '',
+            place.exclusive ? `<em class="is-exclusive${isMyExclusive ? ' is-pulse' : ''}" title="角色专属">★</em>` : '',
+            totalVisitors ? `<em class="is-visited">${totalVisitors}</em>` : '',
+          ].join('');
+          return `<button type="button" class="md-run-world-place${isSelected ? ' is-selected' : ''}${visitedByActive ? ' is-mine' : ''}${changeCount ? ' has-change' : ''}" data-world-place="${escapeHtml(place.id)}">
+            <span>${escapeHtml(place.name)}</span>${badges ? `<span class="md-run-world-badges">${badges}</span>` : ''}
+          </button>`;
+        }).join('')}</div>
+      </div>`).join('');
+    }
+
+    const cardHost = node.querySelector('[data-world-card]');
+    const currentPlace = placeMap.get(state.selectedPlace);
+    if (cardHost && currentPlace) {
+      const visitedByActive = activeVisits.includes(currentPlace.id);
+      const visitors = Object.entries(state.visits).filter(([, arr]) => Array.isArray(arr) && arr.includes(currentPlace.id)).map(([name]) => name);
+      const placeChanges = Array.isArray(state.changes[currentPlace.id]) ? state.changes[currentPlace.id] : [];
+      const exclusive = currentPlace.exclusive;
+      const exclusiveGiven = Boolean(state.exclusives[currentPlace.id]);
+      const quickTags = Array.isArray(currentPlace.quick) ? currentPlace.quick : ['现场被清理/破坏', '伪造并放置了新物品'];
+      cardHost.innerHTML = `<header class="md-run-world-card-head">
+          <div>
+            <h6>${escapeHtml(currentPlace.name)}</h6>
+            <small>${visitors.length ? `已来过：${escapeHtml(visitors.join('、'))}` : '尚无玩家搜查过此地'}</small>
+          </div>
+          ${active ? `<button type="button" class="md-run-world-visit-btn${visitedByActive ? ' is-active' : ''}" data-world-toggle-visit="${escapeHtml(currentPlace.id)}">${visitedByActive ? `✓ ${escapeHtml(active)}已搜（点此撤回）` : `＋ 记${escapeHtml(active)}搜此地（${activeVisits.length}/${maxPlaces}）`}</button>` : ''}
+        </header>
+        <div class="md-run-world-tell">
+          <strong>原状口述（照念给玩家）</strong>
+          <p>${highlightRunbookText(currentPlace.text || '')}</p>
+        </div>
+        ${currentPlace.action ? `<div class="md-run-world-secret">
+          <div class="md-run-world-secret-head">
+            <strong>⚡ 暗格 / 深入调查（需消耗 1 行动点）</strong>
+            ${active ? `<button type="button" data-world-use-action="${escapeHtml(currentPlace.id)}">${activeActions >= maxActions ? `${escapeHtml(active)}行动点已用（${activeActions}/${maxActions}）` : `记${escapeHtml(active)}耗 1 点开暗格`}</button>` : ''}
+          </div>
+          <p>${highlightRunbookText(currentPlace.action)}</p>
+        </div>` : ''}
+        ${exclusive ? `<div class="md-run-world-exclusive${exclusive.player === active ? ' is-match' : ''}">
+          <div>
+            <strong>★ 专属线索（仅 ${escapeHtml(exclusive.player)} 可拿 · 不耗行动点）</strong>
+            <p>【${escapeHtml(exclusive.label)}】${escapeHtml(exclusive.note || '')}</p>
+          </div>
+          <button type="button" data-world-toggle-exclusive="${escapeHtml(currentPlace.id)}">${exclusiveGiven ? '✓ 已发放（点此撤回）' : `标记已发给${escapeHtml(exclusive.player)}`}</button>
+        </div>` : ''}
+        <div class="md-run-world-changes">
+          <strong>🔴 本场世界变动（后来者必读）</strong>
+          ${placeChanges.length ? `<ol>${placeChanges.map((item, idx) => `<li>
+            <span><strong>${escapeHtml(item.by || '玩家')}</strong>${item.cost ? '（耗点）' : ''}：${escapeHtml(item.note)}</span>
+            <button type="button" aria-label="删除此条变动" data-world-del-change="${escapeHtml(currentPlace.id)}:${idx}">删</button>
+          </li>`).join('')}</ol>` : '<p class="md-run-world-empty">目前保持原状，尚无玩家改动此地。</p>'}
+          <div class="md-run-world-quick">${quickTags.map((tag) => `<button type="button" data-world-quick="${escapeHtml(tag)}">＋ ${escapeHtml(tag)}</button>`).join('')}</div>
+          <div class="md-run-world-form">
+            <input type="text" data-world-input placeholder="输入${escapeHtml(active || '玩家')}对此地的更改/毁坏/移尸/伪造内容…" />
+            <div class="md-run-world-form-actions">
+              <label><input type="checkbox" data-world-cost ${activeActions < maxActions ? 'checked' : ''} /> 记消耗 1 行动点</label>
+              <button type="button" data-world-add-change="${escapeHtml(currentPlace.id)}">记录变动</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    const logCount = node.querySelector('[data-world-log-count]');
+    const logBody = node.querySelector('[data-world-log-body]');
+    if (logCount && logBody) {
+      const totalChanges = changedPlaces.reduce((acc, p) => acc + state.changes[p.id].length, 0);
+      logCount.textContent = `(${totalChanges})`;
+      if (!totalChanges) {
+        logBody.innerHTML = '<p class="md-run-world-empty">全城尚无玩家制造世界变动。</p>';
+      } else {
+        logBody.innerHTML = `<ul class="md-run-world-log-list">${changedPlaces.flatMap((p) => state.changes[p.id].map((item) => `<li>
+          <button type="button" data-world-jump="${escapeHtml(p.id)}">${escapeHtml(p.name)}</button>
+          <span><strong>${escapeHtml(item.by || '玩家')}</strong>：${escapeHtml(item.note)}</span>
+        </li>`)).join('')}</ul>`;
+      }
+    }
+  }
+  function paintAllWorldBoards() {
+    for (const stepIdx of worldConfigs.keys()) paintWorldBoard(stepIdx);
+  }
   function paintChoices() {
     for (const input of choiceInputs) input.value = choices[input.dataset.runChoice];
     for (const note of branchNotes) {
@@ -353,7 +565,9 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
     steps.forEach((step, i) => {
       clocks[i] = { left: Number(step.dataset.minutes) * 60_000, end: 0, announced: false };
     });
+    for (const [stepIdx, cfg] of worldConfigs) boards[stepIdx] = createEmptyBoardState(cfg);
     paintChoices();
+    paintAllWorldBoards();
     goTo(0);
   });
   dialog.addEventListener('close', () => { clearInterval(interval); opener.focus({ preventScroll: true }); });
@@ -366,6 +580,99 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
     save();
   });
   dialog.addEventListener('click', (event) => {
+    const worldNode = event.target.closest('[data-run-world]');
+    if (worldNode) {
+      const stepIdx = Number(worldNode.dataset.runWorld);
+      const state = boards[stepIdx];
+      if (state) {
+        const playerBtn = event.target.closest('[data-world-player]');
+        if (playerBtn) {
+          state.activePlayer = playerBtn.dataset.worldPlayer;
+          save();
+          paintWorldBoard(stepIdx);
+          return;
+        }
+        const placeBtn = event.target.closest('[data-world-place], [data-world-jump]');
+        if (placeBtn) {
+          state.selectedPlace = placeBtn.dataset.worldPlace || placeBtn.dataset.worldJump;
+          save();
+          paintWorldBoard(stepIdx);
+          worldNode.querySelector('[data-world-card]')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
+        const visitBtn = event.target.closest('[data-world-toggle-visit]');
+        if (visitBtn && state.activePlayer) {
+          const pid = visitBtn.dataset.worldToggleVisit;
+          const list = Array.isArray(state.visits[state.activePlayer]) ? [...state.visits[state.activePlayer]] : [];
+          const pos = list.indexOf(pid);
+          if (pos >= 0) list.splice(pos, 1);
+          else list.push(pid);
+          state.visits[state.activePlayer] = list;
+          save();
+          paintWorldBoard(stepIdx);
+          return;
+        }
+        const actionBtn = event.target.closest('[data-world-use-action]');
+        if (actionBtn && state.activePlayer) {
+          const cur = Number(state.actionsUsed[state.activePlayer]) || 0;
+          state.actionsUsed[state.activePlayer] = cur ? 0 : 1;
+          save();
+          paintWorldBoard(stepIdx);
+          return;
+        }
+        const excBtn = event.target.closest('[data-world-toggle-exclusive]');
+        if (excBtn) {
+          const pid = excBtn.dataset.worldToggleExclusive;
+          state.exclusives[pid] = !state.exclusives[pid];
+          save();
+          paintWorldBoard(stepIdx);
+          return;
+        }
+        const quickBtn = event.target.closest('[data-world-quick]');
+        if (quickBtn) {
+          const input = worldNode.querySelector('[data-world-input]');
+          if (input) {
+            input.value = input.value ? `${input.value}；${quickBtn.dataset.worldQuick}` : quickBtn.dataset.worldQuick;
+            input.focus();
+          }
+          return;
+        }
+        const addChangeBtn = event.target.closest('[data-world-add-change]');
+        if (addChangeBtn) {
+          const pid = addChangeBtn.dataset.worldAddChange;
+          const input = worldNode.querySelector('[data-world-input]');
+          const costBox = worldNode.querySelector('[data-world-cost]');
+          const text = input?.value.trim();
+          if (!text) { input?.focus(); return; }
+          const cost = Boolean(costBox?.checked);
+          const list = Array.isArray(state.changes[pid]) ? [...state.changes[pid]] : [];
+          list.push({ by: state.activePlayer || '玩家', note: text, cost });
+          state.changes[pid] = list;
+          if (cost && state.activePlayer) {
+            state.actionsUsed[state.activePlayer] = (Number(state.actionsUsed[state.activePlayer]) || 0) + 1;
+          }
+          save();
+          paintWorldBoard(stepIdx);
+          return;
+        }
+        const delChangeBtn = event.target.closest('[data-world-del-change]');
+        if (delChangeBtn) {
+          const [pid, idxStr] = delChangeBtn.dataset.worldDelChange.split(':');
+          const idx = Number(idxStr);
+          const list = Array.isArray(state.changes[pid]) ? [...state.changes[pid]] : [];
+          if (Number.isInteger(idx) && idx >= 0 && idx < list.length) {
+            const [removed] = list.splice(idx, 1);
+            state.changes[pid] = list;
+            if (removed?.cost && removed.by && Number(state.actionsUsed[removed.by]) > 0) {
+              state.actionsUsed[removed.by] -= 1;
+            }
+            save();
+            paintWorldBoard(stepIdx);
+          }
+          return;
+        }
+      }
+    }
     const action = event.target.closest('[data-run-clock]')?.dataset.runClock;
     if (!action) return;
     paint();
@@ -384,7 +691,15 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
     save();
     paint();
   });
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    const input = event.target.closest('[data-world-input]');
+    if (!input) return;
+    event.preventDefault();
+    input.closest('.md-run-world-changes')?.querySelector('[data-world-add-change]')?.click();
+  });
   paintChoices();
+  paintAllWorldBoards();
   goTo(index);
   if (autoOpen) open();
 }
