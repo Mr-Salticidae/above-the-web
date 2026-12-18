@@ -93,6 +93,12 @@ const EXPECTED_DOC_IDS = {
     '04_线索总表/线索与地点总表',
     '00_开本速查卡',
   ],
+  wusan: [
+    '00_开本速查卡',
+    '00_DM主持学习手册',
+    '09_白板演示_逐笔跟画',
+    '07_归纳卡片',
+  ],
 };
 
 const manifestFor = (item, docs = EXPECTED_DOC_IDS[item.id]) => ({

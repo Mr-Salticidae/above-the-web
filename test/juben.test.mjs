@@ -38,6 +38,7 @@ const SLUG_LEDGER = {
   'bitter-moon': ['cast-and-dual-track', 'flow-with-switch', 'emotion-layers', 'three-questions'],
   'yamayuri-winter-night': ['two-phase-skeleton', 'court-rule-drill', 'witness-rehearsal', 'clue-release-map'],
   qinglou: ['four-chapter-flow', 'auction-and-wine', 'yamen-order-world', 'prison-battle-rules'],
+  wusan: ['class-flow-and-app', 'textbook-as-rules', 'three-zone-board', 'layered-debrief-qa'],
 };
 
 test('模块 slug 是稳定 ID：格式合法、卷内唯一、与台账一致', () => {
