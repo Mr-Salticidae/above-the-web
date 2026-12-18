@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-18",
+  "headline": "多模态语音与桌面听写成焦点，Mistral 补齐开源模型短板",
+  "items": [
+    {
+      "title": "Google 发布两款语音大模型，Gemini 支持边看边说",
+      "summary": "Google 推出两款新语音大模型，使 Gemini 首次实现视觉、听觉与语音的同步处理。结合此前发布的 Gemini Agent 与 Live 功能，多模态实时交互能力进一步落地。对视频和音频创作者而言，这意味着基于语音指令驱动的多模态工作流正在成型。",
+      "category": "模型",
+      "source": "InfoQ",
+      "url": "https://www.infoq.cn/article/ID6JaD188Bir1ildILN4",
+      "featured": true
+    },
+    {
+      "title": "Claude 桌面端新增 Quick Write，支持跨应用语音输入",
+      "summary": "Anthropic 为 Claude 桌面端加入 Quick Write 功能，用户可通过快捷键在 Mac、Windows 和 Linux 的任意应用中直接进行语音输入，AI 会自动整理口述内容。该更新同时支持 60 种语言听写、手机端实时翻译以及边说话边生成演示文稿。这对依赖口述进行写作或脚本创作的 AIGC 作者是一个实用的效率工具。",
+      "category": "工具",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app",
+      "featured": true
+    },
+    {
+      "title": "Mistral 发布两款小型开源模型，对标中国竞品",
+      "summary": "法国 AI 公司 Mistral 发布了两款参数较小但性能较强的开源权重模型，在性能和效率上直接对标中国同类竞品。这是 Mistral 争夺前沿开源生态位置的又一次尝试。本地部署模型的创作者现在有了新的轻量化选项。",
+      "category": "模型",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models",
+      "featured": false
+    },
+    {
+      "title": "Meta 为 Muse 新增两个图像生成模型",
+      "summary": "Meta 为其 Muse AI 代理新增了两个图像和视频生成模型，扩展了创作能力。Muse 的底层语音交互模型目前已向开发者开放。随着 Meta 持续整合旗下应用的生成式功能，创作者在单一平台内完成图文音视频混合制作的门槛正在降低。",
+      "category": "模型",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2026/12/17/meta-adds-two-new-image-generation-models-to-its-many-apps",
+      "featured": false
+    },
+    {
+      "title": "Google 总结 2026 年创作者对 AI 工具的四个需求",
+      "summary": "Google 发文回顾了 2026 年电影人、音乐人、设计师等创意工作者对 AI 工具的实际反馈，并总结出四项核心诉求。文章未堆砌技术参数，而是聚焦创作者在日常流程中真正需要的功能形态。对于关注 AIGC 工具产品设计的从业者，这是一份有参考价值的年度观察。",
+      "category": "行业",
+      "source": "Google",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026",
+      "featured": false
+    },
+    {
+      "title": "Higgsfield 分享 AI 视频创业的增长策略",
+      "summary": "AI 视频初创公司 Higgsfield 联合创始人接受采访，解释了其业务快速增长的原因及应对竞争的策略。在 Sora、Flow 等大厂产品密集更新的背景下，独立团队如何寻找差异化定位是本文的重点。对从事 AI 视频生成的独立创作者和开发者有一定参考价值。",
+      "category": "行业",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video",
+      "featured": false
+    },
+    {
+      "title": "GPT-6.3 Astra 被大量用于提取隐私信息引发讨论",
+      "summary": "OpenAI 的 GPT-6.3 Astra 发布后，大量用户通过短视频展示其识别 PIN 码、读唇语、还原碎纸文件及笔迹推断的能力。这些用例引发了关于多模态模型隐私边界的集中讨论。对使用此类模型进行素材分析的创作者来说，需注意合规与伦理风险。",
+      "category": "模型",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+      "featured": false
+    }
+  ]
+}
