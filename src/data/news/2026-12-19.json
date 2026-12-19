@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-19",
+  "headline": "GPT-Live-1.2 支持全双工视频，Gemini Helium 上线",
+  "items": [
+    {
+      "title": "OpenAI 发布 GPT-Live-1.2，支持全双工视频交互",
+      "summary": "OpenAI 用 GPT-Live-1.2 替换了原有的 Advanced Voice Mode，新模型可原生处理实时视频流。ChatGPT 现在能同时观看摄像头或共享屏幕画面、聆听并实时语音回应，API 也向开发者开放了全双工视频能力。对视频和多媒体创作者而言，这意味着可以基于实时视觉输入与 AI 进行更自然的协作。",
+      "category": "模型",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "featured": true
+    },
+    {
+      "title": "Google 发布 Gemini Helium，替代上线仅一个月的旧版",
+      "summary": "Google 推出更快、更便宜的 AI 模型 Gemini Helium，面向编程、日常工作流及并行运行的 AI Agent。在最高推理设置下，Helium 在 Artificial Analysis Intelligence Index 上的表现与 Claude Opus 5.5 持平，但成本约为后者的三分之一。它已直接替换了上个月发布的 Gemini 4 Hydrogen，创作者可用更低成本调用同级别推理能力。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/google-launches-gemini-helium-a-fast-new-ai-model-for-everyday-work-and-ai-agents",
+      "featured": true
+    },
+    {
+      "title": "Meta 向开发者开放 Muse Realtime Voice 语音模型",
+      "summary": "Meta 将驱动其 AI Agent Muse 语音交互的底层模型 Muse Realtime Voice 正式开放给开发者使用。该模型的设计特点是在文本模型执行复杂计算时，语音端仍能保持持续输出，减少对话停顿。做播客、配音或交互式音频内容的创作者，现在可以将这套低延迟语音方案集成进自己的应用。",
+      "category": "工具",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/metas-new-voice-model-keeps-talking-while-a-text-model-does-the-heavy-lifting",
+      "featured": false
+    },
+    {
+      "title": "Lovable 支持通过自然语言生成原生 iOS 和 Android 应用",
+      "summary": "AI 应用构建工具 Lovable 将能力从 Web 端扩展至移动端，用户现在可以通过自然语言描述来创建、测试并提交原生 iOS 和 Android 应用到 Apple 与 Google 的应用商店。对于想用 AI 快速验证产品原型或制作配套 App 的独立创作者，这进一步降低了移动端开发的门槛。",
+      "category": "工具",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps",
+      "featured": false
+    },
+    {
+      "title": "Creative Bloq 探讨 Agentic AI 对创意工作的实际影响",
+      "summary": "Creative Bloq 刊文分析 AI Agent 普及后对创意从业者的具体影响。文章指出，虽然 Agent 能在流程中节省时间，但创作者需要评估这种效率提升是否以牺牲创作过程中的判断力为代价。这是一篇适合图像、写作等领域创作者参考的视角梳理。",
+      "category": "行业",
+      "source": "Creative Bloq",
+      "url": "https://www.creativebloq.com/features/what-agentic-ai-actually-means-for-creatives",
+      "featured": false
+    },
+    {
+      "title": "摄影师诉 AI 图像数据公司案提交欧洲最高法院",
+      "summary": "一名德国摄影师针对某家向 AI 图像公司提供训练数据的企业的版权诉讼，已被提交至欧洲最高法院。该案的核心争议在于数据采集环节是否构成侵权，而非直接起诉模型厂商。判决结果将为欧洲范围内 AI 图像生成的版权合规提供重要参照。",
+      "category": "政策",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2026/12/18/photographers-case-against-ai-image-company-referred-to-europes-highest-court",
+      "featured": false
+    },
+    {
+      "title": "Google 将于 2027 年 1 月起禁止 AI Agent 访问广告平台",
+      "summary": "Google 宣布自 2027 年 1 月起，未经许可将禁止 AI Agent 和自动化浏览器访问其广告平台。届时使用第三方工具、云端虚拟机或自定义脚本操作 Google Ad Manager 网页界面的用户，必须切换至官方 API。依赖 AI 自动化投放广告的创作者需提前调整工作流。",
+      "category": "政策",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027",
+      "featured": false
+    }
+  ]
+}
