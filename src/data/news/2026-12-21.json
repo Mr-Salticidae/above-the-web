@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-21",
+  "headline": "OpenAI 称内部模型证明千禧年数学难题，Meta Muse 对话数据将用于广告",
+  "items": [
+    {
+      "title": "OpenAI 称内部模型证明了千禧年数学难题",
+      "summary": "OpenAI 表示其内部 AI 模型生成了 Birch and Swinnerton-Dyer 猜想弱形式的证明，该问题已悬置超过 60 年。相关 Lean 形式化代码与自然语言证明已上传 GitHub，但尚未经过同行评审。这进一步展示了当前模型在抽象推理任务上的能力边界。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/openai-claims-its-internal-ai-model-has-cracked-another-major-unsolved-problem-in-mathematics",
+      "featured": true
+    },
+    {
+      "title": "剑桥与 Google 研究：单 Agent 表现优于多 Agent 协作",
+      "summary": "剑桥大学与 Google Cloud AI Research 的研究人员在 Claude Sonnet 5 和 Gemini 3.8 Flash 上测试了多 Agent 系统。结果显示，经过优化的单个 Agent 在表现上匹配或超越了所有被测试的多 Agent 团队，且成本最低可降至三分之一，速度快至三倍。对于搭建 AI 工作流的创作者而言，在引入复杂多 Agent 架构前，值得先充分挖掘单 Agent 的能力上限。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/maybe-your-ai-setup-doesnt-need-a-whole-team-of-agents-after-all",
+      "featured": true
+    },
+    {
+      "title": "Meta 将 Muse AI 对话偏好用于个性化广告推送",
+      "summary": "Meta 推出 Interests 功能，将其 Muse AI agent 与 Instagram、Facebook 打通。Muse 会总结用户对话中体现的偏好，并将这些信息输入 Meta 的广告系统。新用户的该数据共享默认开启，但可手动关闭，个性化广告最早将于明年 3 月 31 日开始展示。依赖 Muse 进行创意构思的用户需留意这一隐私变动。",
+      "category": "行业",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/meta-turns-your-muse-ai-chats-into-personalized-instagram-and-facebook-ads",
+      "featured": false
+    },
+    {
+      "title": "Anthropic 研究显示简单 AI Agent 更擅长发现软件逻辑漏洞",
+      "summary": "Anthropic 发布研究表明，基于 Claude 构建的简单 AI Agent 在查找软件逻辑漏洞方面显著优于传统分析工具。团队利用该方法发现了 macOS、Linux 内核、Rust 编译器及 Caliptra 芯片安全模块中此前未知的漏洞。这为使用 AI 辅助代码审查和工程测试提供了新的参考路径。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/even-simple-ai-agents-outperform-complex-analysis-tools-at-detecting-software-logic-bugs",
+      "featured": false
+    },
+    {
+      "title": "斯坦福研究：科技公司正用服务条款限制独立 AI 测试",
+      "summary": "斯坦福研究人员分析了超过 3 万份科技公司的服务条款与许可协议，发现 2019 年至 2026 年间，限制测试的协议比例上升了约 70%。这类限制在年收入超 10 亿美元的软件公司中尤为常见，增加了独立研究者评估 AI 系统安全性与质量的难度。这对需要客观评测各类生成式模型的创作者和研究者构成了实际障碍。",
+      "category": "政策",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/tech-companies-are-using-terms-of-service-to-block-independent-ai-tests",
+      "featured": false
+    },
+    {
+      "title": "《沙丘》导演回应争议：影片中没有使用 AI",
+      "summary": "《沙丘》导演公开澄清影片制作过程中未使用 AI 技术，并表示如果 AI 取代了人类的创造力，那就是一个问题。在传统影视工业对 AI 介入持续敏感的背景下，这一表态重申了头部创作者对人工创作的立场。",
+      "category": "行业",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film",
+      "featured": false
+    }
+  ]
+}
