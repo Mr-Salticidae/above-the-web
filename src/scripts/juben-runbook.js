@@ -57,8 +57,74 @@ const runChoices = {
   ending: ['玩家最终向警方汇报了什么', { reveal: '说出徐光骗保或多层虚拟', conceal: '只汇报两人已死，隐去骗保和多层虚拟' }],
 };
 
+function parseRunReference(reference) {
+  if (!reference) return null;
+  try {
+    const parsed = JSON.parse(reference);
+    return parsed && typeof parsed === 'object' ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 function runDecision(reference) {
-  try { return JSON.parse(reference)?.decision; } catch { return null; }
+  return parseRunReference(reference)?.decision || null;
+}
+
+function runCheatSheet(reference) {
+  const sheet = parseRunReference(reference)?.cheatSheet;
+  return sheet && typeof sheet === 'object' && Array.isArray(sheet.items) && sheet.items.length ? sheet : null;
+}
+
+function runCheatIds(reference) {
+  const ids = parseRunReference(reference)?.cheatIds;
+  return Array.isArray(ids) ? ids.filter((id) => typeof id === 'string' && id) : [];
+}
+
+function findRunCheatSheet(steps) {
+  for (const fields of steps) {
+    const sheet = runCheatSheet(fields[7]);
+    if (sheet) return sheet;
+  }
+  return null;
+}
+
+function renderStepCheatLinks(cheatIds, stepIndex, sheet) {
+  if (!sheet || !cheatIds.length) return '';
+  const valid = cheatIds.filter((id) => sheet.items.some((item) => item.id === id));
+  if (!valid.length) return '';
+  return `<aside class="md-run-cheat-links" data-run-cheat-links="${stepIndex}" aria-label="本步开本小抄">
+    <div class="md-run-cheat-links-head">
+      <strong>📋 本步开本小抄（点击直达）</strong>
+      <button type="button" data-cheat-open-step="${stepIndex}">展开本步全部 (${valid.length})</button>
+    </div>
+    <div class="md-run-cheat-chips" data-cheat-step-chips></div>
+  </aside>`;
+}
+
+function renderCheatPanel(sheet) {
+  if (!sheet) return '';
+  const title = sheet.title || '开本小抄 · 推理引导';
+  const subtitle = sheet.subtitle || '随时切出查持卡点名与逐级扶车，不打断当前步骤与计时';
+  return `<section class="md-run-cheat" data-run-cheat hidden aria-label="${escapeHtml(title)}">
+    <header class="md-run-cheat-head">
+      <div>
+        <h4>${escapeHtml(title)}</h4>
+        <p>${escapeHtml(subtitle)}</p>
+      </div>
+      <div class="md-run-cheat-head-actions">
+        <span class="md-run-cheat-progress" data-cheat-progress></span>
+        <button type="button" data-cheat-collapse-all>全部收起</button>
+      </div>
+    </header>
+    <div class="md-run-cheat-search">
+      <input type="search" data-cheat-search placeholder="搜真相、持卡人、卡名、误区词（如 回水弯、隐形眼镜、埋卡）…" aria-label="搜索开本小抄" />
+      <button type="button" data-cheat-clear-search hidden aria-label="清空搜索">清空</button>
+    </div>
+    <div class="md-run-cheat-tabs" role="tablist" aria-label="小抄分组" data-cheat-tabs></div>
+    <div class="md-run-cheat-roles" aria-label="按角色点名筛选" data-cheat-roles></div>
+    <div class="md-run-cheat-list" data-cheat-list></div>
+  </section>`;
 }
 
 function runWorldBoard(reference) {
@@ -174,10 +240,12 @@ export function renderRunbook(rows, { id = 'virtual-game', title = '虚拟游戏
   if (!steps.length || steps.some((fields) => fields.length < 6 || fields.length > 9 || fields.slice(0, 6).some((value) => !value)
     || !/^\d{1,2}$/.test(fields[1]))) return '<p>现场流程暂时无法显示。</p>';
   const bgm = [...new Set(steps.flatMap((step) => (step[8] || '').split('；').filter(isBgm)))];
+  const cheatSheet = findRunCheatSheet(steps);
+  const truthTotal = cheatSheet ? cheatSheet.items.filter((item) => item.kind !== 'qa').length : 0;
   const heading = `《${escapeHtml(title)}》现场带本`;
-  return `<div class="md-runbook-entry" data-run-case="${escapeHtml(id)}"><button type="button" data-run-open>打开现场带本 · ${steps.length} 步</button>
+  return `<div class="md-runbook-entry" data-run-case="${escapeHtml(id)}"><div class="md-runbook-entry-actions"><button type="button" data-run-open>打开现场带本 · ${steps.length} 步</button>${cheatSheet ? `<button type="button" class="md-run-open-cheat" data-run-open-cheat>打开开本小抄${truthTotal ? ` · ${truthTotal} 真相` : ''}</button>` : ''}</div>
     <dialog class="md-whiteboard-cards md-trace-workspace md-runbook" aria-label="${heading}">
-      <header class="md-trace-heading md-run-header"><h3>${heading}</h3><div><button type="button" data-run-new>新开一场</button><button type="button" data-run-close>返回档案</button></div></header>
+      <header class="md-trace-heading md-run-header"><h3>${heading}</h3><div>${cheatSheet ? `<button type="button" class="md-run-cheat-btn" data-run-cheat-toggle aria-pressed="false">开本小抄${truthTotal ? ` · 0/${truthTotal}` : ''}</button>` : ''}<button type="button" data-run-new>新开一场</button><button type="button" data-run-close>返回档案</button></div></header>
       <div class="md-run-position">
         <select aria-label="跳到步骤" data-run-select>${steps.map(([title], index) => `<option value="${index}">${index + 1}. ${escapeHtml(title)}</option>`).join('')}</select>
         <progress aria-label="带本进度" value="1" max="${steps.length}"></progress>
@@ -190,6 +258,7 @@ export function renderRunbook(rows, { id = 'virtual-game', title = '虚拟游戏
             <button type="button" data-run-clock="toggle">开始</button><button type="button" data-run-clock="add">＋5 分钟</button><button type="button" data-run-clock="reset">重置</button></div>` : ''}
           <dl><div class="md-run-say"><dt>对玩家说</dt><dd>${highlightRunbookText(say)}</dd></div></dl>
           ${renderRunDecision(runDecision(reference))}
+          ${renderStepCheatLinks(runCheatIds(reference), index, cheatSheet)}
           ${renderWorldBoard(runWorldBoard(reference), index)}
           ${renderStoneCheck(runStoneCheck(reference), index)}
           ${renderBattleBoard(runBattleBoard(reference), index)}
@@ -201,11 +270,13 @@ export function renderRunbook(rows, { id = 'virtual-game', title = '虚拟游戏
           </div>
           <dl class="md-run-check"><div><dt>进入下一步前</dt><dd>${highlightRunbookText(check)}</dd></div></dl>
         </section>`).join('')}
+        ${renderCheatPanel(cheatSheet)}
       </div>
       <nav class="md-run-footer" aria-label="现场步骤">
         <button type="button" data-run-prev disabled>← 上一步</button>
         <span data-run-count aria-live="polite"></span>
         <button type="button" data-run-next>下一步 →</button>
+        ${cheatSheet ? `<div class="md-run-cheat-footer" data-run-cheat-footer hidden><span data-cheat-return-label></span><button type="button" data-cheat-return>← 返回当前步骤</button></div>` : ''}
       </nav>
     </dialog></div>`;
 }
@@ -355,6 +426,32 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
   const prev = dialog.querySelector('[data-run-prev]');
   const next = dialog.querySelector('[data-run-next]');
   const opener = entry.querySelector('[data-run-open]');
+  const cheatOpener = entry.querySelector('[data-run-open-cheat]');
+  const cheatToggleBtn = dialog.querySelector('[data-run-cheat-toggle]');
+  const cheatPanel = dialog.querySelector('[data-run-cheat]');
+  const cheatFooter = dialog.querySelector('[data-run-cheat-footer]');
+  const positionBar = dialog.querySelector('.md-run-position');
+  const bodyEl = dialog.querySelector('.md-run-body');
+  let cheatConfig = null;
+  const stepCheatIds = steps.map((step) => {
+    const ref = parseRunReference(step.dataset.runReference || '');
+    if (!cheatConfig && ref?.cheatSheet && Array.isArray(ref.cheatSheet.items) && ref.cheatSheet.items.length) {
+      cheatConfig = ref.cheatSheet;
+    }
+    return Array.isArray(ref?.cheatIds) ? ref.cheatIds.filter((id) => typeof id === 'string' && id) : [];
+  });
+  const createEmptyCheatState = () => ({
+    group: '__all__',
+    role: '',
+    query: '',
+    solved: {},
+    revealed: {},
+    answers: {},
+    expanded: {},
+  });
+  let cheatState = createEmptyCheatState();
+  let cheatOpen = false;
+  let flowScrollTop = 0;
   const clocks = steps.map((step) => ({ left: Number(step.dataset.minutes) * 60_000, end: 0, announced: false }));
   const key = `atw-juben-${entry.dataset.runCase}-run-v1`;
   const choiceInputs = [...dialog.querySelectorAll('[data-run-choice]')];
@@ -478,6 +575,16 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
         battles[stepIdx] = base;
       }
     }
+    if (saved?.cheat && typeof saved.cheat === 'object' && cheatConfig) {
+      const base = createEmptyCheatState();
+      if (typeof saved.cheat.group === 'string') base.group = saved.cheat.group;
+      if (typeof saved.cheat.role === 'string') base.role = saved.cheat.role;
+      if (saved.cheat.solved && typeof saved.cheat.solved === 'object') base.solved = saved.cheat.solved;
+      if (saved.cheat.revealed && typeof saved.cheat.revealed === 'object') base.revealed = saved.cheat.revealed;
+      if (saved.cheat.answers && typeof saved.cheat.answers === 'object') base.answers = saved.cheat.answers;
+      if (saved.cheat.expanded && typeof saved.cheat.expanded === 'object') base.expanded = saved.cheat.expanded;
+      cheatState = base;
+    }
     if (Array.isArray(saved?.clocks) && saved.clocks.length === clocks.length) {
       saved.clocks.forEach((clock, i) => {
         if (Number(steps[i].dataset.minutes) && Number.isFinite(clock?.left) && clock.left >= 0
@@ -488,7 +595,7 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
   } catch { /* 本机存储不可用时，仍可在本页计时。 */ }
   let interval = 0;
   const save = () => {
-    try { localStorage.setItem(key, JSON.stringify({ clocks, index, choices, boards, stones, battles })); } catch { /* 仅保存在当前页面。 */ }
+    try { localStorage.setItem(key, JSON.stringify({ clocks, index, choices, boards, stones, battles, cheat: cheatState })); } catch { /* 仅保存在当前页面。 */ }
   };
   function paintWorldBoard(stepIdx) {
     const node = worldNodes.find((el) => Number(el.dataset.runWorld) === stepIdx);
@@ -949,14 +1056,221 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
   function paintAllBattleBoards() {
     for (const stepIdx of battleConfigs.keys()) paintBattleBoard(stepIdx);
   }
+  function matchesBranch(expr) {
+    return String(expr || '').split(' ').filter(Boolean).every((condition) => {
+      const [name, value] = condition.split('=');
+      return choices[name] === value;
+    });
+  }
+  function paintCheatLinks() {
+    if (!cheatConfig) return;
+    const itemMap = new Map(cheatConfig.items.map((item) => [item.id, item]));
+    for (const hostNode of dialog.querySelectorAll('[data-run-cheat-links]')) {
+      const stepIdx = Number(hostNode.dataset.runCheatLinks);
+      const chipsHost = hostNode.querySelector('[data-cheat-step-chips]');
+      if (!chipsHost) continue;
+      const ids = stepCheatIds[stepIdx] || [];
+      chipsHost.innerHTML = ids.map((id) => {
+        const item = itemMap.get(id);
+        if (!item) return '';
+        const isQa = item.kind === 'qa';
+        const isSolved = !isQa && Boolean(cheatState.solved[id]);
+        const prefix = isQa ? '🛡' : (isSolved ? '✓' : '○');
+        return `<button type="button" class="md-run-cheat-chip${isQa ? ' is-qa' : ''}${isSolved ? ' is-solved' : ''}" data-cheat-jump="${escapeHtml(id)}"><span>${prefix}</span>${escapeHtml(item.title)}</button>`;
+      }).join('');
+    }
+  }
+  function paintCheatSheet(focusItemId = '') {
+    if (!cheatConfig || !cheatPanel) return;
+    const items = cheatConfig.items;
+    const truthItems = items.filter((item) => item.kind !== 'qa');
+    const solvedCount = truthItems.filter((item) => Boolean(cheatState.solved[item.id])).length;
+    const currentStepIds = stepCheatIds[index] || [];
+    const currentStepSet = new Set(currentStepIds);
+    if (cheatState.group === '__step__' && !currentStepIds.length) cheatState.group = '__all__';
+
+    if (cheatToggleBtn) {
+      cheatToggleBtn.setAttribute('aria-pressed', String(cheatOpen));
+      cheatToggleBtn.classList.toggle('is-active', cheatOpen);
+      cheatToggleBtn.textContent = cheatOpen
+        ? '← 返回流程'
+        : `开本小抄${truthItems.length ? ` · ${solvedCount}/${truthItems.length}` : ''}`;
+    }
+    const progressEl = cheatPanel.querySelector('[data-cheat-progress]');
+    if (progressEl) {
+      progressEl.textContent = truthItems.length ? `真相已破 ${solvedCount} / ${truthItems.length}` : `共 ${items.length} 条`;
+      progressEl.classList.toggle('is-complete', truthItems.length > 0 && solvedCount === truthItems.length);
+    }
+
+    const searchInput = cheatPanel.querySelector('[data-cheat-search]');
+    const clearSearchBtn = cheatPanel.querySelector('[data-cheat-clear-search]');
+    if (searchInput && searchInput.value !== cheatState.query) searchInput.value = cheatState.query;
+    if (clearSearchBtn) clearSearchBtn.hidden = !cheatState.query;
+
+    const groups = Array.isArray(cheatConfig.groups) ? cheatConfig.groups : [];
+    const tabDefs = [
+      ...(currentStepIds.length ? [{ id: '__step__', label: `本步相关`, count: currentStepIds.filter((id) => items.some((it) => it.id === id)).length }] : []),
+      { id: '__all__', label: '全部', count: items.length },
+      ...groups.map((g) => ({ id: g.id, label: g.label, count: items.filter((it) => it.group === g.id).length })),
+    ];
+    const tabsHost = cheatPanel.querySelector('[data-cheat-tabs]');
+    if (tabsHost) {
+      tabsHost.innerHTML = tabDefs.map((tab) => {
+        const active = cheatState.group === tab.id;
+        return `<button type="button" role="tab" aria-selected="${active}" class="md-run-cheat-tab${active ? ' is-active' : ''}${tab.id === '__step__' ? ' is-step' : ''}" data-cheat-group="${escapeHtml(tab.id)}">${escapeHtml(tab.label)} <small>${tab.count}</small></button>`;
+      }).join('');
+    }
+
+    const roles = Array.isArray(cheatConfig.roles) ? cheatConfig.roles : [];
+    const rolesHost = cheatPanel.querySelector('[data-cheat-roles]');
+    if (rolesHost) {
+      if (roles.length) {
+        rolesHost.hidden = false;
+        rolesHost.innerHTML = `<span class="md-run-cheat-roles-label">按持卡角色：</span>
+          <button type="button" class="md-run-cheat-role${!cheatState.role ? ' is-active' : ''}" data-cheat-role="">全部</button>
+          ${roles.map((r) => `<button type="button" class="md-run-cheat-role${cheatState.role === r ? ' is-active' : ''}" data-cheat-role="${escapeHtml(r)}">${escapeHtml(r)}</button>`).join('')}`;
+      } else {
+        rolesHost.hidden = true;
+      }
+    }
+
+    const q = cheatState.query.trim().toLowerCase();
+    const filtered = items.filter((item) => {
+      if (cheatState.group === '__step__' && !currentStepSet.has(item.id)) return false;
+      if (cheatState.group !== '__all__' && cheatState.group !== '__step__' && item.group !== cheatState.group) return false;
+      if (cheatState.role && !(Array.isArray(item.roles) && item.roles.includes(cheatState.role))) return false;
+      if (q) {
+        const hay = [
+          item.title,
+          item.tag,
+          ...(item.roles || []),
+          ...(item.holders || []),
+          ...(item.steps || []),
+          ...(item.traps || []),
+          item.answer,
+          ...(item.branchNotes || []).map(([, text]) => text),
+        ].filter(Boolean).join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const listHost = cheatPanel.querySelector('[data-cheat-list]');
+    if (listHost) {
+      if (!filtered.length) {
+        listHost.innerHTML = '<p class="md-run-cheat-empty">没有匹配的小抄条目，换个关键词或点「全部」查看。</p>';
+      } else {
+        listHost.innerHTML = filtered.map((item) => {
+          const isQa = item.kind === 'qa';
+          const isSolved = !isQa && Boolean(cheatState.solved[item.id]);
+          const isStepRel = currentStepSet.has(item.id);
+          const isExpanded = Boolean(cheatState.expanded[item.id]) || Boolean(q);
+          const stepList = Array.isArray(item.steps) ? item.steps : [];
+          const revealed = isQa ? stepList.length : Math.min(stepList.length, Math.max(1, Number(cheatState.revealed[item.id]) || 1));
+          const showAnswer = Boolean(cheatState.answers[item.id]);
+          const activeBranchNotes = (Array.isArray(item.branchNotes) ? item.branchNotes : []).filter(([cond]) => matchesBranch(cond));
+          const holders = Array.isArray(item.holders) ? item.holders : [];
+          const traps = Array.isArray(item.traps) ? item.traps : [];
+          const itemRoles = Array.isArray(item.roles) ? item.roles : [];
+
+          const bodyHtml = isExpanded ? `<div class="md-run-cheat-card-body">
+            ${activeBranchNotes.length ? `<div class="md-run-cheat-branches">${activeBranchNotes.map(([, text]) => `<p>⚡ <strong>本场分支口径：</strong>${highlightRunbookText(text)}</p>`).join('')}</div>` : ''}
+            ${holders.length ? `<div class="md-run-cheat-holders">
+              <strong>📌 持卡点名</strong>
+              <ul>${holders.map((h) => `<li>${highlightRunbookText(h)}</li>`).join('')}</ul>
+            </div>` : ''}
+            ${stepList.length ? `<div class="md-run-cheat-steps">
+              <div class="md-run-cheat-steps-head">
+                <strong>${isQa ? '🛡 推土机防杠 / 标准口径' : `🪜 递进引导（当前第 ${revealed} / ${stepList.length} 级 · 防剧透）`}</strong>
+                ${!isQa && revealed > 1 ? `<button type="button" data-cheat-reset-hint="${escapeHtml(item.id)}">收回到第 1 级</button>` : ''}
+              </div>
+              <ol>${stepList.slice(0, revealed).map((text, idx) => `<li class="is-level-${Math.min(4, idx + 1)}"><em>${isQa ? `要点 ${idx + 1}` : `第 ${idx + 1} 级`}</em><div>${highlightRunbookText(text)}</div></li>`).join('')}</ol>
+              ${!isQa ? `<div class="md-run-cheat-step-actions">
+                ${revealed < stepList.length ? `<button type="button" class="md-run-cheat-more" data-cheat-more="${escapeHtml(item.id)}">＋ 推进一步提示 (${revealed}/${stepList.length})</button>` : '<span class="md-run-cheat-maxed">已展开全部阶梯提示</span>'}
+                ${item.answer ? `<button type="button" class="md-run-cheat-ans-btn${showAnswer ? ' is-open' : ''}" data-cheat-answer="${escapeHtml(item.id)}">${showAnswer ? '🙈 隐藏底牌' : '👁 查看完整底牌'}</button>` : ''}
+              </div>` : ''}
+            </div>` : ''}
+            ${item.answer && (showAnswer || isQa) ? `<div class="md-run-cheat-answer"><strong>🎯 ${isQa ? '一句话收口' : '真相底牌（仅 DM 核对）'}</strong><p>${highlightRunbookText(item.answer)}</p></div>` : ''}
+            ${traps.length ? `<div class="md-run-cheat-traps">
+              <strong>⚠️ 红鲱鱼 / 误区防堵</strong>
+              <ul>${traps.map((t) => `<li>${highlightRunbookText(t)}</li>`).join('')}</ul>
+            </div>` : ''}
+          </div>` : '';
+
+          return `<article class="md-run-cheat-card${isQa ? ' is-qa' : ''}${isSolved ? ' is-solved' : ''}${isExpanded ? ' is-expanded' : ''}" data-cheat-card="${escapeHtml(item.id)}">
+            <header class="md-run-cheat-card-head">
+              <button type="button" class="md-run-cheat-card-toggle" data-cheat-expand="${escapeHtml(item.id)}" aria-expanded="${isExpanded}">
+                <span class="md-run-cheat-caret">${isExpanded ? '▾' : '▸'}</span>
+                <span class="md-run-cheat-title-wrap">
+                  <strong>${escapeHtml(item.title)}</strong>
+                  <span class="md-run-cheat-meta">
+                    ${isStepRel ? '<em class="is-step">本步</em>' : ''}
+                    ${item.tag ? `<em>${escapeHtml(item.tag)}</em>` : ''}
+                    ${itemRoles.map((r) => `<em class="is-role">${escapeHtml(r)}</em>`).join('')}
+                  </span>
+                </span>
+              </button>
+              ${isQa
+                ? '<span class="md-run-cheat-qa-pill">防杠</span>'
+                : `<button type="button" class="md-run-cheat-solve${isSolved ? ' is-solved' : ''}" data-cheat-solve="${escapeHtml(item.id)}">${isSolved ? '✓ 已破' : '☐ 未破'}</button>`}
+            </header>
+            ${bodyHtml}
+          </article>`;
+        }).join('');
+      }
+    }
+
+    const returnLabel = cheatFooter?.querySelector('[data-cheat-return-label]');
+    if (returnLabel) {
+      const stepTitle = steps[index]?.querySelector('h4')?.textContent || `第 ${index + 1} 步`;
+      returnLabel.textContent = `停在 ${index + 1}/${steps.length} · ${stepTitle}`;
+    }
+    paintCheatLinks();
+    if (focusItemId) {
+      const safeId = globalThis.CSS?.escape ? CSS.escape(focusItemId) : String(focusItemId).replace(/["\\]/g, '\\$&');
+      cheatPanel.querySelector(`[data-cheat-card="${safeId}"]`)?.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  function setCheatOpen(nextOpen, { focusId = '', group = '' } = {}) {
+    if (!cheatConfig || !cheatPanel) return;
+    if (nextOpen && !cheatOpen && bodyEl) flowScrollTop = bodyEl.scrollTop;
+    cheatOpen = Boolean(nextOpen);
+    if (group) {
+      cheatState.group = group;
+      if (group === '__step__' && !focusId) {
+        for (const id of stepCheatIds[index] || []) {
+          if (cheatState.expanded[id] === undefined) cheatState.expanded[id] = true;
+        }
+      }
+    }
+    if (focusId) {
+      cheatState.expanded = { ...cheatState.expanded };
+      for (const id of stepCheatIds[index] || []) cheatState.expanded[id] = id === focusId;
+      cheatState.expanded[focusId] = true;
+      cheatState.role = '';
+      cheatState.query = '';
+    }
+    dialog.classList.toggle('is-cheat-open', cheatOpen);
+    if (positionBar) positionBar.hidden = cheatOpen;
+    cheatPanel.hidden = !cheatOpen;
+    steps.forEach((step, i) => { step.hidden = cheatOpen || i !== index; });
+    prev.hidden = cheatOpen;
+    next.hidden = cheatOpen;
+    count.hidden = cheatOpen;
+    if (cheatFooter) cheatFooter.hidden = !cheatOpen;
+    paintCheatSheet(focusId);
+    if (bodyEl) {
+      if (cheatOpen && !focusId) bodyEl.scrollTop = 0;
+      else if (!cheatOpen) bodyEl.scrollTop = flowScrollTop;
+    }
+    save();
+  }
   function paintChoices() {
     for (const input of choiceInputs) input.value = choices[input.dataset.runChoice];
     for (const note of branchNotes) {
-      note.hidden = !note.dataset.runBranch.split(' ').every((condition) => {
-        const [name, value] = condition.split('=');
-        return choices[name] === value;
-      });
+      note.hidden = !matchesBranch(note.dataset.runBranch);
     }
+    paintCheatSheet();
   }
   function paint() {
     for (const [i, clock] of clocks.entries()) {
@@ -984,30 +1298,47 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
       previous.end = 0;
       previous.announced = previous.left === 0;
     }
-    steps.forEach((step, i) => { step.hidden = i !== target; });
+    steps.forEach((step, i) => { step.hidden = cheatOpen || i !== target; });
     index = target;
     select.value = String(index);
     progress.value = index + 1;
     count.textContent = `${index + 1} / ${steps.length}`;
     prev.disabled = index === 0;
     next.disabled = index === steps.length - 1;
-    dialog.querySelector('.md-run-body').scrollTop = 0;
+    if (!cheatOpen && bodyEl) bodyEl.scrollTop = 0;
+    paintCheatSheet();
     save();
     paint();
   }
-  const open = () => {
-    if (dialog.open) return;
-    dialog.showModal();
-    paint();
-    interval = setInterval(() => {
-      if (!dialog.isConnected) { clearInterval(interval); return; }
+  const open = (openCheat = false) => {
+    if (!dialog.open) {
+      dialog.showModal();
       paint();
-    }, 250);
+      interval = setInterval(() => {
+        if (!dialog.isConnected) { clearInterval(interval); return; }
+        paint();
+      }, 250);
+    }
+    if (openCheat && cheatConfig) setCheatOpen(true);
   };
-  opener.addEventListener('click', open);
+  opener.addEventListener('click', () => open(false));
+  cheatOpener?.addEventListener('click', () => open(true));
+  cheatToggleBtn?.addEventListener('click', () => {
+    if (!cheatOpen && (stepCheatIds[index] || []).length && cheatState.group === '__all__') {
+      setCheatOpen(true, { group: '__step__' });
+    } else {
+      setCheatOpen(!cheatOpen);
+    }
+  });
+  dialog.addEventListener('cancel', (event) => {
+    if (cheatOpen) {
+      event.preventDefault();
+      setCheatOpen(false);
+    }
+  });
   dialog.querySelector('[data-run-close]').addEventListener('click', () => dialog.close());
   dialog.querySelector('[data-run-new]').addEventListener('click', () => {
-    if (!window.confirm('新开一场会重置本场步骤、计时和已选选项。继续吗？')) return;
+    if (!window.confirm('新开一场会重置本场步骤、计时、小抄进度和已选选项。继续吗？')) return;
     for (const name of Object.keys(choices)) choices[name] = '';
     for (const player of dialog.querySelectorAll('audio')) {
       player.pause();
@@ -1019,6 +1350,8 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
     for (const [stepIdx, cfg] of worldConfigs) boards[stepIdx] = createEmptyBoardState(cfg);
     for (const [stepIdx, cfg] of stoneConfigs) stones[stepIdx] = createEmptyStoneState(cfg);
     for (const [stepIdx, cfg] of battleConfigs) battles[stepIdx] = createEmptyBattleState(cfg);
+    cheatState = createEmptyCheatState();
+    if (cheatOpen) setCheatOpen(false);
     paintChoices();
     paintAllWorldBoards();
     paintAllStoneChecks();
@@ -1035,6 +1368,103 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
     save();
   });
   dialog.addEventListener('click', (event) => {
+    if (cheatConfig) {
+      if (event.target.closest('[data-cheat-return]')) {
+        setCheatOpen(false);
+        return;
+      }
+      const openStepBtn = event.target.closest('[data-cheat-open-step]');
+      if (openStepBtn) {
+        for (const id of stepCheatIds[index] || []) cheatState.expanded[id] = true;
+        setCheatOpen(true, { group: '__step__' });
+        return;
+      }
+      const jumpBtn = event.target.closest('[data-cheat-jump]');
+      if (jumpBtn) {
+        const targetId = jumpBtn.dataset.cheatJump;
+        setCheatOpen(true, { focusId: targetId, group: '__step__' });
+        return;
+      }
+      if (event.target.closest('[data-cheat-clear-search]')) {
+        cheatState.query = '';
+        paintCheatSheet();
+        cheatPanel?.querySelector('[data-cheat-search]')?.focus();
+        return;
+      }
+      if (event.target.closest('[data-cheat-collapse-all]')) {
+        cheatState.expanded = {};
+        cheatState.query = '';
+        save();
+        paintCheatSheet();
+        return;
+      }
+      const groupBtn = event.target.closest('[data-cheat-group]');
+      if (groupBtn) {
+        cheatState.group = groupBtn.dataset.cheatGroup;
+        if (cheatState.group === '__step__') {
+          const ids = stepCheatIds[index] || [];
+          if (ids.every((id) => !cheatState.expanded[id])) {
+            for (const id of ids) cheatState.expanded[id] = true;
+          }
+        }
+        save();
+        paintCheatSheet();
+        return;
+      }
+      const roleBtn = event.target.closest('[data-cheat-role]');
+      if (roleBtn) {
+        const nextRole = roleBtn.dataset.cheatRole;
+        cheatState.role = cheatState.role === nextRole ? '' : nextRole;
+        save();
+        paintCheatSheet();
+        return;
+      }
+      const expandBtn = event.target.closest('[data-cheat-expand]');
+      if (expandBtn) {
+        const id = expandBtn.dataset.cheatExpand;
+        cheatState.expanded[id] = !cheatState.expanded[id];
+        save();
+        paintCheatSheet();
+        return;
+      }
+      const solveBtn = event.target.closest('[data-cheat-solve]');
+      if (solveBtn) {
+        const id = solveBtn.dataset.cheatSolve;
+        cheatState.solved[id] = !cheatState.solved[id];
+        save();
+        paintCheatSheet();
+        return;
+      }
+      const moreBtn = event.target.closest('[data-cheat-more]');
+      if (moreBtn) {
+        const id = moreBtn.dataset.cheatMore;
+        const item = cheatConfig.items.find((it) => it.id === id);
+        const total = Array.isArray(item?.steps) ? item.steps.length : 1;
+        const cur = Math.max(1, Number(cheatState.revealed[id]) || 1);
+        cheatState.revealed[id] = Math.min(total, cur + 1);
+        cheatState.expanded[id] = true;
+        save();
+        paintCheatSheet();
+        return;
+      }
+      const resetHintBtn = event.target.closest('[data-cheat-reset-hint]');
+      if (resetHintBtn) {
+        const id = resetHintBtn.dataset.cheatResetHint;
+        cheatState.revealed[id] = 1;
+        save();
+        paintCheatSheet();
+        return;
+      }
+      const ansBtn = event.target.closest('[data-cheat-answer]');
+      if (ansBtn) {
+        const id = ansBtn.dataset.cheatAnswer;
+        cheatState.answers[id] = !cheatState.answers[id];
+        cheatState.expanded[id] = true;
+        save();
+        paintCheatSheet();
+        return;
+      }
+    }
     const battleNode = event.target.closest('[data-run-battle]');
     if (battleNode) {
       const stepIdx = Number(battleNode.dataset.runBattle);
@@ -1319,7 +1749,20 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
     save();
     paint();
   });
+  dialog.addEventListener('input', (event) => {
+    const searchInput = event.target.closest('[data-cheat-search]');
+    if (!searchInput || !cheatConfig) return;
+    cheatState.query = searchInput.value;
+    paintCheatSheet();
+  });
   dialog.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && event.target.closest('[data-cheat-search]') && cheatState.query) {
+      event.preventDefault();
+      event.stopPropagation();
+      cheatState.query = '';
+      paintCheatSheet();
+      return;
+    }
     if (event.key !== 'Enter') return;
     const input = event.target.closest('[data-world-input]');
     if (!input) return;
@@ -1330,6 +1773,7 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
   paintAllWorldBoards();
   paintAllStoneChecks();
   paintAllBattleBoards();
+  paintCheatSheet();
   goTo(index);
   if (autoOpen) open();
 }

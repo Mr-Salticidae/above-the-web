@@ -793,7 +793,7 @@ export const jubenCases = [
     npcGuidePath: 'juben/npc/yamayuri-winter-night/',
     title: '山百合怒放的冬夜',
     english: 'THE WINTER NIGHT OF BLOOMING YAMAYURI',
-    status: '过本单定稿 · 待首开',
+    status: '已首开 · 持续复盘',
     statusKey: 'ready',
     players: '6 人（2 女 4 男）+ DM',
     duration: '6 小时（本单排期 360 分钟；官方未标固定时长）',
@@ -801,8 +801,8 @@ export const jubenCases = [
     level: '进阶',
     tone: 'slate',
     intro: '从一场法庭审判进入：先在控辩交锋里练习举证与质证，再把零散案件串成一条完整的因果线。',
-    note: '本卷禁止盲开、禁止反串。七格过本单已入档：20 步编号串合计 360 分钟，含 5 重反转表、三重交换关键动作全表与 5 条核心机制。第一次学本可从过本单读起，再回 DM 故事读本与主持手册抠细节。法庭阶段有 7 名证人需换装演绎，开本前须定好 NPC 人手。',
-    tags: ['法庭辩论', '两阶段结构', '多证人演绎', '多案串联', '数字解谜', '七格过本单'],
+    note: '本卷禁止盲开、禁止反串。已首开并完成首车后推理引导升级：现场带本内置独立交互的「开本小抄」分支（按阶段与持卡角色筛选、逐级防剧透扶车、误区封堵与硬核防杠），并与分支选项联动。法庭阶段有 7 名证人需换装演绎，开本前须定好 NPC 人手。',
+    tags: ['法庭辩论', '两阶段结构', '多证人演绎', '多案串联', '数字解谜', '七格过本单', '开本小抄'],
     modules: [
       {
         slug: 'two-phase-skeleton',

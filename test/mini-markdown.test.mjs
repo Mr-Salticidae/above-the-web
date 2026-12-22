@@ -133,6 +133,33 @@ test('带本可在步骤里自定义分支选项，选项与台词按分支隐�
   assert.match(html, /<option value="yes">有人<\/option>/);
   assert.match(html, /data-run-branch="claim=no" hidden>每人奖/);
   assert.match(html, /md-run-scene" data-run-branch="claim=yes" hidden/);
+  assert.doesNotMatch(html, /data-run-cheat-toggle/);
+});
+
+test('带本配置开本小抄后，生成独立入口、顶栏分支按钮与单步直达条并转义', () => {
+  const ref0 = JSON.stringify({
+    cheatSheet: {
+      title: '开本小抄 <测试>',
+      subtitle: '逐级解锁防剧透',
+      groups: [{ id: 'g1', label: '核心真相' }, { id: 'qa', label: '防杠' }],
+      roles: ['甲', '乙'],
+      items: [
+        { id: 't1', group: 'g1', title: '第一案', roles: ['甲'], holders: ['甲：《卷宗》'], steps: ['轻推', '兜底'], answer: '底牌' },
+        { id: 'q1', group: 'qa', kind: 'qa', title: '防杠一', steps: ['口径'] },
+      ],
+    },
+    cheatIds: ['t1'],
+  });
+  const ref1 = JSON.stringify({ cheatIds: ['t1', 'q1'] });
+  const row0 = ['开场|0|欢迎|发本|角色本|齐了|', ref0].join('|');
+  const row1 = ['复盘|10|盘案|引导|白板|盘清|', ref1].join('|');
+  const html = renderMarkdown(['```dm-runbook', row0, row1, '```'].join('\n'), { whiteboardImages: true });
+  assert.match(html, /data-run-open-cheat>打开开本小抄 · 1 真相<\/button>/);
+  assert.match(html, /data-run-cheat-toggle aria-pressed="false">开本小抄 · 0\/1<\/button>/);
+  assert.match(html, /<section class="md-run-cheat" data-run-cheat hidden aria-label="开本小抄 &lt;测试&gt;">/);
+  assert.match(html, /data-run-cheat-links="0"[\s\S]*?展开本步全部 \(1\)/);
+  assert.match(html, /data-run-cheat-links="1"[\s\S]*?展开本步全部 \(2\)/);
+  assert.match(html, /data-run-cheat-footer hidden/);
 });
 
 test('GFM 表格渲染成真正的 table，而不是一行管道横杠', () => {
