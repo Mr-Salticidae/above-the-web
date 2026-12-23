@@ -493,3 +493,101 @@ test("免登录可读取白名单内的 NPC 演绎卡，非白名单卷宗返回
     db3.close();
   }
 });
+
+test("DM 可调用 POST /api/juben/refresh 立即拉取私有库新版本，非 DM 被拒且短冷却防连点", async () => {
+  let version = "v1";
+  let rawReads = 0;
+  const refreshConfig = getConfig({
+    ATW_MODE: "test",
+    ATW_PORT: "0",
+    ATW_DB_PATH: path.join(workdir, "refresh.sqlite"),
+    ATW_TASKS_MANIFEST: path.join(workdir, "none.json"),
+    ATW_ADMIN_PASSWORD: "admin-password-1",
+    ATW_ADMIN_EMAIL: "admin@test.local",
+    ATW_JUBEN_TOKEN: "test-token",
+    ATW_JUBEN_CACHE_TTL_MINUTES: "10",
+    ATW_JUBEN_REFRESH_COOLDOWN_MS: "60000",
+  });
+  const refreshFetcher = async (url) => {
+    if (url.includes("/git/trees/")) {
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          tree: [
+            { type: "blob", path: "cases/954-虚拟游戏/00_开本速查卡.md", sha: `sha-${version}`, size: 40 },
+          ],
+        }),
+        text: async () => "",
+      };
+    }
+    if (url.endsWith(encodeURI("cases/954-虚拟游戏/00_开本速查卡.md"))) {
+      rawReads += 1;
+      return {
+        ok: true,
+        status: 200,
+        text: async () => `# 速查卡 ${version}\n\n正文版本 ${version}。\n`,
+        json: async () => ({}),
+      };
+    }
+    return { ok: false, status: 404, text: async () => "not found", json: async () => ({}) };
+  };
+  const { server: s4, database: db4 } = createApplication(refreshConfig, silent, { jubenFetcher: refreshFetcher });
+  await new Promise((resolve) => s4.listen(0, "127.0.0.1", resolve));
+  const origin4 = `http://127.0.0.1:${s4.address().port}`;
+  const req = async (method, route, { token, body } = {}) => {
+    const res = await fetch(`${origin4}${route}`, {
+      method,
+      headers: {
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(body ? { "Content-Type": "application/json" } : {}),
+      },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    return { status: res.status, payload: await res.json().catch(() => ({})) };
+  };
+  try {
+    // 未登录 401，普通 member 403
+    assert.equal((await req("POST", "/api/juben/refresh")).status, 401);
+    const reg = await req("POST", "/api/auth/register", {
+      body: { username: "plain01", displayName: "plain01", email: "plain01@test.local", password: "password-123" },
+    });
+    const forbidden = await req("POST", "/api/juben/refresh", { token: reg.payload.token });
+    assert.equal(forbidden.status, 403);
+    assert.equal(forbidden.payload.error, "NOT_DM");
+
+    // 管理员首次读取拿到 v1
+    const login = await req("POST", "/api/auth/login", {
+      body: { identifier: "admin", password: "admin-password-1" },
+    });
+    const token = login.payload.token;
+    const docUrl = `/api/juben/doc/${encodeURIComponent("954-虚拟游戏")}/${encodeURIComponent("00_开本速查卡")}`;
+    const m1 = await req("GET", "/api/juben/manifest", { token });
+    assert.equal(m1.status, 200);
+    assert.equal(typeof m1.payload.cachedAt, "number");
+    const d1 = await req("GET", docUrl, { token });
+    assert.match(d1.payload.doc.markdown, /正文版本 v1/);
+
+    // 私有库更新到 v2：TTL 未过期前普通 manifest 仍返回旧缓存，强制 refresh 立即更新
+    version = "v2";
+    const mCached = await req("GET", "/api/juben/manifest", { token });
+    assert.equal(mCached.payload.cases[0].docs[0].title, "速查卡 v1");
+
+    const refreshed = await req("POST", "/api/juben/refresh", { token });
+    assert.equal(refreshed.status, 200);
+    assert.equal(refreshed.payload.configured, true);
+    assert.equal(refreshed.payload.cases[0].docs[0].title, "速查卡 v2");
+    assert.equal(rawReads, 2);
+
+    const d2 = await req("GET", docUrl, { token });
+    assert.match(d2.payload.doc.markdown, /正文版本 v2/);
+
+    // 冷却期内连点返回 429
+    const throttled = await req("POST", "/api/juben/refresh", { token });
+    assert.equal(throttled.status, 429);
+    assert.equal(throttled.payload.error, "TOO_MANY_REFRESH");
+  } finally {
+    s4.close();
+    db4.close();
+  }
+});

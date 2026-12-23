@@ -310,6 +310,9 @@ const shelfGroups = [...caseGroups, fallbackGroup]
     let activeDoc = null;
     let directPrivateCase = null;
     let inviteInfo = null;
+    let syncMessage = '';
+    let syncTone = '';
+    let syncingVault = false;
     let docRequest = 0;
     let docController;
     const recentDocs = new Map();
@@ -607,12 +610,30 @@ const shelfGroups = [...caseGroups, fallbackGroup]
       }
     }
 
-    function renderReader(generation = beginVaultRender()) {
+    function formatSyncTime(ts) {
+      if (!Number.isFinite(ts)) return '';
+      try {
+        return new Date(ts).toLocaleTimeString('zh-CN', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      } catch {
+        return '';
+      }
+    }
+
+    function renderReader(generation = beginVaultRender(), { preserveDoc = null } = {}) {
       if (!manifest || !isDm(user) || generation !== vaultGeneration) return;
       const identity = identityKey(user);
       const welcomed = new URLSearchParams(location.search).get('welcome') === '1';
       setState(`DM · ${displayNameOf(user)}${welcomed ? ' · 欢迎入门' : ''}`);
       const target = applyMissionTarget();
+      if (preserveDoc?.caseId && preserveDoc?.docId) {
+        const matchedCase = manifest.cases.find((entry) => entry.id === preserveDoc.caseId);
+        if (matchedCase && vaultDocList(matchedCase).some((doc) => doc.id === preserveDoc.docId)) {
+          activeCase = preserveDoc.caseId;
+          activeDoc = preserveDoc.docId;
+        }
+      }
+      const defaultSyncHint = manifest.cachedAt ? `同步于 ${formatSyncTime(manifest.cachedAt)}` : '';
+      const statusText = syncMessage || defaultSyncHint;
       body.innerHTML = `
         <div class="juben-vault-reader" id="vault-reader">
           <nav class="juben-vault-cases" id="vault-cases" aria-label="档案库卷宗"><p class="juben-vault-invite-title">卷宗</p></nav>
@@ -672,6 +693,57 @@ const shelfGroups = [...caseGroups, fallbackGroup]
         empty.className = 'juben-vault-invite-sub';
         empty.textContent = manifest.configured ? '档案库还是空的：内容源还没有 cases/ 内容。' : '内容通道未配置（服务器缺 ATW_JUBEN_TOKEN），邀请码体系不受影响。';
         casesHost.append(empty);
+      }
+
+      if (manifest.configured !== false) {
+        const syncWrap = document.createElement('div');
+        syncWrap.className = 'juben-vault-sync';
+        syncWrap.innerHTML = `
+          <span class="juben-vault-sync-status" id="vault-sync-status" role="status"${syncTone ? ` data-tone="${syncTone}"` : ''}>${escapeHtml(statusText)}</span>
+          <button type="button" class="juben-vault-sync-btn" id="vault-sync-btn"${syncingVault ? ' disabled' : ''}>${syncingVault ? '同步中…' : '↻ 同步最新剧本库'}</button>`;
+        casesHost.append(syncWrap);
+        const syncBtn = syncWrap.querySelector('#vault-sync-btn');
+        const syncStatus = syncWrap.querySelector('#vault-sync-status');
+        syncBtn?.addEventListener('click', async () => {
+          if (syncingVault || !isDm(user)) return;
+          const startGen = vaultGeneration;
+          const startId = identityKey(user);
+          const preserve = activeCase && activeDoc ? { caseId: activeCase, docId: activeDoc } : null;
+          syncingVault = true;
+          syncBtn.disabled = true;
+          syncBtn.textContent = '同步中…';
+          if (syncStatus) {
+            syncStatus.textContent = '正在拉取最新剧本库…';
+            syncStatus.dataset.tone = 'busy';
+          }
+          try {
+            const refreshed = await api('POST', '/juben/refresh', undefined, { cache: 'no-store', requireJson: true });
+            syncingVault = false;
+            if (!isCurrentVault(startGen, startId) || !isDm(user)) return;
+            recentDocs.clear();
+            manifest = refreshed;
+            if (refreshed.stale) {
+              syncMessage = '拉取上游失败，仍显示旧缓存';
+              syncTone = 'error';
+            } else {
+              syncMessage = `已同步最新 · ${formatSyncTime(refreshed.cachedAt || Date.now())}`;
+              syncTone = 'ok';
+            }
+            renderReader(beginVaultRender(), { preserveDoc: preserve });
+          } catch (error) {
+            syncingVault = false;
+            if (!isCurrentVault(startGen, startId) || !isDm(user)) return;
+            syncBtn.disabled = false;
+            syncBtn.textContent = '↻ 同步最新剧本库';
+            const msg = error instanceof ApiError ? error.message : '同步失败，请稍后再试';
+            syncMessage = msg;
+            syncTone = 'error';
+            if (syncStatus) {
+              syncStatus.textContent = msg;
+              syncStatus.dataset.tone = 'error';
+            }
+          }
+        });
       }
 
       document.querySelectorAll('.juben-vault-doc').forEach((button) => {
@@ -745,6 +817,9 @@ const shelfGroups = [...caseGroups, fallbackGroup]
       activeDoc = null;
       directPrivateCase = null;
       inviteInfo = null;
+      syncMessage = '';
+      syncTone = '';
+      syncingVault = false;
       renderForUser();
     });
 
@@ -1013,6 +1088,13 @@ const shelfGroups = [...caseGroups, fallbackGroup]
   :global(.juben-vault-case) { min-height: 44px; padding: .4rem .7rem; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--ink-soft); font: inherit; font-size: .8rem; text-align: left; cursor: pointer; }
   :global(.juben-vault-case:hover) { color: var(--ink); border-color: var(--line); }
   :global(.juben-vault-case.is-active) { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  :global(.juben-vault-sync) { margin-left: auto; display: inline-flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+  :global(.juben-vault-sync-status) { font-size: .7rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  :global(.juben-vault-sync-status[data-tone="ok"]) { color: #15803d; font-weight: 600; }
+  :global(.juben-vault-sync-status[data-tone="error"]) { color: #b3452e; font-weight: 600; }
+  :global(.juben-vault-sync-btn) { min-height: 36px; padding: .28rem .65rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: 6px; background: var(--paper-3); color: var(--accent); font: inherit; font-size: .74rem; font-weight: 650; cursor: pointer; white-space: nowrap; }
+  :global(.juben-vault-sync-btn:hover:not(:disabled)) { background: color-mix(in srgb, var(--accent) 12%, var(--paper-2)); }
+  :global(.juben-vault-sync-btn:disabled) { opacity: .55; cursor: wait; }
   :global(.juben-vault-main) { min-width: 0; }
   :global(.juben-vault-mission) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; margin-bottom: 1rem; padding: 1rem 1.1rem; border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line)); border-radius: 9px; background: var(--paper-2); }
   :global(.juben-vault-mission-copy > p) { margin: 0 0 .3rem; color: var(--accent); font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; }

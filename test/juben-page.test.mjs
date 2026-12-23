@@ -247,3 +247,10 @@ test('NPC 演绎资料目录统一收纳于 /juben/npc/，涵盖出逃连体村�
   assert.match(page, /juben\/npc\//);
   assert.match(page, /juben\/npc\/escape-conjoined-village\//);
 });
+
+test('DM 档案库提供强制同步最新剧本库按钮，清客户端缓存并保留身份守卫', () => {
+  assert.match(page, /id="vault-sync-btn"/);
+  assert.match(page, /api\('POST', '\/juben\/refresh'/);
+  assert.match(page, /recentDocs\.clear\(\)/);
+  assert.match(page, /if \(!isCurrentVault\(startGen, startId\) \|\| !isDm\(user\)\) return;/);
+});

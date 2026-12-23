@@ -467,6 +467,7 @@ export function createApplication(config, log = console, deps = {}) {
     fetch: deps.jubenFetcher,
   });
   const jubenAudioTickets = new Map();
+  let lastJubenForceRefreshAt = 0;
 
   // 开一张一次性重置票。旧的没用过的一并作废，同一时间只留一个有效链接。
   function issuePasswordReset(user, { channel = "email", issuedBy = null } = {}) {
@@ -1333,6 +1334,30 @@ export function createApplication(config, log = console, deps = {}) {
         }
         try {
           const result = await juben.manifest();
+          reply(200, result);
+        } catch {
+          reply(502, { error: "JUBEN_UPSTREAM", message: "剧本库暂时拉不动，稍后再试" });
+        }
+        return;
+      }
+
+      // 强制同步最新剧本库：仅 DM/管理员可触发，跳过 10 分钟 TTL 增量重拉 sha 变更的文件，
+      // 并加短冷却避免连点触发 GitHub 上游限额。
+      if (route === "POST /api/juben/refresh") {
+        requireDm(request);
+        if (!juben.configured()) {
+          reply(200, { configured: false, cases: [] });
+          return;
+        }
+        const cooldownMs = config.juben.refreshCooldownMs ?? 5_000;
+        const elapsed = Date.now() - lastJubenForceRefreshAt;
+        if (cooldownMs > 0 && lastJubenForceRefreshAt > 0 && elapsed < cooldownMs) {
+          const waitSec = Math.max(1, Math.ceil((cooldownMs - elapsed) / 1000));
+          throw new HttpError(429, "TOO_MANY_REFRESH", `刚刚同步过，请 ${waitSec} 秒后再试`);
+        }
+        try {
+          const result = await juben.manifest({ force: true });
+          if (!result.stale) lastJubenForceRefreshAt = Date.now();
           reply(200, result);
         } catch {
           reply(502, { error: "JUBEN_UPSTREAM", message: "剧本库暂时拉不动，稍后再试" });

@@ -305,7 +305,7 @@ export function createJubenContent(config, log = console, deps = {}) {
   async function manifest({ force = false } = {}) {
     if (!configured()) return { configured: false, cases: [] };
     const fresh = cache.at !== null && Date.now() - cache.at < config.juben.cacheTtlMinutes * 60 * 1000;
-    if (!force && fresh) return { configured: true, cases: manifestView(cache.cases) };
+    if (!force && fresh) return { configured: true, cases: manifestView(cache.cases), cachedAt: cache.at };
     pendingRefresh ??= buildManifest()
       .then((next) => {
         cache = { at: Date.now(), ...next };
@@ -315,10 +315,10 @@ export function createJubenContent(config, log = console, deps = {}) {
       await pendingRefresh;
     } catch (error) {
       log.warn?.(`[juben] 清单拉取失败：${error.message}`);
-      if (cache.cases.length) return { configured: true, stale: true, cases: manifestView(cache.cases) };
+      if (cache.cases.length) return { configured: true, stale: true, cases: manifestView(cache.cases), cachedAt: cache.at };
       throw error;
     }
-    return { configured: true, cases: manifestView(cache.cases) };
+    return { configured: true, cases: manifestView(cache.cases), cachedAt: cache.at };
   }
 
   function findDoc(cases, caseId, docId) {
