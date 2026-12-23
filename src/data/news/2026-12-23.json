@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-23",
+  "headline": "Anthropic 更新 Claude Opus 5.6 提示词指南，Mureka V9.6 登顶全球榜单",
+  "items": [
+    {
+      "title": "Mureka V9.6 重登全球 AI 音乐榜单第一",
+      "summary": "AI 音乐生成模型 Mureka 发布 V9.6 版本，重新登顶全球榜单。线索未披露具体技术细节，但对 AI 音乐创作者而言，这意味着可用的生成质量上限再次被拉高。",
+      "category": "模型",
+      "source": "InfoQ",
+      "url": "https://www.infoq.cn/article/80fqKks9XyAl4kxywAxd",
+      "featured": true
+    },
+    {
+      "title": "Anthropic 发布 Claude Opus 5.6 提示词指南",
+      "summary": "Anthropic 针对新发布的 Claude Opus 5.6 给出使用建议：该模型默认会执行更多测试，在简单任务上容易浪费时间。官方建议通过 CLAUDE.md 规则文件和时间目标来约束行为；对于多 Agent 团队，更昂贵的 Claude Fable 5.2 仍是首选。日常用 Opus 5.6 写提示词的创作者需要留意这些配置差异。",
+      "category": "工具",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/how-to-prompt-claude-opus-5-6-according-to-anthropics-new-guide",
+      "featured": true
+    },
+    {
+      "title": "InfoQ：拆解视频 AI 落地的三重技术跃迁",
+      "summary": "InfoQ 发布长文梳理视频 AI 从模型到实际落地过程中的三个关键技术阶段。对关注 AI 视频工作流的创作者来说，可作为了解当前工程瓶颈的参考。",
+      "category": "研究",
+      "source": "InfoQ",
+      "url": "https://www.infoq.cn/article/BtywOD9AiASSEMoV0E4g",
+      "featured": false
+    },
+    {
+      "title": "Anthropic 称 AI Agent 已承担约半数内部研究",
+      "summary": "据 Financial Times 报道，Anthropic 内部数据显示 AI Agent 目前处理了约一半的研究工作，人均代码产出提升了 150 倍。实验室预计最早明年夏天实现递归自我改进，并因此放缓了下一轮大规模训练。这预示着研发节奏的变化将更快传导至下游创作工具。",
+      "category": "行业",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/anthropic-says-ai-agents-now-handle-roughly-half-of-its-ai-research-work",
+      "featured": false
+    },
+    {
+      "title": "Claude Code 负责人称「软件奇点」已到来",
+      "summary": "Anthropic 内部近 100% 的代码由 AI 编写，长期产品路线图已被废弃。Claude Code 负责人 Boris Cherny 表示，单个工程师现在的产出相当于过去 10 到 100 人，当前的瓶颈不再是代码能力而是想象力。对依赖编程做创意实现的创作者而言，工作重心正在向构思端转移。",
+      "category": "行业",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/claude-code-creator-boris-cherny-says-the-software-singularity-has-arrived",
+      "featured": false
+    },
+    {
+      "title": "Instagram 解释帖子为何会被打上 AI 标签",
+      "summary": "Instagram 负责人在平台上说明了触发「Made With AI」标签的具体机制。对于在 Instagram 分发作品的图像和视频创作者，了解这套判定逻辑有助于避免作品被误标或限流。",
+      "category": "政策",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2026/12/22/instagram-head-explains-why-you-might-get-a-made-with-ai-label-on-your-posts",
+      "featured": false
+    },
+    {
+      "title": "Grammarly 就 AI 功能擅用专家姓名达成和解",
+      "summary": "Grammarly 母公司 Superhuman 同意支付 300 万至 350 万美元，就其「Expert Review」AI 功能未经许可使用 The Verge 等媒体员工姓名的集体诉讼达成和解。这为 AI 写作工具在使用真实人物信息时划出了更明确的合规边界。",
+      "category": "政策",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+      "featured": false
+    }
+  ]
+}
