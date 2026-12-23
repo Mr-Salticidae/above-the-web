@@ -162,6 +162,40 @@ test('带本配置开本小抄后，生成独立入口、顶栏分支按钮与�
   assert.match(html, /data-run-cheat-footer hidden/);
 });
 
+test('带本配置发卡记录板后，生成步骤内发卡面板与查漏抽屉并转义标题', () => {
+  const ref = JSON.stringify({
+    clueBoard: {
+      title: '一轮搜证发卡板 <测试>',
+      subtitle: '说准位置才发',
+      groups: [
+        {
+          id: 'p1',
+          label: '角色甲',
+          cards: [
+            { id: 'c1', code: '01', name: '线索一', mode: '报点', trigger: '末页起点' },
+            { id: 'c2', code: '02', name: '线索二', mode: '直发', starter: true, court: true },
+          ],
+        },
+        {
+          id: 'p2',
+          label: '角色乙',
+          cards: [
+            { id: 'c3', code: '03', name: '线索三', mode: '可埋', exception: 'buried' },
+            { id: 'c4', code: '04', name: '线索四', count: 2, mode: '报点' },
+          ],
+        },
+      ],
+    },
+  });
+  const row = ['搜证|0|开始搜证|发卡|调查笔记|齐了|', ref].join('|');
+  const html = renderMarkdown(['```dm-runbook', row, '```'].join('\n'), { whiteboardImages: true });
+  assert.match(html, /<section class="md-run-clue" data-run-clue="0" aria-label="一轮搜证发卡板 &lt;测试&gt;">/);
+  assert.match(html, /data-clue-pending-toggle/);
+  assert.match(html, /data-clue-tabs/);
+  assert.match(html, /data-clue-audit/);
+  assert.doesNotMatch(html, /data-clue-search/);
+});
+
 test('GFM 表格渲染成真正的 table，而不是一行管道横杠', () => {
   const html = renderMarkdown(
     ['| 文件 | 用途 |', '| --- | --- |', '| 00_对外学习包/ | 可直接转发 |', '| 07_归纳卡片.md | 五维归纳 |'].join('\n'),

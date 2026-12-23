@@ -127,6 +127,41 @@ function renderCheatPanel(sheet) {
   </section>`;
 }
 
+function runClueBoard(reference) {
+  const board = parseRunReference(reference)?.clueBoard;
+  return board && typeof board === 'object' && Array.isArray(board.groups) && board.groups.length ? board : null;
+}
+
+function renderClueBoard(board, stepIndex) {
+  if (!board) return '';
+  const title = board.title || '本轮线索发卡记录板';
+  const totalItems = board.groups.reduce((sum, g) => sum + (Array.isArray(g.cards) ? g.cards.length : 0), 0);
+  if (!totalItems) return '';
+  return `<section class="md-run-clue" data-run-clue="${stepIndex}" aria-label="${escapeHtml(title)}">
+    <header class="md-run-clue-head">
+      <div>
+        <h5>🃏 ${escapeHtml(title)}</h5>
+        ${board.subtitle ? `<p>${escapeHtml(board.subtitle)}</p>` : ''}
+      </div>
+      <div class="md-run-clue-head-meta">
+        <span class="md-run-clue-progress" data-clue-progress></span>
+        ${totalItems >= 4 ? '<button type="button" class="md-run-clue-filter" data-clue-pending-toggle aria-pressed="false">只看未发</button>' : ''}
+      </div>
+    </header>
+    ${totalItems >= 10 ? `<div class="md-run-clue-search">
+      <input type="search" data-clue-search placeholder="搜卡名、编号、地点或转告人（跨角色速查）…" aria-label="搜索本轮线索卡" />
+      <button type="button" data-clue-clear-search hidden aria-label="清空搜索">清空</button>
+    </div>` : ''}
+    ${board.groups.length > 1 ? '<div class="md-run-clue-tabs" role="tablist" aria-label="按角色或批次切换" data-clue-tabs></div>' : ''}
+    <div class="md-run-clue-bar" data-clue-bar hidden></div>
+    <div class="md-run-clue-list" data-clue-list></div>
+    ${board.groups.length > 1 ? `<details class="md-run-reference md-run-clue-audit" data-clue-audit>
+      <summary>本轮查漏 · 待发清单 <span data-clue-audit-count></span></summary>
+      <div data-clue-audit-body></div>
+    </details>` : ''}
+  </section>`;
+}
+
 function runWorldBoard(reference) {
   try {
     const board = JSON.parse(reference)?.worldBoard;
@@ -259,6 +294,7 @@ export function renderRunbook(rows, { id = 'virtual-game', title = '虚拟游戏
           <dl><div class="md-run-say"><dt>对玩家说</dt><dd>${highlightRunbookText(say)}</dd></div></dl>
           ${renderRunDecision(runDecision(reference))}
           ${renderStepCheatLinks(runCheatIds(reference), index, cheatSheet)}
+          ${renderClueBoard(runClueBoard(reference), index)}
           ${renderWorldBoard(runWorldBoard(reference), index)}
           ${renderStoneCheck(runStoneCheck(reference), index)}
           ${renderBattleBoard(runBattleBoard(reference), index)}
@@ -517,6 +553,22 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
     battleConfigs.set(stepIdx, cfg);
     battles[stepIdx] = createEmptyBattleState(cfg);
   }
+  const clueNodes = [...dialog.querySelectorAll('[data-run-clue]')];
+  const clueConfigs = new Map();
+  const clues = {};
+  const createEmptyClueState = (cfg) => ({
+    group: cfg.groups?.[0]?.id || '',
+    onlyPending: false,
+    query: '',
+    items: {},
+  });
+  for (const node of clueNodes) {
+    const stepIdx = Number(node.dataset.runClue);
+    const cfg = runClueBoard(steps[stepIdx]?.dataset.runReference || '');
+    if (!cfg) continue;
+    clueConfigs.set(stepIdx, cfg);
+    clues[stepIdx] = createEmptyClueState(cfg);
+  }
   let index = 0;
   try {
     const saved = JSON.parse(localStorage.getItem(key));
@@ -575,6 +627,21 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
         battles[stepIdx] = base;
       }
     }
+    if (saved?.clues && typeof saved.clues === 'object') {
+      for (const [stepIdx, cfg] of clueConfigs) {
+        const stored = saved.clues[stepIdx];
+        if (!stored || typeof stored !== 'object') continue;
+        const base = createEmptyClueState(cfg);
+        if (typeof stored.group === 'string' && cfg.groups.some((g) => g.id === stored.group)) base.group = stored.group;
+        base.onlyPending = Boolean(stored.onlyPending);
+        if (stored.items && typeof stored.items === 'object') {
+          for (const [cid, status] of Object.entries(stored.items)) {
+            if (status === 'sent' || status === 'buried' || status === 'missed') base.items[cid] = status;
+          }
+        }
+        clues[stepIdx] = base;
+      }
+    }
     if (saved?.cheat && typeof saved.cheat === 'object' && cheatConfig) {
       const base = createEmptyCheatState();
       if (typeof saved.cheat.group === 'string') base.group = saved.cheat.group;
@@ -595,7 +662,10 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
   } catch { /* 本机存储不可用时，仍可在本页计时。 */ }
   let interval = 0;
   const save = () => {
-    try { localStorage.setItem(key, JSON.stringify({ clocks, index, choices, boards, stones, battles, cheat: cheatState })); } catch { /* 仅保存在当前页面。 */ }
+    const serializedClues = Object.fromEntries(
+      Object.entries(clues).map(([stepIdx, st]) => [stepIdx, { group: st.group, onlyPending: st.onlyPending, items: st.items }]),
+    );
+    try { localStorage.setItem(key, JSON.stringify({ clocks, index, choices, boards, stones, battles, clues: serializedClues, cheat: cheatState })); } catch { /* 仅保存在当前页面。 */ }
   };
   function paintWorldBoard(stepIdx) {
     const node = worldNodes.find((el) => Number(el.dataset.runWorld) === stepIdx);
@@ -1265,11 +1335,212 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
     }
     save();
   }
+  function clueModeKind(mode) {
+    if (!mode) return 'neutral';
+    if (mode === '直发' || mode === '附发' || mode === '联动' || mode === '联动直发' || mode === '私发') return 'direct';
+    if (mode === '报点' || mode === '索要') return 'ask';
+    if (mode === '可埋' || mode === '搜到才给') return 'special';
+    if (mode === '卷宗' || mode === '列表' || mode === '道具') return 'public';
+    return 'neutral';
+  }
+  function paintClueBoard(stepIdx) {
+    const node = clueNodes.find((el) => Number(el.dataset.runClue) === stepIdx);
+    const cfg = clueConfigs.get(stepIdx);
+    const state = clues[stepIdx];
+    if (!node || !cfg || !state) return;
+    const unit = cfg.unit || '张';
+    const groups = Array.isArray(cfg.groups) ? cfg.groups : [];
+    if (!groups.some((g) => g.id === state.group) && groups[0]) state.group = groups[0].id;
+    const sheetCount = (card) => Math.max(1, Number(card?.count) || 1);
+
+    let totalSheets = 0;
+    let sentSheets = 0;
+    let excSheets = 0;
+    let pendingCardsCount = 0;
+    const pendingByGroup = [];
+
+    for (const g of groups) {
+      const cards = Array.isArray(g.cards) ? g.cards : [];
+      const groupPending = [];
+      for (const c of cards) {
+        const cnt = sheetCount(c);
+        totalSheets += cnt;
+        const st = state.items[c.id] || '';
+        if (st === 'sent') sentSheets += cnt;
+        else if (st === 'buried' || st === 'missed') excSheets += cnt;
+        else {
+          pendingCardsCount += 1;
+          groupPending.push(c);
+        }
+      }
+      if (groupPending.length) pendingByGroup.push({ group: g, cards: groupPending });
+    }
+    const handledSheets = sentSheets + excSheets;
+    const pendingSheets = Math.max(0, totalSheets - handledSheets);
+
+    const progressEl = node.querySelector('[data-clue-progress]');
+    if (progressEl) {
+      if (pendingSheets === 0) {
+        progressEl.textContent = excSheets
+          ? `✓ 本轮已齐 · 已发 ${sentSheets}/${totalSheets}${unit}（${excSheets}${unit} 埋/未搜）`
+          : `✓ 本轮已齐 · ${sentSheets}/${totalSheets}${unit}`;
+      } else {
+        progressEl.textContent = excSheets
+          ? `已发 ${sentSheets}/${totalSheets}${unit} · 埋/未搜 ${excSheets} · 待发 ${pendingSheets}${unit}`
+          : `已发 ${sentSheets}/${totalSheets}${unit} · 待发 ${pendingSheets}${unit}`;
+      }
+      progressEl.classList.toggle('is-complete', pendingSheets === 0);
+    }
+
+    const filterBtn = node.querySelector('[data-clue-pending-toggle]');
+    if (filterBtn) {
+      filterBtn.setAttribute('aria-pressed', String(state.onlyPending));
+      filterBtn.classList.toggle('is-active', state.onlyPending);
+      filterBtn.textContent = state.onlyPending ? `显示全部 (待发 ${pendingCardsCount})` : `只看未发 (${pendingCardsCount})`;
+    }
+
+    const searchInput = node.querySelector('[data-clue-search]');
+    const clearSearchBtn = node.querySelector('[data-clue-clear-search]');
+    if (searchInput && searchInput.value !== state.query) searchInput.value = state.query;
+    if (clearSearchBtn) clearSearchBtn.hidden = !state.query;
+
+    const tabsHost = node.querySelector('[data-clue-tabs]');
+    if (tabsHost) {
+      tabsHost.innerHTML = groups.map((g) => {
+        const cards = Array.isArray(g.cards) ? g.cards : [];
+        let gTotal = 0;
+        let gHandled = 0;
+        for (const c of cards) {
+          const cnt = sheetCount(c);
+          gTotal += cnt;
+          if (state.items[c.id]) gHandled += cnt;
+        }
+        const done = gTotal > 0 && gHandled === gTotal;
+        const active = !state.query.trim() && g.id === state.group;
+        return `<button type="button" role="tab" aria-selected="${active}" class="md-run-clue-tab${active ? ' is-active' : ''}${done ? ' is-done' : ''}" data-clue-group="${escapeHtml(g.id)}">
+          <strong>${escapeHtml(g.label)}</strong>
+          <span>${done ? `✓ ${gHandled}/${gTotal}${escapeHtml(unit)}` : `${gHandled}/${gTotal}${escapeHtml(unit)}`}</span>
+        </button>`;
+      }).join('');
+    }
+
+    const q = state.query.trim().toLowerCase();
+    const curGroup = groups.find((g) => g.id === state.group) || groups[0];
+    let rows = [];
+    if (q) {
+      for (const g of groups) {
+        for (const c of Array.isArray(g.cards) ? g.cards : []) {
+          const hay = [
+            g.label,
+            c.code,
+            c.name,
+            c.mode,
+            c.trigger,
+            c.next,
+            ...(Array.isArray(c.branchHints) ? c.branchHints.map(([, text]) => text) : []),
+          ].filter(Boolean).join(' ').toLowerCase();
+          if (hay.includes(q)) rows.push({ group: g, card: c });
+        }
+      }
+    } else if (curGroup) {
+      rows = (Array.isArray(curGroup.cards) ? curGroup.cards : []).map((c) => ({ group: curGroup, card: c }));
+    }
+    if (state.onlyPending) {
+      rows = rows.filter(({ card }) => !state.items[card.id]);
+    }
+
+    const barEl = node.querySelector('[data-clue-bar]');
+    if (barEl) {
+      if (q) {
+        barEl.hidden = false;
+        barEl.innerHTML = `<span class="md-run-clue-note">跨角色搜索命中 <strong>${rows.length}</strong> 条线索卡${state.onlyPending ? '（仅未发）' : ''}</span>`;
+      } else if (curGroup) {
+        const curCards = Array.isArray(curGroup.cards) ? curGroup.cards : [];
+        const starters = curCards.filter((c) => c.starter);
+        const pendingStarters = starters.filter((c) => !state.items[c.id]);
+        if (curGroup.note || starters.length) {
+          barEl.hidden = false;
+          barEl.innerHTML = `${curGroup.note ? `<span class="md-run-clue-note">${highlightRunbookText(curGroup.note)}</span>` : '<span></span>'}
+            ${pendingStarters.length
+              ? `<button type="button" class="md-run-clue-batch" data-clue-batch-starter="${escapeHtml(curGroup.id)}">⚡ 一键发齐本角色起手卡 (${pendingStarters.length})</button>`
+              : (starters.length ? '<span class="md-run-clue-batch-done">✓ 起手卡已发齐</span>' : '')}`;
+        } else {
+          barEl.hidden = true;
+          barEl.innerHTML = '';
+        }
+      }
+    }
+
+    const listHost = node.querySelector('[data-clue-list]');
+    if (listHost) {
+      if (!rows.length) {
+        listHost.innerHTML = `<p class="md-run-clue-empty">${q ? '没有匹配的线索卡，换个关键词或点「清空」查看。' : '当前视图下没有待发线索卡 ✓'}</p>`;
+      } else {
+        const showGroupBadge = Boolean(q);
+        listHost.innerHTML = rows.map(({ group, card }) => {
+          const st = state.items[card.id] || '';
+          const cnt = sheetCount(card);
+          const excKind = card.exception === 'buried' || card.exception === 'missed' ? card.exception : '';
+          const excActive = Boolean(excKind && st === excKind);
+          const excLabel = excKind === 'buried'
+            ? (excActive ? '✓ 已埋掉' : '标记埋掉')
+            : (excActive ? '✓ 没搜到' : '标记没搜到');
+          const activeHints = (Array.isArray(card.branchHints) ? card.branchHints : []).filter(([cond]) => matchesBranch(cond));
+          const mark = st === 'sent' ? '✓' : st === 'buried' ? '埋' : st === 'missed' ? '×' : '';
+          return `<article class="md-run-clue-item${st ? ` is-${st}` : ''}${card.alert ? ' is-alert' : ''}${card.court ? ' is-court' : ''}" data-clue-item="${escapeHtml(card.id)}">
+            <button type="button" class="md-run-clue-main" data-clue-toggle="${escapeHtml(card.id)}" aria-pressed="${st === 'sent'}">
+              <span class="md-run-clue-box" aria-hidden="true">${mark}</span>
+              <span class="md-run-clue-info">
+                <span class="md-run-clue-title-row">
+                  ${showGroupBadge ? `<em class="md-run-clue-role">${escapeHtml(group.label)}</em>` : ''}
+                  ${card.code ? `<code class="md-run-clue-code">${escapeHtml(card.code)}</code>` : ''}
+                  <strong>${escapeHtml(card.name)}</strong>
+                  ${cnt > 1 ? `<em class="md-run-clue-count">×${cnt}${escapeHtml(unit)}</em>` : ''}
+                  ${card.mode ? `<em class="md-run-clue-mode is-${clueModeKind(card.mode)}">${escapeHtml(card.mode)}</em>` : ''}
+                  ${card.court ? '<em class="md-run-clue-court">可呈堂</em>' : ''}
+                </span>
+                ${card.trigger ? `<span class="md-run-clue-meta"><b>怎么发：</b>${highlightRunbookText(card.trigger)}</span>` : ''}
+                ${card.next ? `<span class="md-run-clue-next"><b>发完做：</b>${highlightRunbookText(card.next)}</span>` : ''}
+                ${activeHints.length ? activeHints.map(([, text]) => `<span class="md-run-clue-branch">⚡ ${highlightRunbookText(text)}</span>`).join('') : ''}
+              </span>
+            </button>
+            ${excKind ? `<button type="button" class="md-run-clue-exc${excActive ? ' is-active' : ''}" data-clue-exc="${escapeHtml(card.id)}:${excKind}" aria-pressed="${excActive}">${excLabel}</button>` : ''}
+          </article>`;
+        }).join('');
+      }
+    }
+
+    const auditCount = node.querySelector('[data-clue-audit-count]');
+    const auditBody = node.querySelector('[data-clue-audit-body]');
+    if (auditCount && auditBody) {
+      auditCount.textContent = pendingCardsCount
+        ? `(还差 ${pendingSheets}${unit} · ${pendingCardsCount} 项)`
+        : '(✓ 全部已处理)';
+      if (!pendingByGroup.length) {
+        auditBody.innerHTML = '<p class="md-run-clue-empty">本轮所有线索卡均已发放或记录完结，可以推进下一步。</p>';
+      } else {
+        auditBody.innerHTML = `<div class="md-run-clue-audit-groups">${pendingByGroup.map(({ group, cards }) => `<div class="md-run-clue-audit-group">
+          <div class="md-run-clue-audit-head">
+            <strong>${escapeHtml(group.label)}（待发 ${cards.reduce((sum, c) => sum + sheetCount(c), 0)}${escapeHtml(unit)}）</strong>
+            <button type="button" data-clue-jump="${escapeHtml(group.id)}">切到此人</button>
+          </div>
+          <ul>${cards.map((c) => `<li>
+            <span class="md-run-clue-audit-text">${c.code ? `<code>${escapeHtml(c.code)}</code> ` : ''}<strong>${escapeHtml(c.name)}</strong>${c.mode ? `<em>${escapeHtml(c.mode)}</em>` : ''}${c.trigger ? `<small> — ${escapeHtml(c.trigger)}</small>` : ''}</span>
+            <button type="button" data-clue-toggle="${escapeHtml(c.id)}">标记已发</button>
+          </li>`).join('')}</ul>
+        </div>`).join('')}</div>`;
+      }
+    }
+  }
+  function paintAllClueBoards() {
+    for (const stepIdx of clueConfigs.keys()) paintClueBoard(stepIdx);
+  }
   function paintChoices() {
     for (const input of choiceInputs) input.value = choices[input.dataset.runChoice];
     for (const note of branchNotes) {
       note.hidden = !matchesBranch(note.dataset.runBranch);
     }
+    paintAllClueBoards();
     paintCheatSheet();
   }
   function paint() {
@@ -1338,7 +1609,7 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
   });
   dialog.querySelector('[data-run-close]').addEventListener('click', () => dialog.close());
   dialog.querySelector('[data-run-new]').addEventListener('click', () => {
-    if (!window.confirm('新开一场会重置本场步骤、计时、小抄进度和已选选项。继续吗？')) return;
+    if (!window.confirm('新开一场会重置本场步骤、计时、发卡记录、小抄进度和已选选项。继续吗？')) return;
     for (const name of Object.keys(choices)) choices[name] = '';
     for (const player of dialog.querySelectorAll('audio')) {
       player.pause();
@@ -1350,12 +1621,14 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
     for (const [stepIdx, cfg] of worldConfigs) boards[stepIdx] = createEmptyBoardState(cfg);
     for (const [stepIdx, cfg] of stoneConfigs) stones[stepIdx] = createEmptyStoneState(cfg);
     for (const [stepIdx, cfg] of battleConfigs) battles[stepIdx] = createEmptyBattleState(cfg);
+    for (const [stepIdx, cfg] of clueConfigs) clues[stepIdx] = createEmptyClueState(cfg);
     cheatState = createEmptyCheatState();
     if (cheatOpen) setCheatOpen(false);
     paintChoices();
     paintAllWorldBoards();
     paintAllStoneChecks();
     paintAllBattleBoards();
+    paintAllClueBoards();
     goTo(0);
   });
   dialog.addEventListener('close', () => { clearInterval(interval); opener.focus({ preventScroll: true }); });
@@ -1463,6 +1736,76 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
         save();
         paintCheatSheet();
         return;
+      }
+    }
+    const clueNode = event.target.closest('[data-run-clue]');
+    if (clueNode) {
+      const stepIdx = Number(clueNode.dataset.runClue);
+      const cfg = clueConfigs.get(stepIdx);
+      const state = clues[stepIdx];
+      if (cfg && state) {
+        const groupBtn = event.target.closest('[data-clue-group]');
+        if (groupBtn) {
+          state.group = groupBtn.dataset.clueGroup;
+          state.query = '';
+          save();
+          paintClueBoard(stepIdx);
+          return;
+        }
+        const jumpBtn = event.target.closest('[data-clue-jump]');
+        if (jumpBtn) {
+          state.group = jumpBtn.dataset.clueJump;
+          state.query = '';
+          save();
+          paintClueBoard(stepIdx);
+          clueNode.querySelector('[data-clue-tabs]')?.scrollIntoView({ block: 'nearest' });
+          return;
+        }
+        if (event.target.closest('[data-clue-pending-toggle]')) {
+          state.onlyPending = !state.onlyPending;
+          save();
+          paintClueBoard(stepIdx);
+          return;
+        }
+        if (event.target.closest('[data-clue-clear-search]')) {
+          state.query = '';
+          paintClueBoard(stepIdx);
+          clueNode.querySelector('[data-clue-search]')?.focus();
+          return;
+        }
+        const batchBtn = event.target.closest('[data-clue-batch-starter]');
+        if (batchBtn) {
+          const gid = batchBtn.dataset.clueBatchStarter;
+          const group = (cfg.groups || []).find((g) => g.id === gid);
+          if (group && Array.isArray(group.cards)) {
+            for (const c of group.cards) {
+              if (c.starter && !state.items[c.id]) state.items[c.id] = 'sent';
+            }
+            save();
+            paintClueBoard(stepIdx);
+          }
+          return;
+        }
+        const toggleBtn = event.target.closest('[data-clue-toggle]');
+        if (toggleBtn) {
+          const cid = toggleBtn.dataset.clueToggle;
+          if (state.items[cid] === 'sent') delete state.items[cid];
+          else state.items[cid] = 'sent';
+          save();
+          paintClueBoard(stepIdx);
+          return;
+        }
+        const excBtn = event.target.closest('[data-clue-exc]');
+        if (excBtn) {
+          const [cid, kind] = excBtn.dataset.clueExc.split(':');
+          if (cid && (kind === 'buried' || kind === 'missed')) {
+            if (state.items[cid] === kind) delete state.items[cid];
+            else state.items[cid] = kind;
+            save();
+            paintClueBoard(stepIdx);
+          }
+          return;
+        }
       }
     }
     const battleNode = event.target.closest('[data-run-battle]');
@@ -1750,12 +2093,37 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
     paint();
   });
   dialog.addEventListener('input', (event) => {
+    const clueSearch = event.target.closest('[data-clue-search]');
+    if (clueSearch) {
+      const clueNode = clueSearch.closest('[data-run-clue]');
+      if (clueNode) {
+        const stepIdx = Number(clueNode.dataset.runClue);
+        const state = clues[stepIdx];
+        if (state) {
+          state.query = clueSearch.value;
+          paintClueBoard(stepIdx);
+        }
+      }
+      return;
+    }
     const searchInput = event.target.closest('[data-cheat-search]');
     if (!searchInput || !cheatConfig) return;
     cheatState.query = searchInput.value;
     paintCheatSheet();
   });
   dialog.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && event.target.closest('[data-clue-search]')) {
+      const clueNode = event.target.closest('[data-run-clue]');
+      const stepIdx = clueNode ? Number(clueNode.dataset.runClue) : -1;
+      const state = clues[stepIdx];
+      if (state?.query) {
+        event.preventDefault();
+        event.stopPropagation();
+        state.query = '';
+        paintClueBoard(stepIdx);
+        return;
+      }
+    }
     if (event.key === 'Escape' && event.target.closest('[data-cheat-search]') && cheatState.query) {
       event.preventDefault();
       event.stopPropagation();
