@@ -37,9 +37,10 @@ const vaultUrl = `${base}juben/?case=${encodeURIComponent(caseId)}&view=npc-guid
         <select id="rehearsal-select"></select>
       </div>
       <ul class="rehearsal-legend" aria-label="重点颜色说明">
+        <li data-cue="role">角色定位</li>
         <li data-cue="line">可说台词</li>
         <li data-cue="trigger">追问与触发</li>
-        <li data-cue="stop">退场与控场</li>
+        <li data-cue="stop">红线与控场</li>
       </ul>
       <article id="rehearsal-card" tabindex="-1"></article>
       <nav class="rehearsal-nav" aria-label="演绎手册翻页">
@@ -80,13 +81,17 @@ const vaultUrl = `${base}juben/?case=${encodeURIComponent(caseId)}&view=npc-guid
   #rehearsal-count { margin: 0; color: var(--ink-soft); font-size: .8rem; white-space: nowrap; }
   #rehearsal-card { line-height: 1.75; overflow-wrap: anywhere; touch-action: pan-y pinch-zoom; scroll-margin-top: calc(var(--header-h, 0px) + .7rem); }
   #rehearsal-card :global(h2), #rehearsal-card :global(h3) { font: 700 1.2rem/1.45 var(--serif); margin: 0 0 .85rem; }
+  #rehearsal-card :global(h4) { font: 700 .98rem/1.4 var(--serif); color: var(--card-gold); margin: 1.15rem 0 .45rem; padding-top: .75rem; border-top: 1px dashed var(--line); }
   #rehearsal-card :global(p) { margin: .75rem 0; }
   #rehearsal-card :global(blockquote) { color: var(--ink-soft); margin: .75rem 0; border-left: 3px solid var(--accent); padding-left: .75rem; }
-  #rehearsal-card :global(ul) { padding-left: 1.35rem; }
+  #rehearsal-card :global(ul), #rehearsal-card :global(ol) { padding-left: 1.35rem; }
+  #rehearsal-card :global(li) { margin: .35rem 0; }
   #rehearsal-card :global(.md-table) { touch-action: auto; }
+  .rehearsal :global([data-cue="role"]) { --cue-ink: #7c5310; --cue-bg: #fbf4e4; --cue-edge: #c1923d; }
   .rehearsal :global([data-cue="line"]) { --cue-ink: #145c47; --cue-bg: #e9f6ef; --cue-edge: #438871; }
   .rehearsal :global([data-cue="trigger"]) { --cue-ink: #244f86; --cue-bg: #edf4ff; --cue-edge: #5279aa; }
   .rehearsal :global([data-cue="stop"]) { --cue-ink: #8b332f; --cue-bg: #fbefed; --cue-edge: #b85b54; }
+  :global(:root[data-theme="dark"]) .rehearsal :global([data-cue="role"]) { --cue-ink: #ebd096; --cue-bg: #382e1d; --cue-edge: #b68b40; }
   :global(:root[data-theme="dark"]) .rehearsal :global([data-cue="line"]) { --cue-ink: #a1dfc4; --cue-bg: #1e342d; --cue-edge: #72b39b; }
   :global(:root[data-theme="dark"]) .rehearsal :global([data-cue="trigger"]) { --cue-ink: #b3d1fa; --cue-bg: #222f44; --cue-edge: #7d9dc8; }
   :global(:root[data-theme="dark"]) .rehearsal :global([data-cue="stop"]) { --cue-ink: #ffbdb5; --cue-bg: #422a29; --cue-edge: #d78b83; }
@@ -132,13 +137,17 @@ const vaultUrl = `${base}juben/?case=${encodeURIComponent(caseId)}&view=npc-guid
   let request: AbortController | undefined;
 
   const paragraphCues = new Map([
+    ['角色定位', 'role'],
+    ['你是谁 / 怎么演', 'role'],
     ['进场时机', 'trigger'],
     ['开口', 'line'],
+    ['即兴兜底', 'line'],
     ['被追问', 'trigger'],
     ['按场上进度发', 'trigger'],
     ['拍卖转场与七轮话术', 'line'],
     ['颁布衙门令与统票', 'line'],
     ['按存活者身份给光并深情演绎', 'line'],
+    ['防穿帮红线', 'stop'],
     ['收场', 'stop'],
     ['拍卖与收场', 'stop'],
     ['暗室执行与收场', 'stop'],
@@ -147,12 +156,15 @@ const vaultUrl = `${base}juben/?case=${encodeURIComponent(caseId)}&view=npc-guid
     ['DM 计问', 'stop'],
   ]);
   const tableCues = new Map([
+    ['席位', 'role'],
     ['玩家问到', 'trigger'],
     ['第一反应', 'line'],
     ['继续追问', 'line'],
+    ['怎么答（不穿帮）', 'line'],
     ['由哪张卡触发', 'trigger'],
     ['DM 当场要确认', 'stop'],
     ['收场一句或动作', 'stop'],
+    ['背后真话与红线', 'stop'],
   ]);
 
   function markSpoken(container: Element) {
@@ -179,6 +191,7 @@ const vaultUrl = `${base}juben/?case=${encodeURIComponent(caseId)}&view=npc-guid
       paragraph.dataset.cue = cue;
       markSpoken(paragraph);
     }
+    for (const item of fragment.querySelectorAll('li')) markSpoken(item);
     for (const table of fragment.querySelectorAll('table')) {
       for (const column of table.querySelectorAll('thead th')) {
         const cue = tableCues.get(column.textContent?.trim() || '');

@@ -244,6 +244,11 @@ test('NPC 演绎资料目录统一收纳于 /juben/npc/，涵盖出逃连体村�
   assert.match(deckComponent, /'\/juben\/npc\/'/);
   assert.doesNotMatch(deckComponent, /rehearsal-login|getToken|requireDm/);
   assert.match(deckComponent, /#rehearsal-dots :global\(button\)/);
+  assert.match(deckComponent, /data-cue="role"/);
+  assert.match(deckComponent, /\['角色定位', 'role'\]/);
+  assert.match(deckComponent, /\['防穿帮红线', 'stop'\]/);
+  assert.match(deckComponent, /\['怎么答（不穿帮）', 'line'\]/);
+  assert.match(deckComponent, /\['背后真话与红线', 'stop'\]/);
   assert.match(page, /juben\/npc\//);
   assert.match(page, /juben\/npc\/escape-conjoined-village\//);
 });
