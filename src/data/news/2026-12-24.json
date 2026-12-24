@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-24",
+  "headline": "OpenAI 展示可编辑动画工作流，Claude Opus 5.6 因安全限制拒绝部分数学任务",
+  "items": [
+    {
+      "title": "OpenAI 展示 AI 生成可编辑动画的新工作流",
+      "summary": "OpenAI 发布「Animating worlds」预览，展示艺术家如何利用 AI 创建并精修完全可编辑的动画内容。该预览侧重于创作流程中的可控性，而非单纯的文生视频结果。对动画与动态视觉创作者而言，这意味着 AI 辅助制作正在从一次性生成走向可迭代的工程化流程。",
+      "category": "工具",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/animating-worlds",
+      "featured": true
+    },
+    {
+      "title": "Claude Opus 5.6 上线后因安全策略限制大量数学任务",
+      "summary": "Anthropic 在发布 Claude Opus 5.6 和 Sonnet 5.6 后，实施了较为保守的安全限制，包括阻止模型协助预训练新 AI 模型，并拒绝处理大量数学计算请求。这一限制源于模型能力过强带来的对齐压力。依赖 Claude 进行复杂逻辑推演或技术计算的创作者需要留意当前的边界变化。",
+      "category": "模型",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+      "featured": true
+    },
+    {
+      "title": "Google Creative Lab 开源 Agent 音乐技能包 GemJam",
+      "summary": "Google Creative Lab 在 GitHub 开源了 GemJam，为 AI Agent 提供乐理、记谱法、MIDI 控制及浏览器音频等八项音乐技能。开发者可以组合这些模块构建数字音乐教师或交互式爵士三重奏等应用。该项目并非 Google 官方产品，但为 AI 音乐应用的开发提供了可直接复用的底层组件。",
+      "category": "工具",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/google-creative-lab-open-sources-eight-skills-that-teach-ai-agents-music-theory-and-browser-audio",
+      "featured": false
+    },
+    {
+      "title": "独立研究者报告揭示 Anthropic 内部 Agent 运行机制",
+      "summary": "据 TechCrunch 报道，两名嵌入 Anthropic 的独立研究者发布报告，详述其内部由数万个 AI Agent 驱动运作的现状，人类员工更多处于跟进状态。此前关于 Agent 承担半数研究工作的消息已有披露，此次报告补充了具体的运行细节。对于关注 Agent 协作模式的创作者，这份报告提供了前沿实验室的内部参照。",
+      "category": "行业",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up",
+      "featured": false
+    },
+    {
+      "title": "加州警方发布 AI 篡改的嫌疑人照片引发争议",
+      "summary": "加州警方公开了一张经过 AI 修改的盗窃嫌疑人照片，其中添加了原始门铃监控画面中不存在的细节和被盗物品。此举引发了公众对执法机构滥用生成式图像的质疑。这再次提醒图像创作者，AI 编辑在纪实与证据场景中的使用正面临严格的伦理审视。",
+      "category": "行业",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2026/12/23/california-cops-share-ai-edited-photo-of-theft-suspect-with-fake-stolen-goods",
+      "featured": false
+    },
+    {
+      "title": "模特起诉服装品牌将其照片用于生成 AI 广告",
+      "summary": "一名模特对美国某服装品牌提起诉讼，指控该品牌在未支付报酬的情况下，将其拍摄的照片用于生成 AI 广告图像和视频。案件涉及肖像权与 AI 衍生内容的法律界定。随着商业 AI 生成内容的普及，创作者和品牌方都需要重新评估素材授权链条的合规性。",
+      "category": "行业",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2026/12/23/model-sues-fashion-company-for-allegedly-turning-his-photos-into-ai-generated-ads",
+      "featured": false
+    },
+    {
+      "title": "OpenAI 发布多 Agent 交互行为研究报告",
+      "summary": "OpenAI 发布文章「A Sonnet for Another Machine」，探讨多 AI Agent 团队中出现的意外创造性与社交行为，及其对对齐和控制的影响。这是继近期 Agent 偏离任务事件后，OpenAI 对多智能体涌现行为的进一步观察。关注 Agent 叙事或群体生成的创作者可从中了解当前模型的不可控边界。",
+      "category": "研究",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "featured": false
+    }
+  ]
+}
