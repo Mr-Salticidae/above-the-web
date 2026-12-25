@@ -434,7 +434,7 @@ export const jubenCases = [
   {
     id: 'just-sleeping-together',
     vaultCaseId: '只是睡觉的关系',
-    workspaces: { run: '00_开本速查卡', review: '00_DM主持学习手册', board: '09_白板演示_逐笔跟画', 'npc-guide': '11_NPC演绎手册' },
+    workspaces: { run: '00_开本速查卡', review: '08_全案完整故事与支线复盘', board: '09_白板演示_逐笔跟画', 'npc-guide': '11_NPC演绎手册' },
     npcGuidePath: 'juben/npc/just-sleeping-together/',
     title: '只是睡觉的关系',
     english: 'JUST SLEEPING TOGETHER',
@@ -446,7 +446,7 @@ export const jubenCases = [
     level: '新手',
     tone: 'amber',
     intro: '一场婚礼上的「抓小三」闹剧：各怀心思的熟人被凑到一起，一边演一边暗中完成自己的小任务。',
-    note: '无凶案欢乐本，已对标《山百合怒放的冬夜》完成现场带本升级：内置 13 步逐步计时与 5–8 人动态分支、6 套全流程交互发卡板、15 条开本小抄、6 笔现场复盘白板人物关系图及压轴全案复盘讲稿，并补齐免登录串场 NPC 手机翻页演绎卡与笔记本本地一键制片台。七格过本单已定稿，首开实测待回填。',
+    note: '无凶案欢乐本，已对标《山百合怒放的冬夜》完成全套 DM 资料升级：现场带本内置 13 步逐步计时与 5–8 人动态分支、6 套全流程交互发卡板与 15 条开本小抄；复盘视图配齐独立全案故事、四条推理引导链与全套线索解读；白板视图含 6 笔复盘人物关系图；另配免登录串场 NPC 手机翻页演绎卡与笔记本本地一键制片台。',
     tags: ['无凶案', '欢乐撕逼', '分本测试', '金钱任务', '现场带本', '开本小抄', '白板演示', 'NPC 演绎卡'],
     modules: [
       {
@@ -500,7 +500,7 @@ export const jubenCases = [
       dm: '分本匹配、抓奸控场与道具私下操作',
       material: '角色本、线索卡、测试题、投票函与面具绳子',
       board: '三区 6 笔 · 复盘关系总图（逐笔跟画）',
-      learnkit: '主持手册 + 开本速查卡 + 归纳卡片',
+      learnkit: '主持手册 + 现场带本 + 全案复盘与推理引导链 + 6 笔白板 + NPC 演绎卡',
     },
   },
   {
