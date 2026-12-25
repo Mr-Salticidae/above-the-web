@@ -432,6 +432,7 @@ test("免登录可读取白名单内的 NPC 演绎卡，非白名单卷宗返回
     "cases/山百合怒放的冬夜/11_NPC演绎手册.md": "# 山百合怒放的冬夜 · NPC 演绎手册\n\n## 第一场\n\n证人台词。\n",
     "cases/山百合怒放的冬夜/00_DM主持学习手册.md": "# 山百合 · DM 手册\n\n仅供 DM。\n",
     "cases/641-青楼/11_NPC演绎手册.md": "# 青楼 · NPC 演绎手册\n\n## 第一章\n\n柳诗诗台词。\n",
+    "cases/只是睡觉的关系/11_NPC演绎手册.md": "# 只是睡觉的关系 · NPC 演绎手册（顾具基）\n\n## 第一段\n\n顾具基台词。\n",
   };
   const npcConfig = getConfig({
     ATW_MODE: "test",
@@ -480,6 +481,12 @@ test("免登录可读取白名单内的 NPC 演绎卡，非白名单卷宗返回
     const qinglouBody = await qinglouRes.json();
     assert.equal(qinglouBody.doc.id, "11_NPC演绎手册");
     assert.match(qinglouBody.doc.markdown, /柳诗诗台词/);
+
+    const sleepingRes = await fetch(`${origin3}/api/juben/npc/${encodeURIComponent("只是睡觉的关系")}`);
+    assert.equal(sleepingRes.status, 200);
+    const sleepingBody = await sleepingRes.json();
+    assert.equal(sleepingBody.doc.id, "11_NPC演绎手册");
+    assert.match(sleepingBody.doc.markdown, /顾具基台词/);
 
     const nonWhitelist = await fetch(`${origin3}/api/juben/npc/${encodeURIComponent("954-虚拟游戏")}`);
     assert.equal(nonWhitelist.status, 404);

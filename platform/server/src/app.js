@@ -372,6 +372,7 @@ const RESERVED_SLUGS = new Set(["index", "spec", "detail", "new", "api"]);
 const PUBLIC_NPC_GUIDES = new Map([
   ["山百合怒放的冬夜", "11_NPC演绎手册"],
   ["641-青楼", "11_NPC演绎手册"],
+  ["只是睡觉的关系", "11_NPC演绎手册"],
 ]);
 
 function normalizeSlug(value) {
