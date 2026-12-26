@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-26",
+  "headline": "Nvidia 开源代码转 3D 视频 Agent，FlashCUA 提供比 Skydive 更快的开源方案",
+  "items": [
+    {
+      "title": "Nvidia 开源 nano-code2video，代码可生成 Blender 3D 场景",
+      "summary": "Nvidia Nanolize 团队开源了名为 nano-code2video 的 Agent，可将代码转化为 Blender 中可编辑的 3D 场景。官方演示的拉力赛片段包含轮胎物理模拟，由 515 个 Agent 耗时 33 小时、花费约 4500 美元完成，团队正通过新技能模块尝试降低此类成本。对 3D 和视频创作者而言，这意味着一条从文本描述到可二次编辑工程文件的新路径。",
+      "category": "工具",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes",
+      "featured": true
+    },
+    {
+      "title": "CMU 开源 FlashCUA，单步响应速度约为 Skydive 两倍",
+      "summary": "卡内基梅隆大学发布开源工具包 FlashCUA，无需专门训练即可让开放模型成为实时操作电脑的 AI Agent。在单张 B300 GPU 上，Qwen4-35B-A3B 每步响应约 100 毫秒，速度约为 OpenAI Skydive 的两倍。对于依赖 Agent 自动化执行创作工作流的用户，这提供了一个更低延迟的本地化选项。",
+      "category": "工具",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use",
+      "featured": true
+    },
+    {
+      "title": "新文本模型试图绕过 AI 检测器，写作攻防战升级",
+      "summary": "Slashy Labs 与 EcoGPT 推出三款新模型，其中两款用于将 AI 生成文本重写为人类风格以绕过检测，另一款则用于识别此类改写行为。两家公司宣称成功率较高，但尚未经过独立验证。这对使用 AI 辅助写作的创作者意味着，平台的内容审核机制正在面临新的对抗压力。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/new-text-models-aim-to-fool-ai-detectors-into-thinking-a-human-wrote-the-text",
+      "featured": false
+    },
+    {
+      "title": "Claude Code 负责人公开最新 AI 编程工作流",
+      "summary": "Claude Code 创造者 Boris Cherny 表示已超一年未手写代码，目前 95% 的工作在云端完成。他的方法不再是逐步下达指令，而是将整块任务交给自动模式下的独立会话处理；在 Anthropic 内部，Claude 已承担大部分代码审查甚至直接批准 PR。这一工作流变化反映了当前 AI 辅助编程从「补全」向「整块交付」的范式转移。",
+      "category": "行业",
+      "source": "InfoQ",
+      "url": "https://www.infoq.cn/article/53f1kVyZty9TVfMJLMFO",
+      "featured": false
+    },
+    {
+      "title": "DeepMind 基准测试：头部 Agent 仍有近三成日常任务失败",
+      "summary": "Google DeepMind 发布 MultiVerse 基准测试，在 Gmail、Slack 等 35 个服务的副本中评估了 12 个 AI 模型的日常任务能力。GPT-6 Astra 以约 70% 的成功率领先，但近 30% 的失败案例主要原因是 Agent 未主动向用户询问缺失信息。这提示创作者在使用 Agent 搭建自动化流程时，仍需保留人工确认环节。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds",
+      "featured": false
+    },
+    {
+      "title": "OpenAI 说明 ChatGPT 如何利用个人数据影响搜索结果",
+      "summary": "OpenAI 披露，即使用户关闭了 Memory 功能，ChatGPT 仍会基于位置、历史对话及其他搜索引擎记录来个性化网页搜索结果。若需要完全中立的答案，用户必须使用临时聊天模式。对于依赖 ChatGPT 进行素材检索或事实核查的创作者，了解这一默认行为有助于避免信息偏差。",
+      "category": "行业",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/openai-explains-how-your-personal-data-shapes-what-chatgpt-finds-on-the-web",
+      "featured": false
+    }
+  ]
+}
