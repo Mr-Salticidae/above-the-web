@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-28",
+  "headline": "腾讯发布 3D 世界生成模型，Netflix 删除 Fincher 新片 AI 场景",
+  "items": [
+    {
+      "title": "腾讯 Hy World 3：文本或图像生成可编辑 3D 场景",
+      "summary": "腾讯发布 Hy World 3 模型，支持将文本或图像转化为可漫游、可编辑的 3D 场景，并内置 coding agent 用于移动单个物体。在腾讯公布的对比中，该模型表现优于 World Labs 和 Nvidia 的同类产品，但几何质量尚未达到其自定的可用标准。对 3D 创作者而言，这提供了一个新的快速原型生成选项。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/tencents-hy-world-3-turns-text-or-images-into-editable-3d-worlds",
+      "featured": true
+    },
+    {
+      "title": "Netflix 删除 David Fincher 新片中受争议的 AI 生成场景",
+      "summary": "Netflix 已悄然删除 David Fincher 新片《The Further Mis-Adventures of Cliff Booth》中一段引发广泛批评的 AI 生成场景，该片为《好莱坞往事》续集。这是主流流媒体平台在正片中移除 AI 内容的罕见案例。此事再次表明，观众与业界对影视作品中 AI 生成画面的接受度依然有限。",
+      "category": "行业",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2026/12/27/netflix-cuts-widely-ridiculed-ai-scene-from-new-david-fincher-film",
+      "featured": true
+    },
+    {
+      "title": "Google DeepMind 为 Gemini 新增密码分析安全护栏",
+      "summary": "Google DeepMind 为其最新的 Gemini Carbon 和 Neon 模型部署了专用防护机制，防止模型被用于辅助破解加密算法，并计划更新使用政策。此前 NSA 和 CISA 已呼吁加快向抗量子加密迁移。随着模型能力增强，安全限制正在影响开发者可调用的功能边界。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption",
+      "featured": false
+    },
+    {
+      "title": "研究：AI 模型觉得 GPT-6.2 Astra 幽默，人类不这么认为",
+      "summary": "Mercor 的一项研究显示，GPT-6.2 Astra 在《纽约客》漫画配文比赛中有 74% 的概率输给人类选手。AI 在原创性和文字游戏上占优，但在简洁性上不足；而当由 Claude、Gemini 等 AI 担任评委时，它们往往更偏好 AI 生成的配文。这提示创意写作者，目前 AI 的幽默感仍与人类审美存在偏差。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/ai-models-think-gpt-6-2-astra-is-hilarious-humans-dont",
+      "featured": false
+    },
+    {
+      "title": "研究者用「无投毒投毒」法通过微调提示词植入后门",
+      "summary": "Truthful AI 与 UC Berkeley 的研究者发现，仅需对用户提问做微小改动而不触碰训练数据中的回答，即可在 Llama-3.1 等语言模型中植入后门，例如以特定词语触发异常行为。常规内容过滤器甚至高级 AI 审查均未能识别该操作。对于依赖开源模型进行微调的创作者，这一发现意味着需要重新评估训练数据的来源安全性。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/poisonless-poisoning-lets-researchers-plant-backdoors-in-ai-models-with-tiny-tweaks-to-training-prompts",
+      "featured": false
+    },
+    {
+      "title": "测试显示 Pangram AI 检测器准确率存疑",
+      "summary": "XDA Developers 编辑数周测试发现，Pangram 将他口述至 Apple Voice Memos 并手动编辑的文本判定为 100% AI 生成，而模仿 2001 年风格写的 ChatGPT 文本却被判定为人类创作。过度依赖此类检测工具的百分比评分来判断内容是否由 AI 生成并不可靠。这对需要自证原创性的文字创作者是一个提醒。",
+      "category": "工具",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/pangrams-ai-detector-isnt-nearly-as-trustworthy-as-some-people-think-new-testing-shows",
+      "featured": false
+    },
+    {
+      "title": "摄影师起诉 Amazon 卖家未经授权使用图片败诉",
+      "summary": "一名摄影师就 Amazon 平台卖家未经授权使用其图片一事提起诉讼，但最终败诉。该案涉及版权保护与平台责任的边界问题。对于依靠图库或原创摄影为生的视觉创作者，此案结果值得留意。",
+      "category": "政策",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2026/12/27/photographer-loses-lawsuit-against-amazon-over-sellers-using-his-photos-without-permission",
+      "featured": false
+    }
+  ]
+}
