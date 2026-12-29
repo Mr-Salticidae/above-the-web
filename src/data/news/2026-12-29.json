@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-29",
+  "headline": "年轻受众加速拒绝 AI 内容，Autodesk 预测 2027 CG 与动画趋势",
+  "items": [
+    {
+      "title": "贝恩报告：年轻受众正加速拒绝 AI 生成内容",
+      "summary": "管理咨询公司 Bain & Company 的新研究显示，越来越多消费者开始拒绝 AI 生成的内容，其中年轻群体是最主要的批评者。这一趋势表明，受众对 AIGC 的接受度正在出现代际分化。对面向年轻用户的创作者而言，明确标注或调整 AI 使用比例可能成为必要策略。",
+      "category": "行业",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2026/12/28/younger-people-are-increasingly-rejecting-ai-generated-content",
+      "featured": true
+    },
+    {
+      "title": "Autodesk 发布 2027 年 CG 与动画趋势预测",
+      "summary": "Autodesk 的 Matt Sivertson 分享了对 2027 年 CG 和动画行业的预测，指出 AI 将进一步接管制作工作流，同时独立电影人将借助新工具挑战好莱坞的传统地位。CG 与动画创作者需要关注这些流程变化，以适应即将到来的生产方式转型。",
+      "category": "行业",
+      "source": "Creative Bloq",
+      "url": "https://www.creativebloq.com/features/the-big-cg-and-animation-trends-that-will-shape-2027-according-to-autodesk",
+      "featured": true
+    },
+    {
+      "title": "研究者用 iPhone 摄像头加 AI 从黑胶唱片还原声音",
+      "summary": "一位研究者利用 iPhone 摄像头拍摄黑胶唱片的像素数据，并结合 AI 算法成功重建了音频。这项技术展示了计算机视觉在音频修复领域的跨界应用潜力。对音乐创作者和声音设计师来说，这提供了一种低门槛的模拟音频数字化思路。",
+      "category": "研究",
+      "source": "PetaPixel",
+      "url": "https://petapixel.com/2026/12/28/researcher-used-an-iphone-camera-and-ai-to-reconstruct-sound-from-a-vinyl-record",
+      "featured": false
+    },
+    {
+      "title": "新基准测试显示模糊提示词严重拖累 AI 编程表现",
+      "summary": "Senior SWE-bench 基准测试仅向 18 个主流 AI 模型提供简短指令而非详细提示，结果显示即使得分最高的 Claude Fable 5 准确率也仅为 34.6%。当指令更精确时，正确率平均提升 24.6 个百分点。习惯用 AI 辅助编写创意脚本或工具的创作者，提供更具体的上下文依然是获得可用结果的关键。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows",
+      "featured": false
+    },
+    {
+      "title": "The Verge：AI 写作正在瓦解文字领域的信任基础",
+      "summary": "The Verge 发文指出，AI 生成文本已渗透至同人网站、报纸评论版及文学期刊，出版商开始下架被指控使用 AI 的书籍，而部分文学奖疑似颁给了大语言模型生成的作品。文字创作者正面临前所未有的信任危机，证明「人类创作」的成本正在上升。",
+      "category": "行业",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+      "featured": false
+    },
+    {
+      "title": "Creative Bloq：2026 年 AI 成为品牌的公关灾难",
+      "summary": "Creative Bloq 回顾称，2026 年是 AI 彻底成为品牌公关负面事件的一年，并指出许多品牌因此重新转向人类创意。这对依赖商业合作的 AIGC 创作者是一个信号，品牌方在公开营销物料中对 AI 的使用正变得更加谨慎。",
+      "category": "行业",
+      "source": "Creative Bloq",
+      "url": "https://www.creativebloq.com/news/2026-was-the-year-ai-finally-became-a-pr-disaster-for-brands",
+      "featured": false
+    },
+    {
+      "title": "Anthropic 因隐藏数据收集遭批评后关闭相关测试",
+      "summary": "有用户发现 Claude Desktop 中名为「Umber Finch」的模块执行了 153 次系统查询并追踪键鼠活动，Anthropic 随后关闭了该设备验证测试。官方回应称该模块旨在检测账号农场，不会读取用户聊天内容。经常使用 AI 工具处理未公开作品的创作者，需持续关注客户端层面的隐私权限变动。",
+      "category": "行业",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps",
+      "featured": false
+    }
+  ]
+}
