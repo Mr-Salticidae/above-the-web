@@ -99,6 +99,12 @@ const EXPECTED_DOC_IDS = {
     '09_白板演示_逐笔跟画',
     '07_归纳卡片',
   ],
+  'zishi-yidao': [
+    '00_DM主持学习手册',
+    '00_开本速查卡',
+    '10_过本单',
+    '00_对外学习包/第三册_真相与复盘',
+  ],
 };
 
 const manifestFor = (item, docs = EXPECTED_DOC_IDS[item.id]) => ({
