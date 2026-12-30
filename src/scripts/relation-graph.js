@@ -4,6 +4,10 @@
 // 版式沿用官方白板四区（A 林家 / B 姻亲与外围 / C 七名死者 / D 六席与结论），
 // 节点与连线全部写死坐标，手绘时同一位置、同一笔顺，抄出来能对上现场白板。
 // 数据以 JSON 放在 fence 里，跟着正文一起从服务端鉴权下发；本模块只负责画。
+//
+// 四区标题、层级按钮、图例文字与下方清单坐标都可以由 spec 覆盖（zones / layers /
+// viewBox / legend / legendHint / layerTip / listPos / textPos）。不传就完全沿用
+// 《虚拟游戏》那一份的默认值，老文档零回归；新卷按自己的幕次与真相层改写即可。
 import { escapeHtml } from './account-core.js';
 
 // 四区边框与标题
@@ -29,6 +33,19 @@ const LAYERS = [
   { value: 2, label: '第二重' },
   { value: 3, label: '第三重' },
 ];
+
+// 两张清单与两段结论的默认落点，跟着 1400×790 的四区版式走
+const LIST_POS = {
+  dead: { x: 44, y: 598, cols: 4, gapX: 170, gapY: 34 },
+  seats: { x: 764, y: 598, cols: 3, gapX: 170, gapY: 34 },
+};
+const TEXT_POS = {
+  groups: { x: 44, y: 686, dy: 19 },
+  conclusion: { x: 764, y: 686, dy: 19 },
+};
+const LEGEND_LABELS = ['亲缘', '婚姻', '恋人', '秘密', '从属', '杀害'];
+const LEGEND_HINT = '手绘时按这六种线型区分，别另造符号';
+const LAYER_TIP = '默认全开；点「第一重」起可照着逐层补线';
 
 let graphSeq = 0;
 
@@ -117,25 +134,21 @@ function renderEdges(edges, byId) {
   }).join('\n');
 }
 
-function legend() {
+function legend(labels = LEGEND_LABELS, hint = LEGEND_HINT) {
+  const swatches = ['kin', 'marriage', 'lover', 'affair', 'work', 'kill'];
   return `<div class="rg-legend">
-    <span><i class="rg-swatch rg-swatch-kin"></i>亲缘</span>
-    <span><i class="rg-swatch rg-swatch-marriage"></i>婚姻</span>
-    <span><i class="rg-swatch rg-swatch-lover"></i>恋人</span>
-    <span><i class="rg-swatch rg-swatch-affair"></i>秘密</span>
-    <span><i class="rg-swatch rg-swatch-work"></i>从属</span>
-    <span><i class="rg-swatch rg-swatch-kill"></i>杀害</span>
+    ${swatches.map((key, index) => `<span><i class="rg-swatch rg-swatch-${key}"></i>${txt(labels[index] ?? LEGEND_LABELS[index])}</span>`).join('\n    ')}
     <span><b class="rg-dot"></b>玩家席</span>
     <span class="rg-dagger">† 死者</span>
-    <span class="rg-legend-hint">手绘时按这六种线型区分，别另造符号</span>
+    <span class="rg-legend-hint">${txt(hint)}</span>
   </div>`;
 }
 
-function zoneFrames() {
-  return ZONES.map((zone) => `<g class="rg-zone">
-    <rect x="${zone.x}" y="${zone.y}" width="${zone.w}" height="${zone.h}" rx="10" />
-    <text class="rg-zone-title" x="${zone.x + 18}" y="${zone.y + 26}">${txt(zone.title)}</text>
-    <text class="rg-zone-note" x="${zone.x + 18}" y="${zone.y + 44}">${txt(zone.note)}</text>
+function zoneFrames(zones = ZONES) {
+  return zones.map((zone) => `<g class="rg-zone">
+    <rect x="${Number(zone.x)}" y="${Number(zone.y)}" width="${Number(zone.w)}" height="${Number(zone.h)}" rx="10" />
+    <text class="rg-zone-title" x="${Number(zone.x) + 18}" y="${Number(zone.y) + 26}">${txt(zone.title)}</text>
+    <text class="rg-zone-note" x="${Number(zone.x) + 18}" y="${Number(zone.y) + 44}">${txt(zone.note)}</text>
   </g>`).join('\n');
 }
 
@@ -164,36 +177,43 @@ export function renderRelationGraph(rows) {
   const gid = `rg${graphSeq}`;
   const title = spec.title || '人物关系图';
   const subtitle = spec.subtitle || '';
+  const zones = Array.isArray(spec.zones) && spec.zones.length ? spec.zones : ZONES;
+  const layers = Array.isArray(spec.layers) && spec.layers.length ? spec.layers : LAYERS;
+  const maxLayer = Math.max(...layers.map((layer) => Number(layer.value) || 0));
+  const viewBox = typeof spec.viewBox === 'string' && /^[\d.\s-]+$/.test(spec.viewBox) ? spec.viewBox : '0 0 1400 790';
+  const listPos = { dead: { ...LIST_POS.dead, ...(spec.listPos?.dead || {}) }, seats: { ...LIST_POS.seats, ...(spec.listPos?.seats || {}) } };
+  const textPos = { groups: { ...TEXT_POS.groups, ...(spec.textPos?.groups || {}) }, conclusion: { ...TEXT_POS.conclusion, ...(spec.textPos?.conclusion || {}) } };
+  const legendLabels = Array.isArray(spec.legend) ? spec.legend : LEGEND_LABELS;
 
   const arrowMarker = `<defs><marker id="rg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" class="rg-arrow-head" />
     </marker></defs>`;
 
-  return `<figure class="md-relation-graph" data-rg="${gid}" data-rg-layer="3">
+  return `<figure class="md-relation-graph" data-rg="${gid}" data-rg-layer="${maxLayer}" data-rg-max-layer="${maxLayer}">
   <figcaption>
     <p class="rg-title">${txt(title)}</p>
     ${subtitle ? `<p class="rg-subtitle">${txt(subtitle)}</p>` : ''}
   </figcaption>
   <div class="rg-toolbar" role="group" aria-label="按真相层查看">
     <span class="rg-toolbar-label">看哪一层</span>
-    ${LAYERS.map((layer) => `<button type="button" class="rg-layer-btn${layer.value === 3 ? ' is-active' : ''}" data-rg-set-layer="${layer.value}" aria-pressed="${layer.value === 3}">${layer.label}</button>`).join('')}
-    <span class="rg-toolbar-tip">默认全开；点「第一重」起可照着逐层补线</span>
+    ${layers.map((layer) => `<button type="button" class="rg-layer-btn${Number(layer.value) === maxLayer ? ' is-active' : ''}" data-rg-set-layer="${Number(layer.value) || 0}" aria-pressed="${Number(layer.value) === maxLayer}">${txt(layer.label)}</button>`).join('')}
+    <span class="rg-toolbar-tip">${txt(spec.layerTip || LAYER_TIP)}</span>
   </div>
   <div class="rg-canvas">
-    <svg viewBox="0 0 1400 790" role="img" aria-label="${txt(title)}">
+    <svg viewBox="${viewBox}" role="img" aria-label="${txt(title)}">
       ${arrowMarker}
-      ${zoneFrames()}
+      ${zoneFrames(zones)}
       <g class="rg-edges">${renderEdges(edges, byId)}</g>
-      <g class="rg-nodes">${renderNodes(nodes, 3)}</g>
-      ${spec.dead ? listBlock(spec.dead, 44, 598, { cols: 4, gapX: 170, gapY: 34 }) : ''}
-      ${spec.seats ? listBlock(spec.seats, 764, 598, { cols: 3, gapX: 170, gapY: 34 }) : ''}
+      <g class="rg-nodes">${renderNodes(nodes, maxLayer)}</g>
+      ${spec.dead ? listBlock(spec.dead, listPos.dead.x, listPos.dead.y, listPos.dead) : ''}
+      ${spec.seats ? listBlock(spec.seats, listPos.seats.x, listPos.seats.y, listPos.seats) : ''}
       ${spec.groups ? `<g class="rg-conclusion">${spec.groups.map((line, index) =>
-        `<text x="44" y="${686 + index * 19}">${txt(line)}</text>`).join('')}</g>` : ''}
+        `<text x="${textPos.groups.x}" y="${Number(textPos.groups.y) + index * Number(textPos.groups.dy)}">${txt(line)}</text>`).join('')}</g>` : ''}
       ${spec.conclusion ? `<g class="rg-conclusion">${spec.conclusion.map((line, index) =>
-        `<text x="764" y="${686 + index * 19}">${txt(line)}</text>`).join('')}</g>` : ''}
+        `<text x="${textPos.conclusion.x}" y="${Number(textPos.conclusion.y) + index * Number(textPos.conclusion.dy)}">${txt(line)}</text>`).join('')}</g>` : ''}
     </svg>
   </div>
-  ${legend()}
+  ${legend(legendLabels, spec.legendHint || LEGEND_HINT)}
   <div class="rg-inspector" hidden><p class="rg-inspector-empty">点任意人物，看他在这张网里的所有连线。</p></div>
   <script type="application/json" class="rg-spec">${raw.replace(/</g, '\\u003c')}</script>
 </figure>`;
@@ -288,6 +308,6 @@ export function mountRelationGraphs(root) {
     figure.querySelector('.rg-canvas')?.addEventListener('click', (event) => {
       if (!event.target.closest('.rg-node')) clearActive();
     });
-    applyLayer(3);
+    applyLayer(Number(figure.dataset.rgMaxLayer) || 3);
   });
 }

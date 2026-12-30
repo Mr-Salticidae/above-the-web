@@ -307,6 +307,44 @@ test('白板样式保证等宽、不折行、可横滚，并压得住档案库�
 });
 
 
+// 关系图同样是多卷共用：分区、层级按钮、图例文字都能由 spec 覆盖
+test('关系图沿用默认四区，但允许各卷自定义分区、层级与图例', () => {
+  const base = JSON.stringify({
+    title: '测试关系图',
+    nodes: [{ id: 'a', name: '甲', x: 100, y: 200 }],
+    edges: [],
+  });
+  const defaultHtml = renderMarkdown(['```relation-graph', base, '```'].join('\n'), { whiteboardImages: true });
+  assert.match(defaultHtml, /A · 林家主干与旧案人/);
+  assert.match(defaultHtml, /data-rg-layer="3"/);
+  assert.match(defaultHtml, /viewBox="0 0 1400 790"/);
+  assert.match(defaultHtml, /默认全开；点「第一重」起可照着逐层补线/);
+
+  const spec = {
+    ...JSON.parse(base),
+    zones: [{ id: 'A', x: 24, y: 80, w: 700, h: 430, title: 'A · 吴家大院与六席', note: '六位玩家' }],
+    layers: [{ value: 0, label: '开场' }, { value: 1, label: '第三幕' }, { value: 2, label: '第四幕' }],
+    viewBox: '0 0 1200 760',
+    legend: ['亲缘', '同一人', '纠葛', '冤魂', '师承', '杀害'],
+    legendHint: '按这六种线型抄',
+    layerTip: '默认全开；点「开场」起逐层补线',
+    listPos: { dead: { x: 60, y: 600, cols: 3, gapX: 160, gapY: 30 } },
+    textPos: { conclusion: { x: 780, y: 690, dy: 18 } },
+    dead: ['蒸羊羔', '荷叶鸡'],
+    conclusion: ['四层真相'],
+  };
+  const html = renderMarkdown(['```relation-graph', JSON.stringify(spec), '```'].join('\n'), { whiteboardImages: true });
+  assert.match(html, /A · 吴家大院与六席/);
+  assert.doesNotMatch(html, /林家主干与旧案人/);
+  assert.match(html, /data-rg-layer="2" data-rg-max-layer="2"/);
+  assert.match(html, /viewBox="0 0 1200 760"/);
+  assert.match(html, /同一人/);
+  assert.match(html, /按这六种线型抄/);
+  assert.match(html, /点「开场」起逐层补线/);
+  assert.match(html, /x="60" y="600"/);
+  assert.match(html, /<text x="780" y="690">四层真相<\/text>/);
+});
+
 // 三本共用白板卡片：工作区标题不能写死某一本的书名
 test('逐笔白板工作区标题通用，不写死《虚拟游戏》', async () => {
   const { renderWhiteboardCards } = await import('../src/scripts/whiteboard-cards.js');
