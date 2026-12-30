@@ -1005,7 +1005,7 @@ export const jubenCases = [
   {
     id: 'zishi-yidao',
     vaultCaseId: '1261-子时已到',
-    workspaces: { run: '00_开本速查卡', review: '00_DM主持学习手册', board: '10_人物关系图' },
+    workspaces: { run: '00_开本速查卡', review: '00_DM主持学习手册', board: '09_白板演示_逐笔跟画', 'case-map': '10_人物关系图' },
     title: '子时已到',
     english: 'MIDNIGHT HAS COME',
     status: '学习包完成 · 待首开',
