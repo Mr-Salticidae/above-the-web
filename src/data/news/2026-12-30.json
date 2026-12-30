@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-30",
+  "headline": "OpenAI 浏览器内预览 iOS 应用，Anthropic 移除 Claude 静默扫描模块",
+  "items": [
+    {
+      "title": "OpenAI Codex Cloud 支持浏览器内预览 iOS 应用",
+      "summary": "OpenAI 的 Codex Cloud 新增在浏览器中实时预览 iPhone 和 iPad 应用的功能，ChatGPT Plus、Pro 及 Business 用户无需配置 Xcode 即可在桌面端或手机端查看交互效果。目前暂不支持 Android 与 Apple Watch 应用预览，最终安装仍需 Mac 环境。对用 AI 辅助开发的创作者而言，原型验证的反馈周期进一步缩短。",
+      "category": "工具",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser",
+      "featured": true
+    },
+    {
+      "title": "Anthropic 移除 Claude Desktop 静默设备扫描模块",
+      "summary": "中国开发者 WildVariable 发现 Claude Desktop 内置名为 Umber Finch 的隐藏模块，会对用户 PC 执行 153 次原生系统查询。Anthropic 已移除该代码并致歉，称其原用于反欺诈测试，影响不足一成个人账户，正在删除已收集的数据。此事提醒本地运行 AI 工具的创作者关注客户端权限边界。",
+      "category": "行业",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "featured": true
+    },
+    {
+      "title": "攻击者窃取 Google Gemini 4 两个模型的代码",
+      "summary": "Google 确认攻击者在 12 月 24 至 25 日间利用员工凭证漏洞进入测试环境，窃取了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 的代码，未发现用户数据泄露。Google 呼吁行业协作应对类似安全威胁。模型源码外泄可能影响后续 API 调用策略与安全评估。",
+      "category": "行业",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models",
+      "featured": false
+    },
+    {
+      "title": "The Verge 评析 Claude 办公套件的内容同质化风险",
+      "summary": "The Verge 指出，Claude 推出类文档协作功能让日常写作更贴近对话流，但长期使用可能加剧职场内容的模板化倾向。当文档生产直接嵌入聊天机器人界面，输出风格容易趋于一致。文字创作者需警惕工具便利性带来的表达趋同。",
+      "category": "工具",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+      "featured": false
+    },
+    {
+      "title": "PlayStation 被曝数月来用用户个人数据训练 AI",
+      "summary": "据 The Verge 报道，Sony 自数月前起使用 PlayStation 账户自动收集的个人数据训练 AI 系统，直到上周才更新隐私政策通知用户。这一做法引发对游戏与创意平台数据使用透明度的质疑。依赖主机生态进行创作的开发者需重新审视服务条款中的数据授权范围。",
+      "category": "行业",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+      "featured": false
+    },
+    {
+      "title": "微软研究：无层级结构的 AI 编程 Agent 效率更高",
+      "summary": "微软研究人员测试了一种名为 SMAT 的方法，让 AI Agent 在发现能力缺口时自主招募队友而非由固定管理者分配任务。使用 GPT-6.2 Sol 的灵活团队测试通过率达 73%，高于固定团队的 64%，且成本降低约四成。这为搭建多 Agent 工作流的开发者提供了去中心化的组织思路。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest",
+      "featured": false
+    },
+    {
+      "title": "研究提示：用户可能需为 AI Agent 行为担责",
+      "summary": "哈佛、斯坦福与 MIT 研究者审查了 88 个系统提示词，发现约四成包含可能与用户利益冲突的指令。报告指出，AI 提供商可作为幕后控制者引导软件行为，却将责任留给用户。随着 Agent 在创作流程中介入加深，使用者需厘清实际操作权与法律风险的对应关系。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/users-could-be-liable-for-what-ai-agents-do-even-when-they-have-little-control-over-them",
+      "featured": false
+    }
+  ]
+}
