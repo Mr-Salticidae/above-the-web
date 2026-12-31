@@ -507,9 +507,13 @@ const shelfGroups = [...caseGroups, fallbackGroup]
       try {
         const doc = await loadVaultDoc(caseId, docId, current, signal);
         if (!current()) return;
-        host.innerHTML = renderMarkdown(doc.markdown, { whiteboardImages: true, runbookCase: workspace });
-        if (workspace?.workspaces?.clues === docId) mountClueChecklist(host, { owner: user.id, caseId, signal });
         const audioPath = (key) => `${vaultDocPath(caseId, docId)}/audio/${key}`;
+        const mediaTicket = doc.audioTicket ? encodeURIComponent(doc.audioTicket) : '';
+        const videoUrl = mediaTicket
+          ? (key) => `${API_BASE}${vaultDocPath(caseId, docId)}/video/${key}?ticket=${mediaTicket}`
+          : undefined;
+        host.innerHTML = renderMarkdown(doc.markdown, { whiteboardImages: true, runbookCase: workspace, videoUrl });
+        if (workspace?.workspaces?.clues === docId) mountClueChecklist(host, { owner: user.id, caseId, signal });
         // 现场带本的数据源在档案正文里；缺块时不再静默失败，明确告诉 DM 去哪儿补。
         const runAutoOpen = view === 'run' && docId === run;
         if (runAutoOpen && !host.querySelector('.md-runbook-entry')) {
@@ -517,7 +521,7 @@ const shelfGroups = [...caseGroups, fallbackGroup]
         }
         mountRunbook(host, runAutoOpen,
           (key) => api('GET', audioPath(key), undefined, { cache: 'no-store', responseType: 'blob', signal }),
-          doc.audioTicket ? (key) => `${API_BASE}${audioPath(key)}?ticket=${encodeURIComponent(doc.audioTicket)}` : undefined);
+          mediaTicket ? (key) => `${API_BASE}${audioPath(key)}?ticket=${mediaTicket}` : undefined);
         workspaces = mountWhiteboardCards(host, { openTrace: true, openCases: view === 'review' });
         mountRelationGraphs(host);
         attachRunbookReferences(host, workspaces);

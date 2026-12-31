@@ -25,6 +25,21 @@ jobs:
       - name: 跑流转回归（不过就不上线）
         run: cd platform/server && node --test test/*.test.js
 
+      # DM 开本视频不一样源：用稀疏检出只拉私有库的 cases/*/media，
+      # 随后rsync到服务器 /var/lib/atw-platform/media，避开公开静态产物与 Git 历史。
+      - name: 拉取私有库开本视频
+        env:
+          TOKEN: ${{ secrets.JUBEN_REPO_TOKEN }}
+        if: env.TOKEN != ''
+        uses: actions/checkout@v7
+        with:
+          repository: Mr-Salticidae/juben-dm-lab
+          token: ${{ env.TOKEN }}
+          path: juben-media-src
+          sparse-checkout: |
+            cases/*/media
+          sparse-checkout-cone-mode: false
+
       # DM 剧本内容通道的令牌：有 secret 就先送到服务器暂存（后面合并进 .env），
       # 没有就跳过——邀请码体系照常上线，只是内容接口返回「未配置」。
       # token 建议用 fine-grained PAT，只授 juben-dm-lab 的 Contents:Read。
@@ -57,6 +72,20 @@ jobs:
               | ssh -i ~/.ssh/id_ed25519 -o BatchMode=yes root@"$HOST" 'umask 077; cat > /tmp/atw-juben-token'
           else
             echo "未配置 JUBEN_REPO_TOKEN，剧本内容通道保持未配置"
+          fi
+
+          # 开本视频：从私有库稀疏检出同步到服务器持久化目录，
+          # 避开主站 rsync --delete，也绝不进公开静态产物。
+          if [ -d juben-media-src/cases ]; then
+            ssh -i ~/.ssh/id_ed25519 -o BatchMode=yes root@"$HOST" 'mkdir -p /var/lib/atw-platform/media'
+            for case_dir in juben-media-src/cases/*; do
+              [ -d "$case_dir/media" ] || continue
+              name=$(basename "$case_dir")
+              rsync -az --delete -e "ssh -i ~/.ssh/id_ed25519 -o BatchMode=yes" \
+                "$case_dir/media/" "root@$HOST:/var/lib/atw-platform/media/$name/"
+            done
+            ssh -i ~/.ssh/id_ed25519 -o BatchMode=yes root@"$HOST" 'chown -R atwplat:atwplat /var/lib/atw-platform/media'
+            echo "开本视频已同步到 /var/lib/atw-platform/media"
           fi
 
           # 先把整份 platform（含 deploy 脚本）放到暂存目录，装没装过都用得上

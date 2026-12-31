@@ -357,13 +357,19 @@ test('逐笔白板工作区标题通用，不写死《虚拟游戏》', async ()
 });
 
 // 第 10 字段是本机视频放映位：支持一键全屏，不入库、不上传
-test('现场带本第 10 字段渲染本机视频放映轨与全屏按钮', () => {
-  const row = ['播视频 1', '5', '订婚宴', '全屏放映', '视频 1', '播完', '', '', '', '视频 1《订婚宴》~约 4:41；视频 2~约 0:47'].join('|');
-  const html = renderMarkdown(['```dm-runbook', row, '```'].join('\n'), { whiteboardImages: true });
+test('现场带本第 10 字段优先官网片源，保留全屏与本机兜底', () => {
+  const row = ['播视频 1', '5', '订婚宴', '全屏放映', '视频 1', '播完', '', '', '', '视频 1《订婚宴》~约 4:41~v1.mp4；视频 2~约 0:47'].join('|');
+  const html = renderMarkdown(['```dm-runbook', row, '```'].join('\n'), {
+    whiteboardImages: true,
+    videoUrl: (key) => `/api/juben/doc/c/d/video/${key}?ticket=T`,
+  });
   assert.match(html, /现场视频 · 全屏放映/);
   assert.equal((html.match(/data-run-video-fullscreen/g) ?? []).length, 2);
   assert.equal((html.match(/data-run-video="/g) ?? []).length, 2);
+  assert.equal((html.match(/data-run-video-src=/g) ?? []).length, 1, '只有带片源 key 的视频挂官网 URL');
+  assert.match(html, /data-run-video-src="\/api\/juben\/doc\/c\/d\/video\/v1\.mp4\?ticket=T"/);
   assert.match(html, /视频 1《订婚宴》/);
   assert.match(html, /约 0:47/);
+  assert.match(html, /官网片源可直接播放/);
   assert.match(html, /本机视频不入库、不上传/);
 });

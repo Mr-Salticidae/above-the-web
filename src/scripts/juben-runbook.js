@@ -49,11 +49,12 @@ function renderAudioTrack(track) {
   return `<div class="md-run-audio-track"><strong>${escapeHtml(name)}</strong>${official}${load}${loop}<label>${included || remote ? '替换本机音源' : '选择音频'} <input type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" data-run-audio="${escapeHtml(name)}"></label><audio controls preload="none"${included ? ` src="data:audio/mpeg;base64,${encoded}"` : ' hidden'}></audio><small role="status"></small></div>`;
 }
 
-function renderVideoTrack(track) {
-  const [name, note] = track.split('~');
+function renderVideoTrack(track, videoUrl) {
+  const [name, note, key] = track.split('~');
+  const remote = videoUrl && key ? videoUrl(key) : '';
   return `<div class="md-run-video-track"><div class="md-run-video-head"><strong>${escapeHtml(name)}</strong>${note ? `<small>${escapeHtml(note)}</small>` : ''}</div>
-    <div class="md-run-video-actions"><button type="button" data-run-video-fullscreen>⛶ 全屏放映</button><label>选择本机视频 <input type="file" accept="video/*,.mp4,.mov,.m4v,.webm" data-run-video="${escapeHtml(name)}"></label></div>
-    <video controls playsinline preload="none" hidden></video><small role="status">本机视频不入库、不上传，选一次自动记住</small></div>`;
+    <div class="md-run-video-actions"><button type="button" data-run-video-fullscreen>⛶ 全屏放映</button><label>${remote ? '替换本机视频（可选）' : '选择本机视频'} <input type="file" accept="video/*,.mp4,.mov,.m4v,.webm" data-run-video="${escapeHtml(name)}"></label></div>
+    <video controls playsinline preload="none"${remote ? ` data-run-video-src="${escapeHtml(remote)}"` : ' hidden'}></video><small role="status">${remote ? '官网片源可直接播放；也可换本机视频' : '本机视频不入库、不上传，选一次自动记住'}</small></div>`;
 }
 
 const isBgm = (track) => track.startsWith('BGM · ');
@@ -277,7 +278,7 @@ function renderRunDecision(decision) {
   return controls.length || notes.length ? `<aside class="md-run-decision" aria-label="本场判定">${controls.join('')}<div aria-live="polite">${notes.join('')}</div></aside>` : '';
 }
 
-export function renderRunbook(rows, { id = 'virtual-game', title = '虚拟游戏' } = {}) {
+export function renderRunbook(rows, { id = 'virtual-game', title = '虚拟游戏', videoUrl } = {}) {
   const steps = rows.map((row) => row.split('|'));
   if (!steps.length || steps.some((fields) => fields.length < 6 || fields.length > 10 || fields.slice(0, 6).some((value) => !value)
     || !/^\d{1,2}$/.test(fields[1]))) return '<p>现场流程暂时无法显示。</p>';
@@ -308,7 +309,7 @@ export function renderRunbook(rows, { id = 'virtual-game', title = '虚拟游戏
           ${scene ? renderScene(scene, runDecision(reference)?.scenes) : ''}
           <dl class="md-run-actions"><div><dt>DM 操作</dt><dd><ol>${actions.split('；').map((item) => `<li>${highlightRunbookText(item)}</li>`).join('')}</ol></dd></div></dl>
           <div class="md-run-resources">
-            ${video ? `<div class="md-run-reference md-run-video"><div class="md-run-video-title">📺 现场视频 · 全屏放映</div>${video.split('；').map(renderVideoTrack).join('')}</div>` : ''}
+            ${video ? `<div class="md-run-reference md-run-video"><div class="md-run-video-title">📺 现场视频 · 全屏放映</div>${video.split('；').map((track) => renderVideoTrack(track, videoUrl)).join('')}</div>` : ''}
             <details class="md-run-reference md-run-material"><summary>物料与判定 <small>仅 DM 查看</small></summary><ul>${supplies.split('↵').map((item) => `<li>${highlightRunbookText(item)}</li>`).join('')}</ul></details>
             ${audio && !audio.split('；').every(isBgm) ? `<details class="md-run-reference md-run-audio"><summary>现场音频</summary>${audio.split('；').filter((track) => !isBgm(track)).map(renderAudioTrack).join('')}</details>` : ''}
           </div>
@@ -533,8 +534,13 @@ function mountRunbookVideo(inputs) {
           : '全屏放映失败，请点播放器右下角的全屏按钮。';
       }
     });
+    const remoteSrc = player.dataset.runVideoSrc;
+    if (remoteSrc) {
+      player.src = remoteSrc;
+      player.hidden = false;
+    }
     read(name).then((file) => {
-      if (file && !player.src) show(file, '已载入本机缓存，点「全屏放映」直接投屏');
+      if (file && !player.src.startsWith('blob:')) show(file, '已载入本机缓存，点「全屏放映」直接投屏');
     }, () => {});
     input.addEventListener('change', async () => {
       const file = input.files[0];

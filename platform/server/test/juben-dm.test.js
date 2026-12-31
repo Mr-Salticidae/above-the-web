@@ -79,13 +79,14 @@ const config = getConfig({
   ATW_ADMIN_PASSWORD: "admin-password-1",
   ATW_ADMIN_EMAIL: "admin@test.local",
   ATW_JUBEN_TOKEN: "test-token",
+  ATW_JUBEN_MEDIA_DIR: path.join(workdir, "media"),
 });
 
 // 与真实 juben-dm-lab 同构：中文卷目录 + 嵌套子目录 + README/学习包命名习惯
 const REPO_FILES = {
   "cases/954-虚拟游戏/README.md": "> 源资料包：`C:\\Users\\12258\\Downloads\\954虚拟游戏`（0.83 GB，不入库）\n> 早期产物快照：`C:\\Users\\12258\\WorkBuddy\\snapshot`（保留作本机备份）\n> 目标：把全部内容转为可检索的 md 文本。\n> ⚠️ 本目录含完整剧透，仅供 DM 使用。\n\n卷首页：没有 # 标题，考验 README 翻译。\n",
   "cases/954-虚拟游戏/00_开本速查卡.md": "# 虚拟游戏 · 开本速查卡\n",
-  "cases/954-虚拟游戏/00_DM主持学习手册.md": "# 虚拟游戏 · DM 手册\n\n凶手是某某。\n\n```dm-runbook\n第一步|0|台词|操作|物料|检查|||音频线索~SUQzAA==；BGM · 曲名~asset:track.mp3~https://example.com|视频 1~约 4:41；视频 2~约 0:47\n```\n",
+  "cases/954-虚拟游戏/00_DM主持学习手册.md": "# 虚拟游戏 · DM 手册\n\n凶手是某某。\n\n```dm-runbook\n第一步|0|台词|操作|物料|检查|||音频线索~SUQzAA==；BGM · 曲名~asset:track.mp3~https://example.com|视频 1~约 4:41~v1.mp4；视频 2~约 0:47\n```\n",
   "cases/954-虚拟游戏/01_转写/人物剧本·前言.md": "# 人物剧本 · 前言\n\n六位玩家入座。\n",
   "cases/247-窗边的女人/README.md": "这里是另一卷。\n",
   "cases/247-窗边的女人/00_对外学习包/第一册_开本与流程.md": "# 第一册 · 开本与流程\n",
@@ -336,7 +337,7 @@ test("DM 读得到剧本清单与正文，中文目录与嵌套路径都通", as
   const audioKey = lightweight.payload.doc.markdown.match(/音频线索~@([a-f0-9]{64})/)[1];
   assert.doesNotMatch(lightweight.payload.doc.markdown, /SUQzAA==/);
   assert.ok(lightweight.payload.doc.markdown.includes(`BGM · 曲名~@${bgmSha}~https://example.com`));
-  assert.ok(lightweight.payload.doc.markdown.includes('|视频 1~约 4:41；视频 2~约 0:47'), '第 10 字段视频放映位应原样保留');
+  assert.ok(lightweight.payload.doc.markdown.includes('|视频 1~约 4:41~v1.mp4；视频 2~约 0:47'), '第 10 字段视频放映位应原样保留');
   const bgmPath = `${docPath}/audio/${bgmSha}`;
   assert.equal(bgmFetches, 0);
   assert.equal((await call('GET', bgmPath)).status, 401);
@@ -598,4 +599,38 @@ test("DM 可调用 POST /api/juben/refresh 立即拉取私有库新版本，非 
     s4.close();
     db4.close();
   }
+});
+
+test("开本视频走 DM 门禁与 ticket，按 Range 流式返回私有目录片源", async () => {
+  const mediaDir = path.join(workdir, "media", "954-虚拟游戏");
+  fs.mkdirSync(mediaDir, { recursive: true });
+  const bytes = Buffer.from("0123456789VIDEO");
+  fs.writeFileSync(path.join(mediaDir, "v1.mp4"), bytes);
+
+  const encodedCase = encodeURIComponent("954-虚拟游戏");
+  const encodedDoc = encodeURIComponent("00_DM主持学习手册");
+  const docPath = `/api/juben/doc/${encodedCase}/${encodedDoc}`;
+  const lightweight = await call("GET", `${docPath}?audio=deferred`, { token: colleagueToken });
+  assert.ok(lightweight.payload.audioTicket, "含视频的文档应签发 ticket");
+
+  const videoPath = `${docPath}/video/v1.mp4`;
+  assert.equal((await call("GET", videoPath)).status, 401, "无凭证不能看视频");
+  const ticket = encodeURIComponent(lightweight.payload.audioTicket);
+  const wrongDoc = `${origin}/api/juben/doc/${encodeURIComponent("247-窗边的女人")}/${encodedDoc}/video/v1.mp4?ticket=${ticket}`;
+  assert.equal((await fetch(wrongDoc)).status, 401, "ticket 绑定文档路径");
+
+  const nativeUrl = `${origin}${videoPath}?ticket=${ticket}`;
+  const range = await fetch(nativeUrl, { headers: { Range: "bytes=0-3" } });
+  assert.equal(range.status, 206);
+  assert.equal(range.headers.get("content-range"), `bytes 0-3/${bytes.length}`);
+  assert.equal(range.headers.get("content-type"), "video/mp4");
+  assert.equal(range.headers.get("accept-ranges"), "bytes");
+  assert.equal(Buffer.from(await range.arrayBuffer()).toString(), "0123");
+
+  const full = await fetch(nativeUrl, { headers: { Authorization: `Bearer ${colleagueToken}` } });
+  assert.equal(full.status, 200);
+  assert.deepEqual(Buffer.from(await full.arrayBuffer()), bytes);
+
+  const unknown = await fetch(`${origin}${docPath}/video/v9.mp4?ticket=${ticket}`);
+  assert.equal(unknown.status, 404, "未在文档第 10 字段引用的片源不能访问");
 });

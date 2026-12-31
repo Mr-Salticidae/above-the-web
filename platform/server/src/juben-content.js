@@ -91,6 +91,23 @@ function splitRunbookAudio(markdown, assets) {
   return { markdown: text, audio };
 }
 
+// 第 10 字段每段视频可带第三段本机片源 key（如 视频 1~约 4:41~v1.mp4），
+// 只认 dm-runbook 代码块里的第 10 字段，避免正文里出现同名字符串就放行。
+const VIDEO_KEY_RE = /~([a-z0-9][a-z0-9._-]*\.mp4)(?=[；\r\n]|$)/g;
+
+function runbookVideoKeys(markdown) {
+  const keys = new Set();
+  for (const [, , rows] of String(markdown ?? "").matchAll(/(^```dm-runbook[ \t]*\n)([\s\S]*?)(^```[ \t]*$)/gm)) {
+    for (const row of rows.split('\n')) {
+      const fields = row.split('|');
+      if (fields.length >= 10 && fields[9]) {
+        for (const match of fields[9].matchAll(VIDEO_KEY_RE)) keys.add(match[1]);
+      }
+    }
+  }
+  return keys;
+}
+
 export function createJubenContent(config, log = console, deps = {}) {
   // 测试里注入假 fetch；线上走全局 fetch（Node 22 自带）
   const fetcher = deps.fetch ?? globalThis.fetch.bind(globalThis);
@@ -343,6 +360,11 @@ export function createJubenContent(config, log = console, deps = {}) {
       if (cache.at === null) await manifest();
       const audio = findDoc(cache.cases, caseId, docId)?.runbook.audio.get(key);
       return audio?.sha ? fetchAudioAsset(audio.sha) : audio ?? null;
+    },
+    async videoKeys(caseId, docId) {
+      if (cache.at === null) await manifest();
+      const found = findDoc(cache.cases, caseId, docId);
+      return found ? runbookVideoKeys(found.markdown) : null;
     },
     status() {
       return {

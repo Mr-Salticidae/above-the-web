@@ -1,4 +1,6 @@
+import fs from "node:fs";
 import http from "node:http";
+import path from "node:path";
 import { randomUUID, randomBytes } from "node:crypto";
 import { createDatabase, TASK_STATUSES, ROLES } from "./database.js";
 import { createTaskSync } from "./task-sync.js";
@@ -151,6 +153,44 @@ function sendJubenAudio(request, response, audio, config) {
   }
   response.writeHead(status, { ...headers, 'Content-Length': bytes.length });
   response.end(request.method === 'HEAD' ? undefined : bytes);
+}
+
+// 开本视频：从服务器私有媒体目录按 Range 流式读，绝不整段塞进内存。
+function sendJubenVideo(request, response, file, config) {
+  const size = fs.statSync(file).size;
+  const headers = {
+    'Content-Type': 'video/mp4',
+    'Accept-Ranges': 'bytes',
+    'Cache-Control': 'private, no-store',
+    'Referrer-Policy': 'no-referrer',
+    'X-Content-Type-Options': 'nosniff',
+    ...corsHeaders(config, request),
+  };
+  const range = request.headers.range;
+  let status = 200;
+  let start = 0;
+  let end = size - 1;
+  if (range) {
+    const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+    start = match?.[1] ? Number(match[1]) : Math.max(0, size - Number(match?.[2]));
+    end = match?.[1] && match[2] ? Math.min(size - 1, Number(match[2])) : size - 1;
+    if (!match || (!match[1] && !match[2]) || start > end || start >= size || size === 0) {
+      response.writeHead(416, { ...headers, 'Content-Range': `bytes */${size}` });
+      response.end();
+      return;
+    }
+    status = 206;
+    headers['Content-Range'] = `bytes ${start}-${end}/${size}`;
+  }
+  headers['Content-Length'] = end - start + 1;
+  response.writeHead(status, headers);
+  if (request.method === 'HEAD') {
+    response.end();
+    return;
+  }
+  const stream = fs.createReadStream(file, { start, end });
+  stream.on('error', () => { if (!response.headersSent) response.writeHead(500); response.end(); });
+  stream.pipe(response);
 }
 
 // 限流按来源 IP 计数，只认 nginx 用 $remote_addr 覆盖写入的 X-Real-IP。
@@ -1398,7 +1438,9 @@ export function createApplication(config, log = console, deps = {}) {
         const doc = await juben.doc(caseId, docId, deferred);
         if (!doc) throw new HttpError(404, "DOC_NOT_FOUND", "没有这一篇");
         let audioTicket;
-        if (deferred && /~@[a-f0-9]{40}(?:[a-f0-9]{24})?(?=[~；\r\n]|$)/.test(doc.markdown)) {
+        const hasInlineAudio = /~@[a-f0-9]{40}(?:[a-f0-9]{24})?(?=[~；\r\n]|$)/.test(doc.markdown);
+        const hasVideo = /~[a-z0-9][a-z0-9._-]*\.mp4(?=[；\r\n]|$)/.test(doc.markdown);
+        if (deferred && (hasInlineAudio || hasVideo)) {
           const now = Date.now();
           for (const [id, entry] of jubenAudioTickets) if (entry.expires <= now) jubenAudioTickets.delete(id);
           if (jubenAudioTickets.size >= 2048) jubenAudioTickets.delete(jubenAudioTickets.keys().next().value);
@@ -1406,6 +1448,34 @@ export function createApplication(config, log = console, deps = {}) {
           jubenAudioTickets.set(audioTicket, { docPath, sessionHash: hashToken(auth.token), expires: now + 12 * 60 * 60 * 1000 });
         }
         reply(200, { configured: true, doc, audioTicket });
+        return;
+      }
+
+      // 开本视频：与音频共享绑定 docPath 的 ticket，按 Range 流式返回服务器私有目录里的片源。
+      // 片源 key 必须出现在该文档的 dm-runbook 第 10 字段里，且文件落在白名单目录下。
+      const jubenVideoMatch = url.pathname.match(/^\/api\/juben\/doc\/([^/]+)\/([^/]+)\/video\/([a-z0-9][a-z0-9._-]*\.mp4)$/i);
+      if (jubenVideoMatch && (request.method === "GET" || request.method === "HEAD")) {
+        const docPath = `/api/juben/doc/${jubenVideoMatch[1]}/${jubenVideoMatch[2]}`;
+        const ticket = jubenAudioTickets.get(url.searchParams.get('ticket'));
+        requireDm(request, ticket?.docPath === docPath && ticket.expires > Date.now() ? ticket.sessionHash : undefined);
+        if (!juben.configured()) {
+          reply(200, { configured: false });
+          return;
+        }
+        let caseId = "";
+        let docId = "";
+        try {
+          caseId = decodeURIComponent(jubenVideoMatch[1]);
+          docId = decodeURIComponent(jubenVideoMatch[2]);
+        } catch {
+          throw new HttpError(404, "DOC_NOT_FOUND", "没有这一篇");
+        }
+        const key = jubenVideoMatch[3];
+        const allowed = await juben.videoKeys(caseId, docId);
+        if (!allowed || !allowed.has(key)) throw new HttpError(404, "VIDEO_NOT_FOUND", "没有这段视频");
+        const file = path.join(config.juben.mediaDir, caseId, key);
+        if (!fs.existsSync(file)) throw new HttpError(404, "VIDEO_NOT_READY", "视频尚未同步到服务器，请稍后再试");
+        sendJubenVideo(request, response, file, config);
         return;
       }
 

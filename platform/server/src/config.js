@@ -131,6 +131,8 @@ export function getConfig(env = process.env) {
       // 学习进度跨设备同步的总闸。接口无论如何都在（先发服务端、再发前端），
       // 这里关掉只是告诉前端「别调了，纯本地跑」——出问题一个环境变量就能退回去。
       progressSync: truthy(env.ATW_PROGRESS_SYNC, true),
+      // DM 开本视频的服务器私有目录（由部署流程从私有库同步，不进公开静态产物）。
+      mediaDir: path.resolve(env.ATW_JUBEN_MEDIA_DIR || "/var/lib/atw-platform/media"),
     },
   };
 }
