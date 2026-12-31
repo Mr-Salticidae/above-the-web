@@ -161,7 +161,8 @@ function sendJubenVideo(request, response, file, config) {
   const headers = {
     'Content-Type': 'video/mp4',
     'Accept-Ranges': 'bytes',
-    'Cache-Control': 'private, no-store',
+    'Cache-Control': 'private, max-age=600',
+    'X-Accel-Buffering': 'no',
     'Referrer-Policy': 'no-referrer',
     'X-Content-Type-Options': 'nosniff',
     ...corsHeaders(config, request),

@@ -54,7 +54,7 @@ function renderVideoTrack(track, videoUrl) {
   const remote = videoUrl && key ? videoUrl(key) : '';
   return `<div class="md-run-video-track"><div class="md-run-video-head"><strong>${escapeHtml(name)}</strong>${note ? `<small>${escapeHtml(note)}</small>` : ''}</div>
     <div class="md-run-video-actions"><button type="button" data-run-video-fullscreen>⛶ 全屏放映</button><label>${remote ? '替换本机视频（可选）' : '选择本机视频'} <input type="file" accept="video/*,.mp4,.mov,.m4v,.webm" data-run-video="${escapeHtml(name)}"></label></div>
-    <video controls playsinline preload="none"${remote ? ` data-run-video-src="${escapeHtml(remote)}"` : ' hidden'}></video><small role="status">${remote ? '官网片源可直接播放；也可换本机视频' : '本机视频不入库、不上传，选一次自动记住'}</small></div>`;
+    <video controls playsinline preload="${remote ? 'metadata' : 'none'}"${remote ? ` data-run-video-src="${escapeHtml(remote)}"` : ' hidden'}></video><small role="status">${remote ? '官网片源可直接播放；也可换本机视频' : '本机视频不入库、不上传，选一次自动记住'}</small></div>`;
 }
 
 const isBgm = (track) => track.startsWith('BGM · ');
@@ -518,15 +518,16 @@ function mountRunbookVideo(inputs) {
         return;
       }
       for (const video of players.values()) if (video !== player) video.pause();
+      status.textContent = '缓冲中，稍等…';
+      const playback = player.play();
       const request = player.requestFullscreen || player.webkitRequestFullscreen;
       if (!request) {
         status.textContent = '浏览器不支持一键全屏，请点播放器右下角的全屏按钮。';
-        await player.play().catch(() => {});
+        await playback.catch(() => {});
         return;
       }
       try {
-        await request.call(player);
-        await player.play();
+        await Promise.all([playback, request.call(player)]);
         status.textContent = '';
       } catch (error) {
         status.textContent = error.name === 'NotAllowedError'
@@ -554,6 +555,10 @@ function mountRunbookVideo(inputs) {
       status.textContent = '';
       for (const video of players.values()) if (video !== player) video.pause();
     });
+    player.addEventListener('waiting', () => {
+      if (player.src) status.textContent = '缓冲中，稍等…';
+    });
+    player.addEventListener('playing', () => { status.textContent = ''; });
     player.addEventListener('error', () => {
       status.textContent = '无法播放这个视频，请换用 MP4（H.264）文件。';
     });

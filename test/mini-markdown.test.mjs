@@ -368,6 +368,7 @@ test('现场带本第 10 字段优先官网片源，保留全屏与本机兜底'
   assert.equal((html.match(/data-run-video="/g) ?? []).length, 2);
   assert.equal((html.match(/data-run-video-src=/g) ?? []).length, 1, '只有带片源 key 的视频挂官网 URL');
   assert.match(html, /data-run-video-src="\/api\/juben\/doc\/c\/d\/video\/v1\.mp4\?ticket=T"/);
+  assert.match(html, /<video controls playsinline preload="metadata" data-run-video-src=/);
   assert.match(html, /视频 1《订婚宴》/);
   assert.match(html, /约 0:47/);
   assert.match(html, /官网片源可直接播放/);

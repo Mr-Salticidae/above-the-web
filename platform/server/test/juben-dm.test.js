@@ -625,6 +625,8 @@ test("开本视频走 DM 门禁与 ticket，按 Range 流式返回私有目录�
   assert.equal(range.headers.get("content-range"), `bytes 0-3/${bytes.length}`);
   assert.equal(range.headers.get("content-type"), "video/mp4");
   assert.equal(range.headers.get("accept-ranges"), "bytes");
+  assert.equal(range.headers.get("cache-control"), "private, max-age=600");
+  assert.equal(range.headers.get("x-accel-buffering"), "no", "绕开 nginx 响应缓冲，避免长视频首帧与拖进度卡顿");
   assert.equal(Buffer.from(await range.arrayBuffer()).toString(), "0123");
 
   const full = await fetch(nativeUrl, { headers: { Authorization: `Bearer ${colleagueToken}` } });
