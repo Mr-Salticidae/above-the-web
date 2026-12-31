@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-31",
+  "headline": "阿里 Qwen-Image-3.5 与字节 SeedWorld 发布，创作工具迎来新选项",
+  "items": [
+    {
+      "title": "阿里发布 Qwen-Image-3.5 图像生成与编辑模型",
+      "summary": "阿里巴巴 ATH 发布 Qwen-Image-3.5，支持在数百次编辑中保持图像细节，可同时组合最多 10 张参考图，并直接输出透明背景文件。对需要频繁迭代和素材合成的图像创作者而言，这是一个值得跟进的新工具。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits",
+      "featured": true
+    },
+    {
+      "title": "字节推出 SeedWorld 可编程世界模型",
+      "summary": "ByteDance 发布 SeedWorld，可生成包含物理规律、长期记忆和声音的交互式 4D 世界，用户通过鼠标、键盘或语音控制镜头与事件。早期实验中，在该模型内训练还提升了真实机器人的任务完成率。目前 1.0 Preview 仅限受邀企业合作伙伴使用。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds",
+      "featured": true
+    },
+    {
+      "title": "Google 下线 Pixel Camera Coach AI 功能",
+      "summary": "去年随 Pixel 10 推出的 AI 拍照辅助功能 Camera Coach 将于 1 月 31 日从 Pixel 10 和 Pixel 11 设备中移除。这是 Google 近期又一次下架发布时重点宣传的端侧 AI 功能。依赖手机 AI 辅助拍摄的创作者需留意这一变化。",
+      "category": "工具",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+      "featured": false
+    },
+    {
+      "title": "Anthropic 调整 Claude Opus 5.6 企业数据留存策略",
+      "summary": "Anthropic 将 Claude Opus 5.6 的提示词与响应默认保留 30 天，即使签署了零数据留存（ZDR）协议的企业客户也不例外。官方称此举用于防范定向越狱、国家级间谍活动和数据勒索。依赖 ZDR 处理敏感创作素材的团队需重新评估合规风险。",
+      "category": "行业",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6",
+      "featured": false
+    },
+    {
+      "title": "SpaceX 被曝用 Claude 回答训练 Grok 超一年",
+      "summary": "据《纽约时报》报道，SpaceX 秘密使用 Anthropic 模型训练 Grok 超过一年，被切断访问后工程师改用个人账号和第三方渠道继续获取数据，最终在 Anthropic 投诉后停止相关项目。此事再次引发业界对大模型训练数据来源合规性的关注。",
+      "category": "行业",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers",
+      "featured": false
+    },
+    {
+      "title": "如何关闭 Google Docs 中的 Gemini AI 弹窗",
+      "summary": "TechCrunch 提供了一份操作指引，帮助用户关闭 Google Docs 中频繁出现的「write with Gemini」提示弹窗。对于习惯无干扰写作环境的文字创作者，可按此步骤清理界面。",
+      "category": "工具",
+      "source": "TechCrunch",
+      "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs",
+      "featured": false
+    }
+  ]
+}
