@@ -1148,6 +1148,7 @@ const shelfGroups = [...caseGroups, fallbackGroup]
   :global(.md-trace-entry > button),
   :global(.md-runbook-entry-actions > button) { min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--accent); border-radius: 7px; background: var(--paper-2); color: var(--ink); font: inherit; cursor: pointer; }
   :global(.md-runbook-entry-actions) { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+  :global(.md-runbook-entry[data-run-opened] .md-runbook-entry-actions) { display: none; }
   :global(.md-runbook-entry-actions > .md-run-open-cheat) { border-color: #7750bd; background: color-mix(in srgb, #7750bd 10%, var(--paper-2)); color: #5b36a3; font-weight: 650; }
   :global(.md-trace-workspace) {
     position: fixed; inset: 0; width: min(96vw, 90rem); height: 94dvh;

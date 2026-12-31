@@ -1699,11 +1699,16 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
   const open = (openCheat = false) => {
     if (!dialog.open) {
       dialog.showModal();
+      entry.dataset.runOpened = '';
       paint();
       interval = setInterval(() => {
         if (!dialog.isConnected) { clearInterval(interval); return; }
         paint();
       }, 250);
+    } else {
+      // 弹窗已开时入口按钮会被模态框挡住；万一仍收到点击，给个可见反馈而不是静默无反应
+      if (bodyEl) bodyEl.scrollTop = 0;
+      dialog.focus?.();
     }
     if (openCheat && cheatConfig) setCheatOpen(true);
   };
@@ -1746,7 +1751,11 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
     paintAllClueBoards();
     goTo(0);
   });
-  dialog.addEventListener('close', () => { clearInterval(interval); opener.focus({ preventScroll: true }); });
+  dialog.addEventListener('close', () => {
+    delete entry.dataset.runOpened;
+    clearInterval(interval);
+    opener.focus({ preventScroll: true });
+  });
   prev.addEventListener('click', () => goTo(index - 1));
   next.addEventListener('click', () => goTo(index + 1));
   select.addEventListener('change', () => goTo(Number(select.value)));
