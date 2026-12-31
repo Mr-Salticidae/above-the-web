@@ -118,7 +118,7 @@ function renderCheatPanel(sheet) {
       </div>
     </header>
     <div class="md-run-cheat-search">
-      <input type="search" data-cheat-search placeholder="搜真相、持卡人、卡名、误区词（如 回水弯、隐形眼镜、埋卡）…" aria-label="搜索开本小抄" />
+      <input type="search" data-cheat-search placeholder="${escapeHtml(sheet.searchPlaceholder || '搜真相、持卡人、卡名、误区词（如 回水弯、隐形眼镜、埋卡）…')}" aria-label="搜索开本小抄" />
       <button type="button" data-cheat-clear-search hidden aria-label="清空搜索">清空</button>
     </div>
     <div class="md-run-cheat-tabs" role="tablist" aria-label="小抄分组" data-cheat-tabs></div>
@@ -149,7 +149,7 @@ function renderClueBoard(board, stepIndex) {
       </div>
     </header>
     ${totalItems >= 10 ? `<div class="md-run-clue-search">
-      <input type="search" data-clue-search placeholder="搜卡名、编号、地点或转告人（跨角色速查）…" aria-label="搜索本轮线索卡" />
+      <input type="search" data-clue-search placeholder="${escapeHtml(board.searchPlaceholder || '搜卡名、编号、地点或转告人（跨角色速查）…')}" aria-label="搜索本轮线索卡" />
       <button type="button" data-clue-clear-search hidden aria-label="清空搜索">清空</button>
     </div>` : ''}
     ${board.groups.length > 1 ? '<div class="md-run-clue-tabs" role="tablist" aria-label="按角色或批次切换" data-clue-tabs></div>' : ''}
@@ -1196,7 +1196,7 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
     if (rolesHost) {
       if (roles.length) {
         rolesHost.hidden = false;
-        rolesHost.innerHTML = `<span class="md-run-cheat-roles-label">按持卡角色：</span>
+        rolesHost.innerHTML = `<span class="md-run-cheat-roles-label">${escapeHtml(cheatConfig.rolesLabel || '按持卡角色：')}</span>
           <button type="button" class="md-run-cheat-role${!cheatState.role ? ' is-active' : ''}" data-cheat-role="">全部</button>
           ${roles.map((r) => `<button type="button" class="md-run-cheat-role${cheatState.role === r ? ' is-active' : ''}" data-cheat-role="${escapeHtml(r)}">${escapeHtml(r)}</button>`).join('')}`;
       } else {
@@ -1251,7 +1251,7 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
             </div>` : ''}
             ${stepList.length ? `<div class="md-run-cheat-steps">
               <div class="md-run-cheat-steps-head">
-                <strong>${isQa ? '🛡 推土机防杠 / 标准口径' : `🪜 递进引导（当前第 ${revealed} / ${stepList.length} 级 · 防剧透）`}</strong>
+                <strong>${isQa ? escapeHtml(cheatConfig.qaHeadLabel || '🛡 推土机防杠 / 标准口径') : `🪜 递进引导（当前第 ${revealed} / ${stepList.length} 级 · 防剧透）`}</strong>
                 ${!isQa && revealed > 1 ? `<button type="button" data-cheat-reset-hint="${escapeHtml(item.id)}">收回到第 1 级</button>` : ''}
               </div>
               <ol>${stepList.slice(0, revealed).map((text, idx) => `<li class="is-level-${Math.min(4, idx + 1)}"><em>${isQa ? `要点 ${idx + 1}` : `第 ${idx + 1} 级`}</em><div>${highlightRunbookText(text)}</div></li>`).join('')}</ol>
@@ -1260,9 +1260,9 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
                 ${item.answer ? `<button type="button" class="md-run-cheat-ans-btn${showAnswer ? ' is-open' : ''}" data-cheat-answer="${escapeHtml(item.id)}">${showAnswer ? '🙈 隐藏底牌' : '👁 查看完整底牌'}</button>` : ''}
               </div>` : ''}
             </div>` : ''}
-            ${item.answer && (showAnswer || isQa) ? `<div class="md-run-cheat-answer"><strong>🎯 ${isQa ? '一句话收口' : '真相底牌（仅 DM 核对）'}</strong><p>${highlightRunbookText(item.answer)}</p></div>` : ''}
+            ${item.answer && (showAnswer || isQa) ? `<div class="md-run-cheat-answer"><strong>🎯 ${isQa ? escapeHtml(cheatConfig.qaAnswerLabel || '一句话收口') : '真相底牌（仅 DM 核对）'}</strong><p>${highlightRunbookText(item.answer)}</p></div>` : ''}
             ${traps.length ? `<div class="md-run-cheat-traps">
-              <strong>⚠️ 红鲱鱼 / 误区防堵</strong>
+              <strong>⚠️ ${escapeHtml(cheatConfig.trapsLabel || '红鲱鱼 / 误区防堵')}</strong>
               <ul>${traps.map((t) => `<li>${highlightRunbookText(t)}</li>`).join('')}</ul>
             </div>` : ''}
           </div>` : '';
