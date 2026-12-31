@@ -65,7 +65,8 @@ function splitRunbookAudio(markdown, assets) {
   const text = markdown.replace(/(^```dm-runbook[ \t]*\n)([\s\S]*?)(^```[ \t]*$)/gm, (_, start, rows, end) => {
     const updated = rows.split('\n').map((row) => {
       const fields = row.split('|');
-      if (fields.length !== 9) return row;
+      // 第 10 字段是可选的本机视频放映位，不参与音频解析；音频仍固定读第 9 字段。
+      if (fields.length < 9) return row;
       fields[8] = fields[8].split('；').map((track) => {
         const parts = track.split('~');
         const encoded = parts[1];

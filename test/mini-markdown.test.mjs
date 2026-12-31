@@ -355,3 +355,15 @@ test('逐笔白板工作区标题通用，不写死《虚拟游戏》', async ()
   assert.match(html, /打开逐笔白板 · 1 步/);
   assert.ok(!html.includes('《虚拟游戏》'), '第三卷不能顶着第一卷的书名');
 });
+
+// 第 10 字段是本机视频放映位：支持一键全屏，不入库、不上传
+test('现场带本第 10 字段渲染本机视频放映轨与全屏按钮', () => {
+  const row = ['播视频 1', '5', '订婚宴', '全屏放映', '视频 1', '播完', '', '', '', '视频 1《订婚宴》~约 4:41；视频 2~约 0:47'].join('|');
+  const html = renderMarkdown(['```dm-runbook', row, '```'].join('\n'), { whiteboardImages: true });
+  assert.match(html, /现场视频 · 全屏放映/);
+  assert.equal((html.match(/data-run-video-fullscreen/g) ?? []).length, 2);
+  assert.equal((html.match(/data-run-video="/g) ?? []).length, 2);
+  assert.match(html, /视频 1《订婚宴》/);
+  assert.match(html, /约 0:47/);
+  assert.match(html, /本机视频不入库、不上传/);
+});

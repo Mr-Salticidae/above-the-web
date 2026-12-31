@@ -49,6 +49,13 @@ function renderAudioTrack(track) {
   return `<div class="md-run-audio-track"><strong>${escapeHtml(name)}</strong>${official}${load}${loop}<label>${included || remote ? '替换本机音源' : '选择音频'} <input type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" data-run-audio="${escapeHtml(name)}"></label><audio controls preload="none"${included ? ` src="data:audio/mpeg;base64,${encoded}"` : ' hidden'}></audio><small role="status"></small></div>`;
 }
 
+function renderVideoTrack(track) {
+  const [name, note] = track.split('~');
+  return `<div class="md-run-video-track"><div class="md-run-video-head"><strong>${escapeHtml(name)}</strong>${note ? `<small>${escapeHtml(note)}</small>` : ''}</div>
+    <div class="md-run-video-actions"><button type="button" data-run-video-fullscreen>⛶ 全屏放映</button><label>选择本机视频 <input type="file" accept="video/*,.mp4,.mov,.m4v,.webm" data-run-video="${escapeHtml(name)}"></label></div>
+    <video controls playsinline preload="none" hidden></video><small role="status">本机视频不入库、不上传，选一次自动记住</small></div>`;
+}
+
 const isBgm = (track) => track.startsWith('BGM · ');
 
 const runChoices = {
@@ -272,7 +279,7 @@ function renderRunDecision(decision) {
 
 export function renderRunbook(rows, { id = 'virtual-game', title = '虚拟游戏' } = {}) {
   const steps = rows.map((row) => row.split('|'));
-  if (!steps.length || steps.some((fields) => fields.length < 6 || fields.length > 9 || fields.slice(0, 6).some((value) => !value)
+  if (!steps.length || steps.some((fields) => fields.length < 6 || fields.length > 10 || fields.slice(0, 6).some((value) => !value)
     || !/^\d{1,2}$/.test(fields[1]))) return '<p>现场流程暂时无法显示。</p>';
   const bgm = [...new Set(steps.flatMap((step) => (step[8] || '').split('；').filter(isBgm)))];
   const cheatSheet = findRunCheatSheet(steps);
@@ -287,7 +294,7 @@ export function renderRunbook(rows, { id = 'virtual-game', title = '虚拟游戏
       </div>
       ${bgm.length ? `<details class="md-run-bgm"><summary>背景音乐 · 独立播放</summary><div class="md-run-bgm-tracks">${bgm.map(renderAudioTrack).join('')}</div></details>` : ''}
       <div class="md-run-body">
-        ${steps.map(([title, minutes, say, actions, supplies, check, scene, reference, audio], index) => `<section data-run-step data-minutes="${minutes}"${reference ? ` data-run-reference="${escapeHtml(reference)}"` : ''}${index ? ' hidden' : ''}>
+        ${steps.map(([title, minutes, say, actions, supplies, check, scene, reference, audio, video], index) => `<section data-run-step data-minutes="${minutes}"${reference ? ` data-run-reference="${escapeHtml(reference)}"` : ''}${index ? ' hidden' : ''}>
           <h4>${escapeHtml(title)}</h4>
           ${Number(minutes) ? `<div class="md-run-timer"><output>${minutes}:00</output><span role="status"></span>
             <button type="button" data-run-clock="toggle">开始</button><button type="button" data-run-clock="add">＋5 分钟</button><button type="button" data-run-clock="reset">重置</button></div>` : ''}
@@ -301,6 +308,7 @@ export function renderRunbook(rows, { id = 'virtual-game', title = '虚拟游戏
           ${scene ? renderScene(scene, runDecision(reference)?.scenes) : ''}
           <dl class="md-run-actions"><div><dt>DM 操作</dt><dd><ol>${actions.split('；').map((item) => `<li>${highlightRunbookText(item)}</li>`).join('')}</ol></dd></div></dl>
           <div class="md-run-resources">
+            ${video ? `<div class="md-run-reference md-run-video"><div class="md-run-video-title">📺 现场视频 · 全屏放映</div>${video.split('；').map(renderVideoTrack).join('')}</div>` : ''}
             <details class="md-run-reference md-run-material"><summary>物料与判定 <small>仅 DM 查看</small></summary><ul>${supplies.split('↵').map((item) => `<li>${highlightRunbookText(item)}</li>`).join('')}</ul></details>
             ${audio && !audio.split('；').every(isBgm) ? `<details class="md-run-reference md-run-audio"><summary>现场音频</summary>${audio.split('；').filter((track) => !isBgm(track)).map(renderAudioTrack).join('')}</details>` : ''}
           </div>
@@ -449,12 +457,111 @@ function mountRunbookAudio(inputs, fetchAudio, audioUrl) {
   }
 }
 
+function mountRunbookVideo(inputs) {
+  const players = new Map(inputs.map((input) => [input, input.closest('.md-run-video-track').querySelector('video')]));
+  const database = new Promise((resolve, reject) => {
+    const request = globalThis.indexedDB.open('atw-juben-runbook-video', 1);
+    request.onupgradeneeded = () => request.result.createObjectStore('videos');
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error('Video storage is blocked'));
+  });
+  const read = async (name) => {
+    const db = await database;
+    return new Promise((resolve, reject) => {
+      const request = db.transaction('videos').objectStore('videos').get(name);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  };
+  const save = async (name, file) => {
+    const db = await database;
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction('videos', 'readwrite');
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error);
+      tx.objectStore('videos').put(file, name);
+    });
+  };
+  const urls = new Map();
+  const observer = new MutationObserver(() => {
+    if (inputs[0].isConnected) return;
+    for (const player of players.values()) {
+      player.pause();
+      if (urls.has(player)) URL.revokeObjectURL(urls.get(player));
+    }
+    database.then((db) => db.close(), () => {});
+    observer.disconnect();
+  });
+  observer.observe(inputs[0].ownerDocument.body, { childList: true, subtree: true });
+  for (const [input, player] of players) {
+    const name = input.dataset.runVideo;
+    const track = input.closest('.md-run-video-track');
+    const status = track.querySelector('[role="status"]');
+    const fullscreen = track.querySelector('[data-run-video-fullscreen]');
+    function show(file, message) {
+      if (!input.isConnected) return;
+      player.pause();
+      if (urls.has(player)) URL.revokeObjectURL(urls.get(player));
+      const url = URL.createObjectURL(file);
+      urls.set(player, url);
+      player.src = url;
+      player.hidden = false;
+      status.textContent = message || `${file.name} · 已就绪，点「全屏放映」投屏`;
+    }
+    fullscreen.addEventListener('click', async () => {
+      if (!player.src) {
+        status.textContent = '请先选择本机视频文件，选好后再点「全屏放映」。';
+        input.click();
+        return;
+      }
+      for (const video of players.values()) if (video !== player) video.pause();
+      const request = player.requestFullscreen || player.webkitRequestFullscreen;
+      if (!request) {
+        status.textContent = '浏览器不支持一键全屏，请点播放器右下角的全屏按钮。';
+        await player.play().catch(() => {});
+        return;
+      }
+      try {
+        await request.call(player);
+        await player.play();
+        status.textContent = '';
+      } catch (error) {
+        status.textContent = error.name === 'NotAllowedError'
+          ? '全屏或播放被浏览器拦下，再点一次「全屏放映」。'
+          : '全屏放映失败，请点播放器右下角的全屏按钮。';
+      }
+    });
+    read(name).then((file) => {
+      if (file && !player.src) show(file, '已载入本机缓存，点「全屏放映」直接投屏');
+    }, () => {});
+    input.addEventListener('change', async () => {
+      const file = input.files[0];
+      if (!file) return;
+      show(file);
+      try { await save(name, file); } catch {
+        status.textContent = `${file.name}（本次可播，刷新后需重新选择）`;
+      }
+    });
+    player.addEventListener('play', () => {
+      status.textContent = '';
+      for (const video of players.values()) if (video !== player) video.pause();
+    });
+    player.addEventListener('error', () => {
+      status.textContent = '无法播放这个视频，请换用 MP4（H.264）文件。';
+    });
+  }
+}
+
 export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
   const entry = host.querySelector('.md-runbook-entry');
   if (!entry) return;
   const dialog = entry.querySelector('dialog');
   const audioInputs = [...dialog.querySelectorAll('[data-run-audio]')];
   if (audioInputs.length) mountRunbookAudio(audioInputs, fetchAudio, audioUrl);
+  const videoInputs = [...dialog.querySelectorAll('[data-run-video]')];
+  if (videoInputs.length) mountRunbookVideo(videoInputs);
   const steps = [...dialog.querySelectorAll('[data-run-step]')];
   const select = dialog.querySelector('[data-run-select]');
   const progress = dialog.querySelector('progress');
@@ -1324,6 +1431,7 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
     if (positionBar) positionBar.hidden = cheatOpen;
     cheatPanel.hidden = !cheatOpen;
     steps.forEach((step, i) => { step.hidden = cheatOpen || i !== index; });
+    for (const video of dialog.querySelectorAll('video')) if (video.closest('[data-run-step]')?.hidden) video.pause();
     prev.hidden = cheatOpen;
     next.hidden = cheatOpen;
     count.hidden = cheatOpen;
@@ -1570,6 +1678,7 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
       previous.announced = previous.left === 0;
     }
     steps.forEach((step, i) => { step.hidden = cheatOpen || i !== target; });
+    for (const video of dialog.querySelectorAll('video')) if (video.closest('[data-run-step]')?.hidden) video.pause();
     index = target;
     select.value = String(index);
     progress.value = index + 1;
@@ -1611,7 +1720,7 @@ export function mountRunbook(host, autoOpen = false, fetchAudio, audioUrl) {
   dialog.querySelector('[data-run-new]').addEventListener('click', () => {
     if (!window.confirm('新开一场会重置本场步骤、计时、发卡记录、小抄进度和已选选项。继续吗？')) return;
     for (const name of Object.keys(choices)) choices[name] = '';
-    for (const player of dialog.querySelectorAll('audio')) {
+    for (const player of dialog.querySelectorAll('audio, video')) {
       player.pause();
       if (player.readyState) player.currentTime = 0;
     }

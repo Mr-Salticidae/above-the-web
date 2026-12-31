@@ -1515,6 +1515,17 @@ const shelfGroups = [...caseGroups, fallbackGroup]
   :global(.md-run-audio-track input), :global(.md-run-audio-track audio) { display: block; width: 100%; margin-top: .25rem; }
   :global(.md-run-audio-track audio[hidden]) { display: none; }
   :global(.md-run-audio-track [data-run-audio-loop][aria-pressed="true"]) { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  :global(.md-run-video) { padding: .65rem .75rem; border-color: var(--accent); }
+  :global(.md-run-video-title) { margin-bottom: .4rem; font-size: .9rem; font-weight: 700; color: var(--accent); }
+  :global(.md-run-video-track) { display: grid; gap: .4rem; padding: .65rem 0; border-top: 1px solid var(--line); }
+  :global(.md-run-video-head) { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem; }
+  :global(.md-run-video-head small) { color: var(--ink-soft); }
+  :global(.md-run-video-actions) { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+  :global(.md-run-video-actions button) { min-height: 38px; padding: .35rem .8rem; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent); color: #fff; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; }
+  :global(.md-run-video-actions label) { font-size: .82rem; }
+  :global(.md-run-video-track input), :global(.md-run-video-track video) { display: block; width: 100%; margin-top: .25rem; }
+  :global(.md-run-video-track video[hidden]) { display: none; }
+  :global(.md-run-video-track video:fullscreen), :global(.md-run-video-track video:-webkit-full-screen) { width: 100vw; height: 100vh; max-width: none; max-height: none; background: #000; object-fit: contain; border: 0; border-radius: 0; }
   :global(.juben-vault-doc-body .md-run-scene > ol) { display: grid; gap: .55rem; margin: .25rem 0 .6rem; padding: 0; list-style: none; }
   :global(.md-run-scene li) { margin: 0; padding: .45rem .65rem; border-radius: 6px; }
   :global(.md-run-scene li > strong) { display: block; margin-bottom: .2rem; font-size: .78rem; }
