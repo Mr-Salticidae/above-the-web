@@ -581,7 +581,7 @@ export const jubenCases = [
     workspaces: { run: '00_开本速查卡', review: '10_过本单', board: '00_DM主持学习手册' },
     title: '离婚吧！赶紧的',
     english: 'HURRY UP AND DIVORCE',
-    status: '过本单定稿 · 待开本（现场带本按欢乐本重排）',
+    status: '过本单定稿 · 待开本',
     statusKey: 'ready',
     players: '6–8 人（可反串）+ 1–2 位主持',
     duration: '4–5 小时',
