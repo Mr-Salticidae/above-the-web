@@ -374,3 +374,15 @@ test('现场带本第 10 字段优先官网片源，保留全屏与本机兜底'
   assert.match(html, /官网片源可直接播放/);
   assert.match(html, /本机视频不入库、不上传/);
 });
+
+// 第 11 字段是仅 DM 查看的承前启后串场参考，不混进对玩家说的话
+test('现场带本第 11 字段渲染承前启后串场参考', () => {
+  const row = ['播视频 1', '5', '订婚宴口播', '全屏放映', '视频 1', '播完', '', '', '', '', '承前：上一步收完账。↵启后：播完点主吵位破冰。'].join('|');
+  const html = renderMarkdown(['```dm-runbook', row, '```'].join('\n'), { whiteboardImages: true });
+  assert.match(html, /承前启后 · 串场参考/);
+  assert.match(html, /仅 DM 查看/);
+  assert.match(html, /<p>承前：上一步收完账。<\/p>/);
+  assert.match(html, /<p>启后：播完点主吵位破冰。<\/p>/);
+  assert.match(html, /<dd>订婚宴口播<\/dd>/);
+  assert.ok(!html.includes('现场流程暂时无法显示'));
+});

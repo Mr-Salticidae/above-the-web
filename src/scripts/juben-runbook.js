@@ -280,7 +280,7 @@ function renderRunDecision(decision) {
 
 export function renderRunbook(rows, { id = 'virtual-game', title = '虚拟游戏', videoUrl } = {}) {
   const steps = rows.map((row) => row.split('|'));
-  if (!steps.length || steps.some((fields) => fields.length < 6 || fields.length > 10 || fields.slice(0, 6).some((value) => !value)
+  if (!steps.length || steps.some((fields) => fields.length < 6 || fields.length > 11 || fields.slice(0, 6).some((value) => !value)
     || !/^\d{1,2}$/.test(fields[1]))) return '<p>现场流程暂时无法显示。</p>';
   const bgm = [...new Set(steps.flatMap((step) => (step[8] || '').split('；').filter(isBgm)))];
   const cheatSheet = findRunCheatSheet(steps);
@@ -295,11 +295,12 @@ export function renderRunbook(rows, { id = 'virtual-game', title = '虚拟游戏
       </div>
       ${bgm.length ? `<details class="md-run-bgm"><summary>背景音乐 · 独立播放</summary><div class="md-run-bgm-tracks">${bgm.map(renderAudioTrack).join('')}</div></details>` : ''}
       <div class="md-run-body">
-        ${steps.map(([title, minutes, say, actions, supplies, check, scene, reference, audio, video], index) => `<section data-run-step data-minutes="${minutes}"${reference ? ` data-run-reference="${escapeHtml(reference)}"` : ''}${index ? ' hidden' : ''}>
+        ${steps.map(([title, minutes, say, actions, supplies, check, scene, reference, audio, video, bridge], index) => `<section data-run-step data-minutes="${minutes}"${reference ? ` data-run-reference="${escapeHtml(reference)}"` : ''}${index ? ' hidden' : ''}>
           <h4>${escapeHtml(title)}</h4>
           ${Number(minutes) ? `<div class="md-run-timer"><output>${minutes}:00</output><span role="status"></span>
             <button type="button" data-run-clock="toggle">开始</button><button type="button" data-run-clock="add">＋5 分钟</button><button type="button" data-run-clock="reset">重置</button></div>` : ''}
           <dl><div class="md-run-say"><dt>对玩家说</dt><dd>${highlightRunbookText(say)}</dd></div></dl>
+          ${bridge ? `<details class="md-run-reference md-run-bridge"><summary>🎙 承前启后 · 串场参考 <small>仅 DM 查看</small></summary><div>${bridge.split('↵').map((line) => `<p>${highlightRunbookText(line)}</p>`).join('')}</div></details>` : ''}
           ${renderRunDecision(runDecision(reference))}
           ${renderStepCheatLinks(runCheatIds(reference), index, cheatSheet)}
           ${renderClueBoard(runClueBoard(reference), index)}
