@@ -1,0 +1,54 @@
+{
+  "date": "2027-01-01",
+  "headline": "AI 检测器改一个词就失效，Instagram AI 摘要惹恼艺术家",
+  "items": [
+    {
+      "title": "Creative Bloq：2026 年 AI 抄袭成为艺术设计真问题",
+      "summary": "Creative Bloq 发文回顾，指出 2026 年 AI 生成内容对原创艺术和设计的抄袭已从争议演变为实际问题，作家 Stephanie Garber 是最新受害者。对依赖视觉风格与文本独创性的 AIGC 创作者而言，版权边界模糊正在抬高创作风险。",
+      "category": "行业",
+      "source": "Creative Bloq",
+      "url": "https://www.creativebloq.com/news/2026-was-the-year-ai-plagiarism-became-a-real-problem-in-art-and-design",
+      "featured": true
+    },
+    {
+      "title": "Instagram 用 AI 生成艺术评论引发创作者不满",
+      "summary": "Meta 在 Instagram 中上线了 AI 摘要功能，该功能会自动对用户发布的艺术作品生成评论，且无法关闭。不少艺术家对此表示反感，认为平台未经请求便介入创作表达。这再次提醒图像创作者注意社交平台 AI 功能对作品展示语境的干扰。",
+      "category": "工具",
+      "source": "Creative Bloq",
+      "url": "https://www.creativebloq.com/news/somehow-instagrams-found-yet-another-way-to-upset-artists",
+      "featured": true
+    },
+    {
+      "title": "AI 检测器 Pangram 改一个词就从判 AI 变判人类",
+      "summary": "The Decoder 报道，将帖子中的「Claude」替换为「Chrome」后，AI 检测工具 Pangram 的判定结果从 100% AI 生成变为 100% 人类撰写。其 CEO 承认改进仍在进行中，但该工具对自家团队而言仍是黑盒。这对需要自证原创性的文字与图像创作者来说，意味着现有检测工具的参考价值依然有限。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/changing-one-word-flips-ai-detector-pangrams-verdict-from-100-percent-ai-to-fully-human",
+      "featured": false
+    },
+    {
+      "title": "Creative Bloq 回顾数字艺术家的 2026 年",
+      "summary": "文章梳理了过去一年数字创意领域的变化，包括 AI 生成的创意简报、初级岗位减少以及更多艺术家转向 3D 领域。对 AIGC 创作者而言，这些趋势既是工作流重塑的信号，也提示了技能迁移的方向。",
+      "category": "行业",
+      "source": "Creative Bloq",
+      "url": "https://www.creativebloq.com/news/a-year-in-review-2026-was-a-strange-year-to-be-a-digital-artist-and-ai-wasnt-the-only-reason",
+      "featured": false
+    },
+    {
+      "title": "专家质疑 Claude 生成的生物学假设过于牵强",
+      "summary": "The Decoder 报道，在一项 1 亿美元研究资助计划中，由 AI 生成的「Claude Conjecture」生物学假说遭到专家质疑，批评者认为其忽略了生物学与空间约束，依赖可疑类比构建推测。这一争议引发了关于生成式 AI 在科学研究中适用边界的讨论，也提示跨领域使用 AI 辅助写作时需警惕逻辑漏洞。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/claude-made-a-biology-problem-more-complicated-than-it-needed-to-be-critics-say",
+      "featured": false
+    },
+    {
+      "title": "微软向十亿用户推送用 Claude 一周开发的内置应用",
+      "summary": "InfoQ 报道，微软近期面向 Windows 11 用户推送了一款新内置应用，该产品据称由开发团队使用 Claude 以 vibe coding 方式在一周内完成。大模型辅助编程正加速进入系统级产品交付流程，关注工具链的创作者可留意此类工程实践的节奏变化。",
+      "category": "工具",
+      "source": "InfoQ",
+      "url": "https://www.infoq.cn/article/woy6ADjyrJWsIpXw2T9X",
+      "featured": false
+    }
+  ]
+}
