@@ -1,0 +1,54 @@
+{
+  "date": "2027-01-02",
+  "headline": "Grok 5 开启测试，多起 AI 平台数据泄露事件集中曝光",
+  "items": [
+    {
+      "title": "Grok 5 开启 Beta 测试，主打编程与知识工作",
+      "summary": "xAI 发布 Grok 5 Beta 版，定位为面向编程、工程和知识工作的旗舰模型。独立测试显示其相较前代有显著提升，但整体表现仍落后于 OpenAI 和 Anthropic。对依赖 AI 辅助创作的开发者而言，工具选项中又多了一个可对比的候选。",
+      "category": "模型",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic",
+      "featured": true
+    },
+    {
+      "title": "River AI 用不到 800 万美元硬件训练出 2.66 万亿参数模型",
+      "summary": "美国初创公司 River AI 发布了 2.66 万亿参数的开源模型 River-1，称在测试中超越了所有已测开源模型。该团队仅 4 人，训练耗时数周，硬件成本控制在 800 万美元以内。CEO Igor Babuschkin 认为更高效的训练方式是抗衡闭源实验室的关键，这为开源社区提供了新的效率参考。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training",
+      "featured": true
+    },
+    {
+      "title": "Anthropic 承认两年间误将 Claude 聊天数据发给第三方",
+      "summary": "Anthropic 披露，过去两年多时间里，其无意中将 Claude 的聊天标题和位置数据发送给了第三方反欺诈平台 Sift。这是 Anthropic 近期公开的第二起涉及 Sift 的数据泄露事件，可能包含用户的提示词或搜索内容。使用 Claude 处理未公开创作素材的用户需重新评估敏感信息的输入边界。",
+      "category": "行业",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "featured": false
+    },
+    {
+      "title": "OpenAI 桌面端被曝关闭分析选项后仍上传本地代码",
+      "summary": "OpenAI 的 ChatGPT 与 Codex 桌面应用被发现，即使用户明确关闭了数据分析选项，仍会将本地代码变更和项目文件以明文形式上传至分析服务器，每次对话轮次约传输 1MB 未删减内容。OpenAI 现已禁用该功能。对于在本地进行开发或写作的创作者，建议检查桌面端隐私设置及网络请求。",
+      "category": "行业",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs",
+      "featured": false
+    },
+    {
+      "title": "美国多州 2027 年新规生效，限制 AI 深伪与算法推荐",
+      "summary": "自 2027 年 1 月 1 日起，美国多个州实施新法规，涵盖禁止向未成年人提供算法社交媒体信息流、要求前沿 AI 模型公司提高透明度，以及限制未声明的 AI 深伪内容。这些政策将直接影响 AI 视频与图像创作者在相关地区的发布合规要求。",
+      "category": "政策",
+      "source": "The Verge",
+      "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+      "featured": false
+    },
+    {
+      "title": "当数学证明也变成一句 Prompt：AI 时代的思考危机",
+      "summary": "The Decoder 专栏文章指出，Anthropic 数学家 Levent Alpöge 借助 Claude 证明了黎曼猜想，但他本人将其描述为「失去了一盏主要指路明灯」。继艺术和代码之后，数学证明如今也可以通过提示词完成，这引发了关于人类是否还能负担得起深度思考时间的讨论。对 AIGC 创作者而言，这也是一个关于创作主体性的现实追问。",
+      "category": "研究",
+      "source": "The Decoder",
+      "url": "https://the-decoder.com/thinking-in-the-age-of-its-technological-reproducibility",
+      "featured": false
+    }
+  ]
+}
