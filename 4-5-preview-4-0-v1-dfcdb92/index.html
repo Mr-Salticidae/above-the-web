@@ -1,0 +1,220 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>可灵 4.5 Preview 与 4.0 行为档案与长片架构拆解 · 蛛网之上</title><meta name="description" content="本案在《余温》同一批资产上，先后完成了 4.5 Preview 55 镜实跑 与 4.0 全能参考 5 条 1080p 多镜连拍实跑，作者对两版动态成片均作出明确负评——原因不是提示词没写细，而是两个架构级的硬矛盾："><meta name="generator" content="Astro v5.18.2"><meta name="theme-color" content="#faf8f3"><link rel="icon" href="/above-the-web/favicon.svg"><link rel="canonical" href="https://tiaozhuxiansheng.com/4-5-preview-4-0-v1-dfcdb92/"><meta name="author" content="跳蛛先生"><meta property="og:site_name" content="蛛网之上"><meta property="og:locale" content="zh_CN"><meta property="og:type" content="article"><meta property="og:title" content="可灵 4.5 Preview 与 4.0 行为档案与长片架构拆解"><meta property="og:description" content="本案在《余温》同一批资产上，先后完成了 4.5 Preview 55 镜实跑 与 4.0 全能参考 5 条 1080p 多镜连拍实跑，作者对两版动态成片均作出明确负评——原因不是提示词没写细，而是两个架构级的硬矛盾："><meta property="og:url" content="https://tiaozhuxiansheng.com/4-5-preview-4-0-v1-dfcdb92/"><meta property="og:image" content="https://tiaozhuxiansheng.com/og-default.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="可灵 4.5 Preview 与 4.0 行为档案与长片架构拆解"><meta name="twitter:description" content="本案在《余温》同一批资产上，先后完成了 4.5 Preview 55 镜实跑 与 4.0 全能参考 5 条 1080p 多镜连拍实跑，作者对两版动态成片均作出明确负评——原因不是提示词没写细，而是两个架构级的硬矛盾："><meta name="twitter:image" content="https://tiaozhuxiansheng.com/og-default.png"><meta property="article:published_time" content="2026-12-21T13:16:38+08:00"><meta property="article:modified_time" content="2026-12-21T13:57:16+08:00"><meta property="article:section" content="参数行为档案"><meta property="article:tag" content="类型/档案"><link rel="alternate" type="application/rss+xml" title="蛛网之上 · 全站更新" href="/above-the-web/rss.xml"><link rel="alternate" type="application/rss+xml" title="蛛网之上 · 笔记" href="/above-the-web/notes/rss.xml"><link rel="alternate" type="application/rss+xml" title="蛛网之上 · AIGC 快讯" href="/above-the-web/news/rss.xml"><link rel="alternate" type="application/feed+json" title="蛛网之上 · 全站更新（JSON Feed）" href="/above-the-web/feed.json"><link rel="sitemap" type="application/xml" href="/above-the-web/sitemap.xml"><link rel="manifest" href="/above-the-web/manifest.webmanifest"><link rel="apple-touch-icon" href="/above-the-web/apple-touch-icon.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://tiaozhuxiansheng.com/#website","url":"https://tiaozhuxiansheng.com/","name":"蛛网之上","alternateName":"Above the Web","description":"跳蛛先生的个人站——AIGC 创作笔记、每日快讯、prompt 拆解连载，和一些做着玩的小作品。","inLanguage":"zh-CN","publisher":{"@id":"https://tiaozhuxiansheng.com/#person"}},{"@type":"Person","@id":"https://tiaozhuxiansheng.com/#person","name":"跳蛛先生","url":"https://tiaozhuxiansheng.com/about/","sameAs":["https://www.douyin.com/user/MS4wLjABAAAAfqHYYGGy0kBqVj7Gkk72EkVs8ZMhxqlGb81bdfI2qEiD92KNH4bb2ZKK-vlpJEaC","https://www.kuaishou.com/profile/3xaszm4s33jffe2","https://space.bilibili.com/6891496","https://www.xiaohongshu.com/user/profile/63f1bff3000000000f010723","https://music.163.com/#/artist?id=124358911","https://github.com/Mr-Salticidae"]},{"@type":"BlogPosting","@id":"https://tiaozhuxiansheng.com/4-5-preview-4-0-v1-dfcdb92/#article","mainEntityOfPage":"https://tiaozhuxiansheng.com/4-5-preview-4-0-v1-dfcdb92/","url":"https://tiaozhuxiansheng.com/4-5-preview-4-0-v1-dfcdb92/","headline":"可灵 4.5 Preview 与 4.0 行为档案与长片架构拆解","inLanguage":"zh-CN","author":{"@id":"https://tiaozhuxiansheng.com/#person"},"publisher":{"@id":"https://tiaozhuxiansheng.com/#person"},"isPartOf":{"@id":"https://tiaozhuxiansheng.com/#website"},"description":"本案在《余温》同一批资产上，先后完成了 4.5 Preview 55 镜实跑 与 4.0 全能参考 5 条 1080p 多镜连拍实跑，作者对两版动态成片均作出明确负评——原因不是提示词没写细，而是两个架构级的硬矛盾：","datePublished":"2026-12-21T13:16:38+08:00","dateModified":"2026-12-21T13:57:16+08:00","articleSection":"参数行为档案","keywords":"类型/档案"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"笔记","item":"https://tiaozhuxiansheng.com/notes/"},{"@type":"ListItem","position":2,"name":"参数行为档案","item":"https://tiaozhuxiansheng.com/notes/?cat=%E5%8F%82%E6%95%B0%E8%A1%8C%E4%B8%BA%E6%A1%A3%E6%A1%88"},{"@type":"ListItem","position":3,"name":"可灵 4.5 Preview 与 4.0 行为档案与长片架构拆解","item":"https://tiaozhuxiansheng.com/4-5-preview-4-0-v1-dfcdb92/"}]}]}</script><script type="speculationrules">{"prerender":[{"source":"document","where":{"and":[{"href_matches":"/above-the-web/*"},{"not":{"href_matches":["/above-the-web/account/*","/above-the-web/admin/*","/above-the-web/api/*","/above-the-web/tasks/*","/above-the-web/beat-tapper/*","/above-the-web/desk-pond/*","/above-the-web/fraud-desk/*","/above-the-web/livelink/*","/above-the-web/nennianshengchun-voice/*","/above-the-web/prompt-master/*","/above-the-web/skills/*","/above-the-web/tasks/*","/above-the-web/tk-subtitle/*","/above-the-web/yuwen-s1/*","/above-the-web/zhuyuanzhang-kline/*","/above-the-web/*.*"]}},{"not":{"selector_matches":"[target=_blank], [download], [rel~=nofollow], [data-no-prerender]"}}]},"eagerness":"moderate"}]}</script><meta name="atw-base" content="/above-the-web/"><script>
+      (() => {
+        let theme = 'light';
+        try {
+          if (localStorage.getItem('atw-theme') === 'dark') theme = 'dark';
+        } catch (_) {}
+        document.documentElement.setAttribute('data-theme', theme);
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#100f16' : '#faf8f3');
+      })();
+    </script><link rel="stylesheet" href="/above-the-web/_astro/just-sleeping-together.BC_xztOb.css"></head> <body> <a class="skip-link" href="#main" data-pagefind-ignore>跳到正文</a> <header class="site-header" data-pagefind-ignore> <div class="bar"> <a class="brand" href="/above-the-web/"> 蛛网之上 <small>Above the Web</small> </a> <nav class="site-nav" aria-label="栏目"> <a class="meta series-link" href="/above-the-web/notes/" aria-current="true">笔记</a><a class="meta series-link" href="/above-the-web/skills/">Skill</a><a class="meta series-link" href="/above-the-web/juben/">剧本</a><a class="meta series-link" href="/above-the-web/news/">AIGC 快讯</a><a class="meta series-link" href="/above-the-web/music/">音乐</a><a class="meta series-link" href="/above-the-web/prompt-master/">Prompt 大师</a><a class="meta series-link" href="/above-the-web/about/">关于</a> </nav> <div class="header-actions"> <button class="search-trigger" id="searchOpen" aria-label="搜索"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg> <span>搜索</span> <kbd>⌘K</kbd> </button> <div class="search-modal" id="searchModal" hidden> <div class="search-panel" role="dialog" aria-label="站内搜索"> <button class="search-close" id="searchClose" aria-label="关闭">✕</button> <div id="pagefind"></div> </div> </div> <script>(function(){const base = "/above-the-web/";
+
+  const openBtn = document.getElementById('searchOpen');
+  const modal = document.getElementById('searchModal');
+  const closeBtn = document.getElementById('searchClose');
+  let inited = false;
+
+  // 关键：本组件渲染在页头内，而 .site-header 带 backdrop-filter —— 这会为 position:fixed
+  // 后代创建「包含块」，把本该铺满视口的模态钉死在页头高度里（约 96px），导致搜索结果无法滚动浏览。
+  // 把模态挂到 <body> 顶层，脱离该包含块，fixed 定位才恢复相对视口。
+  if (modal && modal.parentElement !== document.body) document.body.appendChild(modal);
+
+  function loadScript(src) {
+    return new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = src; s.onload = res; s.onerror = rej;
+      document.head.appendChild(s);
+    });
+  }
+
+  async function init() {
+    if (inited) return;
+    inited = true;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = base + 'pagefind/pagefind-ui.css';
+    document.head.appendChild(link);
+    try {
+      await loadScript(base + 'pagefind/pagefind-ui.js');
+      new window.PagefindUI({
+        element: '#pagefind',
+        bundlePath: base + 'pagefind/',
+        showSubResults: true,
+        showImages: false,
+        translations: {
+          placeholder: '搜索知识库…',
+          zero_results: '没有找到与「[SEARCH_TERM]」相关的笔记',
+        },
+      });
+    } catch (e) {
+      document.getElementById('pagefind').innerHTML =
+        '<p style="color:var(--ink-soft);padding:1rem">搜索索引在站点构建后生效（本地预览不可用）。</p>';
+    }
+  }
+
+  function show() {
+    modal.hidden = false;
+    init();
+    setTimeout(() => modal.querySelector('input')?.focus(), 120);
+  }
+  function hide() { modal.hidden = true; }
+
+  openBtn?.addEventListener('click', show);
+  closeBtn?.addEventListener('click', hide);
+  modal?.addEventListener('click', (e) => { if (e.target === modal) hide(); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hide();
+    if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); show(); }
+  });
+})();</script> <div class="acct" data-account-menu data-tasks="off"> <button class="acct-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="acct-pop" data-acct-trigger> <span class="acct-trigger-face" data-acct-face></span> <svg class="acct-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg> </button> <div class="acct-pop" id="acct-pop" role="menu" hidden data-acct-pop></div> </div> <script type="module" src="/above-the-web/_astro/AccountMenu.astro_astro_type_script_index_0_lang.cpP4yf8L.js"></script> <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换昼夜主题" title="切换昼夜主题"> <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg> <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"></path></svg> </button> <a class="meta gh-link" href="https://github.com/Mr-Salticidae/knowledge-base" target="_blank" rel="noopener">GitHub ↗</a> </div> </div> </header> <main id="main" tabindex="-1">  <div class="reading-progress" aria-hidden="true"></div> <div class="note-layout has-toc"> <article class="prose note" data-pagefind-filter="type:note"> <header class="note-head" data-pagefind-ignore> <nav class="crumbs" aria-label="面包屑"> <a href="/above-the-web/notes/">笔记</a> <span aria-hidden="true">/</span>  <a href="/above-the-web/notes/?cat=%E5%8F%82%E6%95%B0%E8%A1%8C%E4%B8%BA%E6%A1%A3%E6%A1%88" data-pagefind-meta="category" data-pagefind-filter="kind:note">参数行为档案</a>  </nav> <p class="note-meta"> <span>发布于 <time datetime="2026-12-21T13:16:38+08:00">2026-12-21</time></span>  <span>约 7 分钟读完 · 2,530 字</span> </p> </header>   <details class="toc-inline" data-pagefind-ignore> <summary>本文目录 <i>8 节</i></summary> <ol> <li class="d2"><a href="#一实测规格与费率基线klingaicli-cn-0510--黑金会员">一、实测规格与费率基线（@klingai/cli-cn 0.5.10 · 黑金会员）</a></li><li class="d2"><a href="#二实测复盘为什么45-拼图参考板与40-全能参考双双不达院线标准">二、实测复盘：为什么「4.5 拼图参考板」与「4.0 全能参考」双双不达院线标准？</a></li><li class="d3"><a href="#1-可灵-40-全能参考omni_ref_video为什么动态像贴纸木偶">1. 可灵 4.0 全能参考（omni_ref_video）：为什么动态像「贴纸木偶」？</a></li><li class="d3"><a href="#2-可灵-45-preview--reference-sheet-拼图参考板为什么单镜有质感连剪全穿帮">2. 可灵 4.5 Preview + Reference Sheet 拼图参考板：为什么「单镜有质感、连剪全穿帮」？</a></li><li class="d3"><a href="#3-额外踩坑记录操作与审片层">3. 额外踩坑记录（操作与审片层）</a></li><li class="d2"><a href="#三一线长片作者与可灵官方手册的-45-preview-共识工艺">三、一线长片作者与可灵官方手册的 4.5 Preview 共识工艺</a></li><li class="d2"><a href="#四-极小闭环实验实测结果2026-12-21-证伪姿态站位泄漏">四、❌ 极小闭环实验实测结果（2026-12-21 证伪：姿态/站位泄漏）</a></li><li class="d2"><a href="#关联文档">关联文档</a></li> </ol> </details> <h1 id="可灵-45-preview-与-40-行为档案与长片架构拆解">可灵 4.5 Preview 与 4.0 行为档案与长片架构拆解</h1>
+<blockquote>
+<p>来源：《余温》电影节旗舰版 2026-12-20 至 12-21 实测（Kling CLI <code>v0.5.10</code>，4.5 Preview 55 镜实跑 + 4.0 全能参考 5 条 1080p 连拍 + <code>kling-image-v4_0</code> 多图真首帧直驱 4.5 闭环对照实验）+ 论文与官方工程手册交叉调研（<em>Kling-Omni</em> <code>arXiv:2512.16776</code>、2025–2026 DiT 一致性研究、可灵官方 <code>film-short-drama-production</code> v1.2.11）
+证据分级：§一–§四均为<strong>本案已实测验证/证伪事实</strong>。</p>
+</blockquote>
+<hr>
+<h2 id="一实测规格与费率基线klingaicli-cn-0510--黑金会员">一、实测规格与费率基线（<code>@klingai/cli-cn 0.5.10</code> · 黑金会员）</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>模型 ID</th><th>核心入口</th><th>时长 / 画幅 / 档位</th><th>实测单价</th><th>关键工程边界</th></tr></thead><tbody><tr><td><code>kling-video-v4_5_preview</code></td><td><code>image_to_video</code> / <code>text_to_video</code></td><td><code>3–45s</code>（默认 30s 须显式传 <code>--duration</code>）、原生 <code>21:9</code>、<code>480p</code> 样片 / <code>1080p</code> 正片</td><td><code>480p</code> 样片 <strong><code>2.00 灵感值/秒</code></strong>；转 <code>1080p</code> 经 <code>draft_to_final_video</code>（14 天有效 <code>workRef</code>）</td><td><strong>当前尚无原生多图全能参考</strong>（预计次年开放）；Windows 下 <code>kling.cmd</code> 会在首个 <code>\n</code> 截断多行 <code>--prompt</code>，必须直调 <code>node cli.js</code> + 单行提示词</td></tr><tr><td><code>kling-video-v4_0</code></td><td><code>omni_ref_video</code>（全能参考）</td><td><code>3–30s</code>、原生 <code>21:9</code>、<code>720p / 1080p / 4k</code>、<code>prefer_multi_shots=true</code></td><td><code>1080p</code> 全能参考 <strong><code>15.00 灵感值/秒</code></strong>（带参考视频时输入视频时长亦计费）</td><td>最多支持 10 张独立图片槽（<code>image_1..10</code>）+ 视频/音频/主体，但动态电影感与表演明显弱于 4.5</td></tr><tr><td><code>kling-image-v4_0</code></td><td><code>image_to_image</code> / <code>text_to_image</code></td><td><code>2k / 4k / 8k</code>、原生 <code>21:9</code>、最多 10 图融合</td><td><code>2k</code> 单张实扣 <strong><code>2 灵感值</code></strong></td><td>单图建筑光影改绘极稳（<code>E03a → E03b</code> 暗殿劈金像素级保结构），但从裁切原图重绘不对称道具易自行对称化，已有官方单件道具原图必须优先直用</td></tr></tbody></table>
+<hr>
+<h2 id="二实测复盘为什么45-拼图参考板与40-全能参考双双不达院线标准">二、实测复盘：为什么「4.5 拼图参考板」与「4.0 全能参考」双双不达院线标准？</h2>
+<p>本案在《余温》同一批资产上，先后完成了 <strong>4.5 Preview 55 镜实跑</strong> 与 <strong>4.0 全能参考 5 条 1080p 多镜连拍实跑</strong>，作者对两版动态成片均作出明确负评——原因不是提示词没写细，而是<strong>两个架构级的硬矛盾</strong>：</p>
+<h3 id="1-可灵-40-全能参考omni_ref_video为什么动态像贴纸木偶">1. 可灵 4.0 全能参考（<code>omni_ref_video</code>）：为什么动态像「贴纸木偶」？</h3>
+<p>对应 2025–2026 DiT 视频生成一致性研究（<em>CharaConsist</em> 等）揭示的两类结构性失效：</p>
+<ul>
+<li><strong>Attention Token Leakage（注意力 Token 泄漏）</strong>：全能参考把多张参考图的潜变量 Token 直接拼入 DiT 全局 Self-Attention ($Q, K, V$)。当输入的是<strong>棚拍灰底 / 白雾柔光正脸定妆照</strong>（如 <code>A10</code>、<code>A02</code>、<code>K02</code>）时，棚拍均匀柔光与背景 Token 会直接泄漏进暗夜哥特镜头，角色脸上像罩着一层棚拍反光板，与暗夜环境光割裂；</li>
+<li><strong>Copy-Paste Rigidity（复制粘贴僵硬效应）</strong>：视频 DiT 的 Query 特征同时耦合了「身份特征」与「运动动态」。为锁多图人脸而拉高参考注意力权重后，模型倾向于直接复制参考图的 2D 正面几何，导致人物像纸片立绘贴在背景上做僵硬转头、微表情塑料化；</li>
+<li><strong>模型代差</strong>：4.0 的基础物理与表演骨干落后 4.5 一代，单靠多镜连拍拉长到 14–18 秒并不能补回电影级自然微表演。</li>
+</ul>
+<h3 id="2-可灵-45-preview--reference-sheet-拼图参考板为什么单镜有质感连剪全穿帮">2. 可灵 4.5 Preview + Reference Sheet 拼图参考板：为什么「单镜有质感、连剪全穿帮」？</h3>
+<p>根源在可灵 4.5 底层 <strong>因果 3D VAE（Causal 3D VAE）</strong> 的编码机制（<em>Kling-Omni</em>, <code>arXiv:2512.16776</code>）：</p>
+<ul>
+<li><strong>第 0 帧 $\kappa_0$ 的特殊地位</strong>：因果 3D VAE 对首帧潜变量 $\kappa_0$ 做独立单帧像素编码，后续所有时间块（$t = 1 \dots T$）都以因果方式强依赖 $\kappa_0$ 的分布；</li>
+<li><strong>拼图板污染 $\kappa_0$</strong>：把黑底分格的 Reference Sheet 塞进 $\kappa_0$，等于强迫模型前 0.25–1.5 秒“跳切逃离拼图”，随后在没有完整空间构图锚点的情况下同时凭空解算「人物站位 + 脸部细节 + 道具形态 + 运动物理」；</li>
+<li><strong>像素压碎导致必走脸/假道具</strong>：3–4 张图挤进一张 <code>2520×1080</code> 拼图后，人物脸宽常不足 <code>100px</code>、精细道具（如单侧银枝头冠）不足 <code>40px</code>，近景特写必然漂移、道具必然被脑补成俗套样式；</li>
+<li><strong>本案实证对照</strong>：4.5 首轮 55 镜中，作者最终通过升 1080p 的 <code>S05</code> 恰恰是<strong>单张满画幅 21:9 真实剧照直入 $\kappa_0$</strong>（无拼图、无棚拍背景泄漏），<code>S12–S16</code> 则因人物偏远景/剪影而藏住了脸部像素缺口；凡需要正面看清脸和站位的拼图镜全部不达标。</li>
+</ul>
+<h3 id="3-额外踩坑记录操作与审片层">3. 额外踩坑记录（操作与审片层）</h3>
+<ul>
+<li><strong>1fps 联系表不能替代动态视频审片</strong>：静帧联系表里五官准确、构图好看，会完全掩盖动态播放时的木偶僵硬感、假物理特效与切点突兀（再度验证 <a href="/above-the-web/v1-7f8ce8a/" class="wikilink">自动化产出双重验收_机器验参数人眼验内容_v1</a> 与气质裁决不可代理）；</li>
+<li><strong>品牌词触发误拦截</strong>：提示词含相机/胶片品牌名（如 <code>Arri</code> / <code>Kodak</code>）在 4.5 人物特写中触发了 <code>SENSITIVE_RESULT</code>（版权限制误杀，系统自动退款）；去除品牌词改用通用摄影物理词后 45/45 镜零误杀；</li>
+<li><strong>开工未翻全库导致重复造轮子</strong>：未先全库检索 <code>P01_原银枝额冠_单体</code> / <code>K11_塞芙琳_抱冠正面_v2</code> / <code>A05_圣殿_去人物</code> / <code>A34_王_银发</code> / <code>A18_美人鱼渡者</code>，浪费了额外重绘与重滚。</li>
+</ul>
+<hr>
+<h2 id="三一线长片作者与可灵官方手册的-45-preview-共识工艺">三、一线长片作者与可灵官方手册的 4.5 Preview 共识工艺</h2>
+<p>综合行业实战复盘与可灵官方 <code>film-short-drama-production</code>（<code>video-model-fit.md</code>、<code>storyboard-and-references.md</code>、<code>video-motion-and-shots.md</code>），在 4.5 Preview 开放原生多图全能参考前，真正跑通长片的路线是**「二维定格解耦 + 三维纯动作驱动」**：</p>
+<ol>
+<li><strong><code>composed_entry_anchor</code>（入口首帧前置解耦，弃用拼图板）</strong>
+<ul>
+<li>先用多图生图模型把「场景 + 原稿人物 + 官方道具 + 目标光影与景别」融合成一张<strong>满画幅 <code>21:9</code> 真实电影剧照</strong>；</li>
+<li><strong>静态首帧先过导演审美关</strong>（脸型美感、站位、服装、道具、8:1 暗夜光影 100% 确定），再作为干净的 $\kappa_0$ 单张喂入可灵 4.5；</li>
+<li>提示词严格遵守官方分工：<strong>外观交给首帧像素，文本不复述外貌，只写物理动作弧、眼神停顿、景别推进与具体运镜</strong>。</li>
+</ul>
+</li>
+<li><strong><code>Start + Tail</code> 首尾帧夹逼 + <code>previous_tail_handoff</code>（末帧抽帧接力）</strong>
+<ul>
+<li>复杂状态变化（如拥抱→消散成空袖）提前派生同光影尾帧做双端夹逼；</li>
+<li>跨镜接戏从上一段成功视频抽<strong>实际末帧</strong>锚定光影与服装状态，或用修尾桥接修复长镜后段漂移；</li>
+<li>注意边界：由 <a href="/above-the-web/v1-c5fded6/" class="wikilink">派生图不进视频输入律_噪点随编辑代数累积_v1</a> 与 <a href="/above-the-web/2026-08-08-s45-s48-v1-d4f40a9/" class="wikilink">2026-08-08_后室大逃亡S45-S48_运镜与跨镜一致性返工复盘_v1</a>，H.264 有损抽帧直接回喂易发糊，且尾帧接力管不住小尺度面部重建，换近景特写时须通过无损图生图重挂原稿人脸生成新入口帧。</li>
+</ul>
+</li>
+<li><strong>10–15 秒甜蜜区间 + <code>480p</code> 样片多抽（<code>imageCount=2–3</code>）</strong>
+<ul>
+<li>4.5 虽支持至 45 秒，但强剧情写实片在 <strong>10–15 秒、2–3 个节拍</strong>最稳（>20 秒长时序漂移显著上升，&#x3C;4 秒则破碎无呼吸）；</li>
+<li>绝不盲冲 1080p：利用 <code>480p</code> 样片 <code>2 积分/秒</code> 的低成本多抽择优，看真实动态选出表演最自然的一条再 <code>draft_to_final_video</code> 转 1080p。</li>
+</ul>
+</li>
+<li><strong>工具栈边界坦诚对照</strong>
+<ul>
+<li>若多角色复杂对手戏不愿逐镜做入口关键帧，当前原生支持多图全能参考的高动态替代线为即梦 Seedance 2.5（见 <a href="/above-the-web/seedance2-5-v1-14bc5c5/" class="wikilink">Seedance2_5_行为规律_v1</a>）。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="四-极小闭环实验实测结果2026-12-21-证伪姿态站位泄漏">四、❌ 极小闭环实验实测结果（2026-12-21 证伪：姿态/站位泄漏）</h2>
+<p>针对 §三推导出的「<code>kling-image-v4_0</code> 多图直融 2K <code>21:9</code> 真首帧 → 可灵 4.5 Preview 纯首帧 <code>480p</code>（<code>12s × 2 抽</code>）」路线，在《余温》完成了两组实片验证（<code>TestA</code> 王座殿塞芙琳捧银枝冠、<code>TestB</code> 雾林无甲黑发王与亡后，总耗 <code>100 灵感值</code>），<strong>作者实片裁决：依然不达标（❌ 证伪）</strong>。</p>
+<ul>
+<li><strong>暴露的新根因——姿态/站位泄漏（Pose / Stance Leakage）</strong>：
+<ul>
+<li>即便弃用拼图板、改用 <code>kling-image-v4_0</code> 先做满画幅 <code>21:9</code> 静态首帧，只要喂进去的是<strong>带躯干、手臂与站姿的半身/全身定妆照</strong>（如 <code>K11</code> 正面端立、<code>A02</code> 侧身扶肘回眸、<code>K02</code> 竖直立姿），生图模型会把<strong>定妆照原本的站姿与体态直接抄进电影场景</strong>（把立绘原样“搬”进大殿/树林，而非按真实镜头调度重新摆位）；</li>
+<li>当这张带着“定妆站姿”的首帧进入可灵 4.5 的 $\kappa_0$ 后，视频模型受 $\kappa_0$ 强锚定，演出来的动作和空间关系依然僵硬违和（“很怪，因为会参考到角色站位”）。</li>
+</ul>
+</li>
+<li><strong>结论边界收口（当前窗口期可灵 4.5 Preview 的真实生态位）</strong>：
+<ol>
+<li><strong>强项生态位（✅ 已实片验证可用）</strong>：无人物宏大空镜（<code>S05</code> 荒原古道）、极近手部/微距物理特写（<code>ProbeD r2</code> 松手放空袖入海门）、剪影/远景大场面（<code>S12–S16</code> 巨石掌与雾林疾行）——这类镜头不依赖半身定妆照摆位，4.5 的物理与电影质感显著领先；</li>
+<li><strong>短板边界（❌ 当前不宜硬扛）</strong>：直接喂带躯干站姿的半身定妆照去做多角色文戏调度（无论 4.5 拼图、4.0 全能参考、还是 <code>kling-image-v4_0</code> 直融半身定妆照当首帧，均未能通过作者审美线）；</li>
+<li><strong>待解方向</strong>：① 身份参考严格**只裁头部（Head-Only）**隔绝躯干站姿抄袭（呼应 <a href="/above-the-web/2026-09-26-15-pv-v1-bb6060b/" class="wikilink">2026-09-26_清月_单条15秒角色PV_立项到三平台发布_复盘_v1</a> 的「身份图裁到头部」经验），或先由白模/MJ 原生定真实电影站位再局部锁脸；② 跨引擎混编——可灵 4.5 专吃史诗空镜与物理特写，人物对手戏交给多模态调度更自由的引擎（如 <a href="/above-the-web/seedance2-5-v1-14bc5c5/" class="wikilink">Seedance2_5_行为规律_v1</a>）。</li>
+</ol>
+</li>
+</ul>
+<hr>
+<h2 id="关联文档">关联文档</h2>
+<ul>
+<li>同系列前代档案：<a href="/above-the-web/kling3-0-v1-8b6096c/" class="wikilink">可灵Kling3_0_行为规律_v1</a> · <a href="/above-the-web/02-33115ae/" class="wikilink">02_参数行为档案索引</a></li>
+<li>配套项目复盘：<a href="/above-the-web/2026-12-21-4-5-4-0-v1-459b729/" class="wikilink">2026-12-21_余温_电影节短片重塑与可灵4_5_4_0三轮止损_阶段复盘_v1</a></li>
+<li>同族视频模型对照：<a href="/above-the-web/seedance2-5-v1-14bc5c5/" class="wikilink">Seedance2_5_行为规律_v1</a> · <a href="/above-the-web/magi2-v1-ca4bc1b/" class="wikilink">MAGI2_行为规律_v1</a></li>
+<li>相关方法论与铁律：<a href="/above-the-web/v1-dd98c63/" class="wikilink">锚点只给站位律_动作交给视频模型_v1</a> · <a href="/above-the-web/v1-c5fded6/" class="wikilink">派生图不进视频输入律_噪点随编辑代数累积_v1</a> · <a href="/above-the-web/v1-ad701a9/" class="wikilink">跨镜道具锁定律_资产图优于形容词_v1</a> · <a href="/above-the-web/v1-7f8ce8a/" class="wikilink">自动化产出双重验收_机器验参数人眼验内容_v1</a> · <a href="/above-the-web/2026-08-08-s45-s48-v1-d4f40a9/" class="wikilink">2026-08-08_后室大逃亡S45-S48_运镜与跨镜一致性返工复盘_v1</a></li>
+<li>实测工作区产物（库外）：<code>D:\AIGC工作站\aigc-creative-archive\71_余温_哥特告别短片\10_电影节旗舰版_20261220\</code></li>
+</ul> <div class="tags"> <span class="tag">类型/档案</span> </div> <footer class="note-foot" data-pagefind-ignore> <p> 最后修订 <time datetime="2026-12-21T13:57:16+08:00">2026-12-21</time> ·  <a href="https://github.com/Mr-Salticidae/knowledge-base/blob/main/02_%E5%8F%82%E6%95%B0%E8%A1%8C%E4%B8%BA%E6%A1%A3%E6%A1%88/%E5%8F%AF%E7%81%B54_5_Preview%E4%B8%8E4_0_%E8%A1%8C%E4%B8%BA%E6%A1%A3%E6%A1%88%E4%B8%8E%E9%95%BF%E7%89%87%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3_v1.md" target="_blank" rel="noopener">在 GitHub 查看源文件 ↗</a>
+· <a href="https://github.com/Mr-Salticidae/knowledge-base/commits/main/02_%E5%8F%82%E6%95%B0%E8%A1%8C%E4%B8%BA%E6%A1%A3%E6%A1%88/%E5%8F%AF%E7%81%B54_5_Preview%E4%B8%8E4_0_%E8%A1%8C%E4%B8%BA%E6%A1%A3%E6%A1%88%E4%B8%8E%E9%95%BF%E7%89%87%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3_v1.md" target="_blank" rel="noopener">修订历史 ↗</a> </p> <p>本文采用 <a href="https://github.com/Mr-Salticidae/knowledge-base/blob/main/LICENSE.md" target="_blank" rel="noopener">CC BY-NC 4.0</a> 许可，转载请注明「蛛网之上」并附原文链接。</p> </footer> </article> <div class="note-after" data-pagefind-ignore> <nav class="backlinks" aria-label="反向链接"> <h2>← 链接到这里的笔记</h2> <ul> <li><a href="/above-the-web/02-33115ae/">参数行为档案索引</a></li><li><a href="/above-the-web/kling3-0-v1-8b6096c/">可灵 Kling 3.0 / Omni 行为规律</a></li><li><a href="/above-the-web/2026-12-21-4-5-4-0-v1-459b729/">2026-12-21 《余温》电影节旗舰版重塑与可灵 4.5 / 4.0 三轮止损阶段复盘</a></li> </ul> </nav> <nav class="related" aria-label="相关笔记"> <h2>接着读</h2> <div class="cards"> <a class="card" href="/above-the-web/magi2-v1-ca4bc1b/"> <span class="card-cat">参数行为档案</span> <h3>MAGI-2 行为规律</h3> <p>在 LibTV 跑 MAGI-2 1080p 叙事长段（13–28 秒），「多张高精细 MJ 8.2 原图 + 纯图无白模 + 正向同期声词…</p> </a><a class="card" href="/above-the-web/seedance2-5-v1-14bc5c5/"> <span class="card-cat">参数行为档案</span> <h3>Seedance 2.5 行为规律</h3> <p>这条不是 Seedance 2.5 的模型行为，不该留在本档。</p> </a><a class="card" href="/above-the-web/eleven-v3-v1-d87db20/"> <span class="card-cat">参数行为档案</span> <h3>Eleven v3 行为规律</h3> <p>PVC 不支持 v3 但 IVC 支持——所以要克隆不必退回 v2，audio tags 和 Text to Dialogue 都保得住。这…</p> </a><a class="card" href="/above-the-web/flova-v1-a30ae63/"> <span class="card-cat">参数行为档案</span> <h3>Flova 平台档案：编排层不是模型层</h3> <p>Flova 自称「全球首个一体化 AI 视频创作平台」，产品形态是视频创作 Agent 工作台，不是一个生成器界面。官方文档给的三个支点：</p> </a> </div> </nav> </div> <aside class="toc-rail" aria-label="本文目录" data-pagefind-ignore> <p class="toc-rail-title">本文目录</p> <ol> <li class="d2"><a href="#一实测规格与费率基线klingaicli-cn-0510--黑金会员" data-toc-link="一实测规格与费率基线klingaicli-cn-0510--黑金会员">一、实测规格与费率基线（@klingai/cli-cn 0.5.10 · 黑金会员）</a></li><li class="d2"><a href="#二实测复盘为什么45-拼图参考板与40-全能参考双双不达院线标准" data-toc-link="二实测复盘为什么45-拼图参考板与40-全能参考双双不达院线标准">二、实测复盘：为什么「4.5 拼图参考板」与「4.0 全能参考」双双不达院线标准？</a></li><li class="d3"><a href="#1-可灵-40-全能参考omni_ref_video为什么动态像贴纸木偶" data-toc-link="1-可灵-40-全能参考omni_ref_video为什么动态像贴纸木偶">1. 可灵 4.0 全能参考（omni_ref_video）：为什么动态像「贴纸木偶」？</a></li><li class="d3"><a href="#2-可灵-45-preview--reference-sheet-拼图参考板为什么单镜有质感连剪全穿帮" data-toc-link="2-可灵-45-preview--reference-sheet-拼图参考板为什么单镜有质感连剪全穿帮">2. 可灵 4.5 Preview + Reference Sheet 拼图参考板：为什么「单镜有质感、连剪全穿帮」？</a></li><li class="d3"><a href="#3-额外踩坑记录操作与审片层" data-toc-link="3-额外踩坑记录操作与审片层">3. 额外踩坑记录（操作与审片层）</a></li><li class="d2"><a href="#三一线长片作者与可灵官方手册的-45-preview-共识工艺" data-toc-link="三一线长片作者与可灵官方手册的-45-preview-共识工艺">三、一线长片作者与可灵官方手册的 4.5 Preview 共识工艺</a></li><li class="d2"><a href="#四-极小闭环实验实测结果2026-12-21-证伪姿态站位泄漏" data-toc-link="四-极小闭环实验实测结果2026-12-21-证伪姿态站位泄漏">四、❌ 极小闭环实验实测结果（2026-12-21 证伪：姿态/站位泄漏）</a></li><li class="d2"><a href="#关联文档" data-toc-link="关联文档">关联文档</a></li> </ol> <a class="toc-top" href="#main">↑ 回到顶部</a> </aside> </div>  </main> <footer class="site-footer" data-pagefind-ignore> <p class="footer-brand">蛛网之上 <span>Above the Web</span></p>  <p class="footer-line">跳蛛先生的个人站——把值得留下的，都织在这张网上。</p> <nav class="footer-nav" aria-label="页脚导航"> <a href="/above-the-web/notes/" aria-current="true">笔记</a><a href="/above-the-web/skills/">Skill</a><a href="/above-the-web/juben/">剧本</a><a href="/above-the-web/news/">AIGC 快讯</a><a href="/above-the-web/music/">音乐</a><a href="/above-the-web/prompt-master/">Prompt 大师</a><a href="/above-the-web/about/">关于</a> <a href="https://github.com/Mr-Salticidae/knowledge-base" target="_blank" rel="noopener">GitHub ↗</a> </nav> <p class="sl-footer" data-astro-cid-zamss57n>
+关注：<a href="https://www.douyin.com/user/MS4wLjABAAAAfqHYYGGy0kBqVj7Gkk72EkVs8ZMhxqlGb81bdfI2qEiD92KNH4bb2ZKK-vlpJEaC" target="_blank" rel="noopener me" class="astro-zamss57n" data-astro-cid-zamss57n>抖音</a> · <a href="https://www.kuaishou.com/profile/3xaszm4s33jffe2" target="_blank" rel="noopener me" class="astro-zamss57n astro-zamss57n" data-astro-cid-zamss57n>快手</a> · <a href="https://space.bilibili.com/6891496" target="_blank" rel="noopener me" class="astro-zamss57n astro-zamss57n astro-zamss57n" data-astro-cid-zamss57n>哔哩哔哩</a> · <a href="https://www.xiaohongshu.com/user/profile/63f1bff3000000000f010723" target="_blank" rel="noopener me" class="astro-zamss57n astro-zamss57n astro-zamss57n astro-zamss57n" data-astro-cid-zamss57n>小红书</a> · <a href="https://music.163.com/#/artist?id=124358911" target="_blank" rel="noopener me" class="astro-zamss57n astro-zamss57n astro-zamss57n astro-zamss57n astro-zamss57n" data-astro-cid-zamss57n>网易云音乐</a> · <a href="https://github.com/Mr-Salticidae" target="_blank" rel="noopener me" class="astro-zamss57n astro-zamss57n astro-zamss57n astro-zamss57n astro-zamss57n astro-zamss57n" data-astro-cid-zamss57n>GitHub</a></p><p class="footer-subscribe">
+订阅更新：<a href="/above-the-web/rss.xml">RSS</a> · <a href="/above-the-web/feed.json">JSON Feed</a>
+· 分栏订阅 <a href="/above-the-web/notes/rss.xml">笔记</a> / <a href="/above-the-web/news/rss.xml">快讯</a> </p><p class="footer-meta">内容采用 <a href="https://github.com/Mr-Salticidae/knowledge-base/blob/main/LICENSE.md" target="_blank" rel="noopener">CC BY-NC 4.0</a> 许可 · 自动同步自 GitHub</p>  </footer>  <section class="mp" data-mp hidden data-base="/above-the-web/" data-pagefind-ignore> <audio crossorigin="anonymous" preload="metadata"></audio> <aside class="mp-drawer" data-mp-drawer hidden aria-label="播放列表"> <div class="mp-drawer-head"> <span>播放列表 · <em data-mp-count></em> 首</span> <button type="button" data-mp-close aria-label="收起播放列表">×</button> </div> <ol class="mp-list" data-mp-list></ol> </aside> <div class="mp-bar" data-mp-bar role="region" aria-label="音乐播放器"> <div class="mp-cover" data-mp-cover aria-hidden="true">♪</div> <div class="mp-info"> <b class="mp-title" data-mp-title>未在播放</b> <small class="mp-artist" data-mp-artist></small> </div> <div class="mp-controls"> <button class="mp-btn" type="button" data-mp-prev aria-label="上一首"> <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 6h2v12H7zM20 6v12l-9-6z"></path></svg> </button> <button class="mp-btn mp-play" type="button" data-mp-play aria-label="播放"> <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"></path></svg> </button> <button class="mp-btn" type="button" data-mp-next aria-label="下一首"> <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 6h2v12h-2zM4 6v12l9-6z"></path></svg> </button> </div> <div class="mp-progress"> <span class="mp-time" data-mp-cur>0:00</span> <input type="range" min="0" max="1000" value="0" data-mp-progress aria-label="播放进度"> <span class="mp-time" data-mp-dur>0:00</span> </div> <div class="mp-extras"> <button class="mp-btn mp-mode" type="button" data-mp-mode aria-label="列表循环" data-mode="order"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M17 2l4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="M7 22l-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path> </svg> </button> <div class="mp-volume"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path></svg> <input type="range" min="0" max="1" step="0.05" value="0.9" data-mp-volume aria-label="音量"> </div> <button class="mp-btn" type="button" data-mp-toggle-list aria-expanded="false" aria-label="播放列表"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h6"></path></svg> </button> <button class="mp-btn mp-collapse" type="button" data-mp-collapse aria-label="收起播放器" title="收起播放器"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg> </button> </div> </div> <!-- 收起态：底部居中小胶囊，点它重新展开；播放中 ♪ 仍有动画提示 --> <button class="mp-peek" type="button" data-mp-peek aria-label="展开音乐播放器" title="展开播放器"> <span class="mp-peek-note" aria-hidden="true">♪</span> <span class="mp-peek-title" data-mp-peek-title>音乐</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"></path></svg> </button> </section> <script type="module" src="/above-the-web/_astro/MusicPlayer.astro_astro_type_script_index_0_lang.DvoYzKdD.js"></script> <script>
+      // 顶栏高度随宽度、换行而变：实测后写进 --header-h，二级吸顶条与锚点留白都跟着它走
+      (() => {
+        const header = document.querySelector('.site-header');
+        if (!header || !('ResizeObserver' in window)) return;
+        new ResizeObserver(([entry]) => {
+          const h = entry.borderBoxSize?.[0]?.blockSize ?? header.offsetHeight;
+          document.documentElement.style.setProperty('--header-h', `${Math.round(h)}px`);
+        }).observe(header);
+      })();
+    </script> <script>
+      (() => {
+        const btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          const root = document.documentElement;
+          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', next === 'dark' ? '#100f16' : '#faf8f3');
+          try { localStorage.setItem('atw-theme', next); } catch (_) {}
+          // 通知动画背景重新读取主题色
+          window.dispatchEvent(new CustomEvent('themechange', { detail: { theme: next } }));
+        });
+      })();
+    </script> </body> </html> <script type="module">async function d(n){try{return await navigator.clipboard.writeText(n),!0}catch{const e=document.createElement("textarea");e.value=n,e.setAttribute("readonly",""),e.style.cssText="position:fixed;opacity:0;pointer-events:none",document.body.appendChild(e),e.select();let t=!1;try{t=document.execCommand("copy")}catch{}return e.remove(),t}}function u(n,e,t=1400){const o=n.dataset.label??n.textContent;n.dataset.label=o,n.textContent=e,clearTimeout(n._flashTimer),n._flashTimer=setTimeout(()=>{n.textContent=o},t)}function p(n){for(const e of n.querySelectorAll("h2[id], h3[id], h4[id]")){if(e.querySelector(".h-anchor"))continue;const t=document.createElement("a");t.className="h-anchor",t.href=`#${encodeURIComponent(e.id)}`,t.setAttribute("aria-hidden","true"),t.tabIndex=-1,t.title="复制本节链接",t.textContent="#",t.addEventListener("click",async o=>{o.preventDefault();const c=`${location.origin}${location.pathname}#${encodeURIComponent(e.id)}`;history.replaceState(null,"",`#${encodeURIComponent(e.id)}`),e.scrollIntoView({behavior:"smooth",block:"start"}),await d(c)&&u(t,"已复制")}),e.appendChild(t)}}function f(n){for(const e of n.querySelectorAll("pre")){if(e.parentElement?.classList.contains("code-block"))continue;const t=document.createElement("div");t.className="code-block",e.replaceWith(t),t.appendChild(e);const o=e.dataset.language;if(o&&!["plaintext","text","txt","plain"].includes(o)){const l=document.createElement("span");l.className="code-lang",l.textContent=o,t.appendChild(l)}const c=document.createElement("button");c.type="button",c.className="code-copy",c.textContent="复制",c.setAttribute("aria-label","复制代码"),c.addEventListener("click",async()=>{u(c,await d(e.innerText.replace(/\n$/,""))?"已复制":"复制失败")}),t.appendChild(c)}}function m(){const n=new Map([...document.querySelectorAll("[data-toc-link]")].map(i=>[i.dataset.tocLink,i]));if(!n.size||!("IntersectionObserver"in window))return;const e=[...n.keys()].map(i=>document.getElementById(i)).filter(Boolean),t=new Set;let o=null;const c=i=>{if(i===o)return;n.get(o)?.removeAttribute("aria-current"),o=i;const s=n.get(i);if(!s)return;s.setAttribute("aria-current","true");const r=s.closest(".toc-rail");if(r&&r.scrollHeight>r.clientHeight){const a=s.offsetTop-r.clientHeight/3;r.scrollTo({top:a,behavior:"smooth"})}},l=new IntersectionObserver(i=>{for(const a of i)a.isIntersecting?t.add(a.target.id):t.delete(a.target.id);const s=e.find(a=>t.has(a.id));if(s)return c(s.id);const r=e.filter(a=>a.getBoundingClientRect().top<0).pop();r&&c(r.id)},{rootMargin:"-10% 0px -65% 0px"});e.forEach(i=>l.observe(i))}function h(n){if(!n)return;p(n),f(n),m();const e=n.querySelector(".toc-inline");e?.addEventListener("click",t=>{t.target.closest("a")&&(e.open=!1)})}h(document.querySelector(".prose.note"));</script>

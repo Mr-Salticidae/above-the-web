@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="《念念生春》人设短片 · 芽芽 Stacey 专属图文配音教程（共 9 句，含录音实操指南、情绪曲线与高清分幕配图）。">
+<meta property="og:title" content="《念念生春》· 芽芽专属图文配音教程">
+<meta property="og:description" content="看着画面慢慢聊就好——共 9 句，约 92 字，附新手零门槛录音实操指南。">
+<title>《念念生春》· 芽芽专属图文配音教程</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", Georgia, serif;
+    --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --transition: 0.22s ease;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0c0f13;
+    --bg-elev: #141920;
+    --bg-soft: #1b222b;
+    --line: #27303b;
+    --ink: #eef1f4;
+    --ink-2: #b4bec8;
+    --muted: #7c8794;
+    --accent: #e05a4f;
+    --accent-soft: rgba(224, 90, 79, 0.14);
+    --accent-line: rgba(224, 90, 79, 0.36);
+    --gold: #e4a957;
+    --gold-soft: rgba(228, 169, 87, 0.13);
+    --gold-line: rgba(228, 169, 87, 0.34);
+    --ok: #58b87d;
+    --ok-soft: rgba(88, 184, 125, 0.15);
+    --shadow: 0 12px 36px rgba(0, 0, 0, 0.42);
+    color-scheme: dark;
+  }
+
+  [data-theme="light"] {
+    --bg: #f7f5f0;
+    --bg-elev: #ffffff;
+    --bg-soft: #f1eee7;
+    --line: #e3ded4;
+    --ink: #191816;
+    --ink-2: #4b4842;
+    --muted: #7f7a71;
+    --accent: #c83e37;
+    --accent-soft: #fdf1f0;
+    --accent-line: #efc8c5;
+    --gold: #a9732a;
+    --gold-soft: #fbf5e9;
+    --gold-line: #e7d4b1;
+    --ok: #2c8a52;
+    --ok-soft: #edf8f1;
+    --shadow: 0 8px 28px rgba(25, 24, 22, 0.06);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+    transition: background var(--transition), color var(--transition);
+    padding-bottom: 84px;
+  }
+
+  img { max-width: 100%; display: block; }
+  button { font-family: inherit; cursor: pointer; }
+
+  /* 顶部吸顶栏 */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .progress-pill {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink-2);
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    padding: 5px 11px;
+    border-radius: 999px;
+  }
+  .progress-pill b { color: var(--gold); }
+  .theme-btn {
+    background: var(--bg-elev);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all var(--transition);
+  }
+  .theme-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 40px 0 32px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    margin-bottom: 14px;
+  }
+  .hero-lead {
+    font-size: 16px;
+    color: var(--ink-2);
+    margin-bottom: 22px;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+  .pill.accent {
+    background: var(--accent-soft);
+    border-color: var(--accent-line);
+    color: var(--accent);
+  }
+  .hero-visual {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    cursor: zoom-in;
+    position: relative;
+  }
+  .hero-visual img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.45s ease;
+  }
+  .hero-visual:hover img { transform: scale(1.025); }
+
+  /* 区块通用 */
+  .block {
+    margin-top: 28px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+  }
+  .sec-kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .sec-title {
+    font-family: var(--serif);
+    font-size: clamp(20px, 2.8vw, 25px);
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  /* 4 步实操指南 */
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .g-card {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+  }
+  .g-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .g-card h3 {
+    font-size: 15.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .g-card p {
+    font-size: 13.5px;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+  .g-card strong { color: var(--ink); }
+
+  /* 情绪曲线导航 */
+  .arc-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+  }
+  .arc-item {
+    text-decoration: none;
+    color: inherit;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 11px 8px;
+    text-align: center;
+    transition: transform var(--transition), border-color var(--transition);
+  }
+  .arc-item:hover { transform: translateY(-2px); border-color: var(--gold); }
+  .arc-item.silent { background: var(--accent-soft); border-color: var(--accent-line); }
+  .arc-item.warm { background: var(--gold-soft); border-color: var(--gold-line); }
+  .arc-t { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .arc-n { font-size: 13.5px; font-weight: 700; margin: 2px 0; }
+  .arc-m { font-size: 12px; color: var(--ink-2); }
+  .arc-bar { height: 4px; border-radius: 99px; margin-top: 8px; }
+
+  /* 分幕卡片 */
+  .scene {
+    margin-top: 24px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 74px;
+  }
+  .scene-head {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .scene-title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .scene-num {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .scene-title {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 700;
+  }
+  .scene-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stag {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+  }
+  .stag.silent {
+    font-family: var(--sans);
+    background: var(--accent-soft);
+    border-color: var(--accent-line);
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .scene-media {
+    background: #080a0d;
+    cursor: zoom-in;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .scene-media img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.45s ease;
+  }
+  .scene-media:hover img { transform: scale(1.015); }
+
+  .scene-body { padding: 20px 24px 24px; }
+  .mood {
+    font-size: 14.5px;
+    color: var(--ink-2);
+    background: var(--bg-soft);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 11px 15px;
+    margin-bottom: 16px;
+  }
+  .mood strong { color: var(--ink); }
+
+  /* 单句台词交互行 */
+  .line-card {
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+    margin-bottom: 12px;
+    transition: border-color var(--transition), background var(--transition);
+  }
+  .line-card:last-child { margin-bottom: 0; }
+  .line-card.done {
+    border-color: var(--ok);
+    background: var(--ok-soft);
+  }
+  .line-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .line-left {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .l-idx {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .l-text {
+    font-size: clamp(18px, 2.4vw, 22px);
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .check-btn {
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    background: var(--bg-elev);
+    color: var(--ink-2);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: all var(--transition);
+    white-space: nowrap;
+  }
+  .check-btn:hover { border-color: var(--ok); color: var(--ok); }
+  .line-card.done .check-btn {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #fff;
+  }
+  .line-meta {
+    margin-left: 28px;
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .dur-chip {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 1px 8px;
+    border-radius: 4px;
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+  }
+  .star-chip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    border-radius: 4px;
+    padding: 1px 8px;
+  }
+
+  .silent-box {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+
+  /* 气口与下载区 */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .mini-card {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+  }
+  .mini-card h4 { font-size: 15px; margin-bottom: 6px; }
+  .mini-card p { font-size: 13.5px; color: var(--ink-2); }
+
+  /* 手机卡片预览墙 */
+  .cards-wall {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .card-thumb {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform var(--transition), border-color var(--transition);
+  }
+  .card-thumb:hover { transform: translateY(-3px); border-color: var(--gold); }
+  .card-thumb img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .card-thumb span {
+    display: block;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--ink-2);
+    text-align: center;
+  }
+  .dl-row {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: opacity var(--transition);
+  }
+  .btn-primary:hover { opacity: 0.9; }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    background: var(--bg-soft);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* 图片灯箱 */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(5, 7, 10, 0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 96vw;
+    max-height: 92vh;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+  }
+
+  .page-foot {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 24px; gap: 20px; }
+    .guide-grid { grid-template-columns: 1fr 1fr; }
+    .arc-grid { grid-template-columns: repeat(4, 1fr); }
+    .cards-wall { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .guide-grid { grid-template-columns: 1fr; }
+    .arc-grid { grid-template-columns: repeat(2, 1fr); }
+    .block { padding: 20px 18px; }
+    .scene-head, .scene-body { padding-left: 16px; padding-right: 16px; }
+    .line-top { flex-direction: column; gap: 10px; }
+    .line-meta { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-title">《念念生春》· 芽芽专属配音教程</span>
+    </div>
+    <div class="top-actions">
+      <span class="progress-pill">已录 <b id="doneCount">0</b> / 11</span>
+      <button class="theme-btn" id="themeToggle" type="button">切换日间模式</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">VOICE RECORDING GUIDE · 芽芽 STACEY</div>
+      <h1>《念念生春》<br>图文配音教程</h1>
+      <p class="hero-lead">看着画面慢慢说就好——不喊口号、不端着念朗诵，像贴近耳边轻声聊自己的事。每录完一句可以点右侧「已录」打勾，浏览器会自动帮你记住进度。</p>
+      <div class="pills">
+        <span class="pill accent">共 9 句 · 约 92 字</span>
+        <span class="pill">全片约 80 秒</span>
+        <span class="pill">基调：克制 · 松弛 · 温柔</span>
+        <span class="pill">高潮零台词</span>
+      </div>
+    </div>
+    <div class="hero-visual" data-zoom="assets/n01.webp">
+      <img src="assets/n01.webp" alt="芽芽暗夜主视觉">
+    </div>
+  </section>
+
+  <!-- 新手录音实操指南 -->
+  <section class="block">
+    <div class="sec-kicker">STEP-BY-STEP · 新手零门槛实操</div>
+    <h2 class="sec-title">开始录音前，只需要做到这 4 件小事</h2>
+    <div class="guide-grid">
+      <div class="g-card">
+        <div class="g-num">01 / 设备与干声</div>
+        <h3>手机或麦克风都行</h3>
+        <p>手机自带「录音机」或电脑录音软件都可以；记得<strong>关掉美声、混响、强降噪</strong>，只要干净的原始人声。</p>
+      </div>
+      <div class="g-card">
+        <div class="g-num">02 / 环境与距离</div>
+        <h3>防回音 + 防喷麦</h3>
+        <p>找安静小房间，关风扇/空调；嘴离麦约<strong>一拳（15cm）</strong>并微微斜对 45°，手机下垫毛巾可减少桌面震动。</p>
+      </div>
+      <div class="g-card">
+        <div class="g-num">03 / 一轨连录</div>
+        <h3>每句之间留 1–2 秒空</h3>
+        <p>按顺序一口气录完就行，不用手动剪开；标了 <strong>★ 多录一版</strong> 的句子，当场多说 1–2 种轻重感觉即可。</p>
+      </div>
+      <div class="g-card">
+        <div class="g-num">04 / 回传方式</div>
+        <h3>发原音频别发语音条</h3>
+        <p>录完把 <strong>M4A / WAV / MP3 原文件</strong>用微信「文件」或网盘发回，<strong>不要发微信语音条</strong>（会被压缩失真）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 情绪曲线导航 -->
+  <section class="block">
+    <div class="sec-kicker">EMOTION ARC · 点击快速跳到对应幕</div>
+    <h2 class="sec-title">全片声音情绪曲线：从「微冷自嘲」走向「晨光微笑」</h2>
+    <div class="arc-grid">
+      <a class="arc-item" href="#s1">
+        <div class="arc-t">00:00–05.5s</div>
+        <div class="arc-n">开场 · 焦土</div>
+        <div class="arc-m">刚醒 · 自嘲</div>
+        <div class="arc-bar" style="background:#7a8999"></div>
+      </a>
+      <a class="arc-item" href="#s2">
+        <div class="arc-t">05.5–15.0s</div>
+        <div class="arc-n">一幕 · 寒雪</div>
+        <div class="arc-m">轻冷 · 克制</div>
+        <div class="arc-bar" style="background:#46698c"></div>
+      </a>
+      <a class="arc-item" href="#s3">
+        <div class="arc-t">15.0–26.0s</div>
+        <div class="arc-n">二幕 · 开笼</div>
+        <div class="arc-m">温柔 · 轻巧</div>
+        <div class="arc-bar" style="background:#8a6b8c"></div>
+      </a>
+      <a class="arc-item" href="#s4">
+        <div class="arc-t">30.0–33.5s</div>
+        <div class="arc-n">三幕 · 并飞</div>
+        <div class="arc-m">清亮 · 轻快</div>
+        <div class="arc-bar" style="background:#c48b47"></div>
+      </a>
+      <a class="arc-item" href="#s5">
+        <div class="arc-t">42.0–46.0s</div>
+        <div class="arc-n">四幕 · 护鸟</div>
+        <div class="arc-m">极轻 · 贴耳</div>
+        <div class="arc-bar" style="background:#c8524b"></div>
+      </a>
+      <a class="arc-item silent" href="#s6">
+        <div class="arc-t">46.0–65.5s</div>
+        <div class="arc-n">五幕 · 展翼</div>
+        <div class="arc-m">零台词高潮</div>
+        <div class="arc-bar" style="background:#e05a4f"></div>
+      </a>
+      <a class="arc-item warm" href="#s7">
+        <div class="arc-t">65.5–80.0s</div>
+        <div class="arc-n">六幕 · 生春</div>
+        <div class="arc-m">清澈 · 微笑</div>
+        <div class="arc-bar" style="background:#e4a957"></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 01 开场 -->
+  <article class="scene" id="s1">
+    <div class="scene-head">
+      <div class="scene-title-wrap">
+        <span class="scene-num">01</span>
+        <h3 class="scene-title">开场 · 焦土余烬</h3>
+      </div>
+      <div class="scene-tags">
+        <span class="stag">00:00–00:05.5</span>
+        <span class="stag">先出声 · 不见人</span>
+      </div>
+    </div>
+    <div class="scene-media" data-zoom="assets/n02.webp">
+      <img src="assets/n02.webp" alt="焦土余烬">
+    </div>
+    <div class="scene-body">
+      <div class="mood"><strong>画面与氛围：</strong>贴地看见烧焦的羽毛与龟裂焦土，极静、微风。像刚从灰烬里醒来，自己跟自己嘀咕，带一点松弛的自嘲和轻微气音。</div>
+      <div class="line-card" data-line="L01">
+        <div class="line-top">
+          <div class="line-left">
+            <span class="l-idx">01</span>
+            <div class="l-text">「嗯……又没赶上春天。」</div>
+          </div>
+          <button class="check-btn" type="button">○ 标记已录</button>
+        </div>
+        <div class="line-meta">
+          <span class="dur-chip">建议约 2.5–3.0 秒</span>
+          <span class="star-chip">★ 多录一版</span>
+          <span>说完可极轻地笑一下或轻叹一口气（一版偏慵懒自嘲，一版偏微微失落）。</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 02 第一幕 -->
+  <article class="scene" id="s2">
+    <div class="scene-head">
+      <div class="scene-title-wrap">
+        <span class="scene-num">02</span>
+        <h3 class="scene-title">第一幕 · 折翼之寒</h3>
+      </div>
+      <div class="scene-tags">
+        <span class="stag">00:05.5–00:15.0</span>
+        <span class="stag">冷雪 · 暗铁旧笼</span>
+      </div>
+    </div>
+    <div class="scene-media" data-zoom="assets/n03.webp">
+      <img src="assets/n03.webp" alt="雪夜旧笼">
+    </div>
+    <div class="scene-body">
+      <div class="mood"><strong>画面与氛围：</strong>冷雪落羽，风雪中的暗铁旧笼。声线沉下来，变轻、变冷，克制不要哭腔，像平静地说一件大实话。</div>
+      <div class="line-card" data-line="L02">
+        <div class="line-top">
+          <div class="line-left">
+            <span class="l-idx">02</span>
+            <div class="l-text">「以前总觉得，熬过冬天，花就会自己开。」</div>
+          </div>
+          <button class="check-btn" type="button">○ 标记已录</button>
+        </div>
+        <div class="line-meta">
+          <span class="dur-chip">建议约 3.5–4.0 秒</span>
+          <span>平缓、略冷，像轻轻回忆。</span>
+        </div>
+      </div>
+      <div class="line-card" data-line="L03">
+        <div class="line-top">
+          <div class="line-left">
+            <span class="l-idx">03</span>
+            <div class="l-text">「可真冻在雪里的时候，谁还等得到天亮啊。」</div>
+          </div>
+          <button class="check-btn" type="button">○ 标记已录</button>
+        </div>
+        <div class="line-meta">
+          <span class="dur-chip">建议约 3.5–4.2 秒</span>
+          <span>尾音轻落，带一点无可奈何的叹息感。</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 03 第二幕 -->
+  <article class="scene" id="s3">
+    <div class="scene-head">
+      <div class="scene-title-wrap">
+        <span class="scene-num">03</span>
+        <h3 class="scene-title">第二幕 · 暗夜亮相与开笼</h3>
+      </div>
+      <div class="scene-tags">
+        <span class="stag">00:15.0–00:26.0</span>
+        <span class="stag">首次露脸 · 拨开笼闩</span>
+      </div>
+    </div>
+    <div class="scene-media" data-zoom="assets/n01.webp">
+      <img src="assets/n01.webp" alt="芽芽暗夜亮相" style="object-position:center 18%;">
+    </div>
+    <div class="scene-body">
+      <div class="mood"><strong>画面与氛围：</strong>镜头第一次正式给到你！语气温柔贴近，带一点自嘲与轻巧；随后你伸手拨开笼闩，让笼里的小鸟自己飞向自由。</div>
+      <div class="line-card" data-line="L04">
+        <div class="line-top">
+          <div class="line-left">
+            <span class="l-idx">04</span>
+            <div class="l-text">「你好，我是芽芽。一只总在错过春天的凤凰。」</div>
+          </div>
+          <button class="check-btn" type="button">○ 标记已录</button>
+        </div>
+        <div class="line-meta">
+          <span class="dur-chip">建议约 4.5–5.0 秒</span>
+          <span class="star-chip">★ 多录一版</span>
+          <span>「你好，我是芽芽。」后微停、极轻笑一下再接后半句（一版温柔克制，一版带点俏皮自嘲）。</span>
+        </div>
+      </div>
+      <div class="line-card" data-line="L05">
+        <div class="line-top">
+          <div class="line-left">
+            <span class="l-idx">05</span>
+            <div class="l-text">「待在里面太久了。出去吧。」</div>
+          </div>
+          <button class="check-btn" type="button">○ 标记已录</button>
+        </div>
+        <div class="line-meta">
+          <span class="dur-chip">建议约 3.2–3.8 秒</span>
+          <span>前半句轻叹，中间微停半秒，后半句干净温柔——既是对笼中鸟说，也是对自己说。</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 04 第三幕 -->
+  <article class="scene" id="s4">
+    <div class="scene-head">
+      <div class="scene-title-wrap">
+        <span class="scene-num">04</span>
+        <h3 class="scene-title">第三幕 · 雪谷并飞与折返</h3>
+      </div>
+      <div class="scene-tags">
+        <span class="stag">00:30.0–00:42.0</span>
+        <span class="stag">说完即留白</span>
+      </div>
+    </div>
+    <div class="scene-media" data-zoom="assets/n04.webp">
+      <img src="assets/n04.webp" alt="深渊雪谷暖光">
+    </div>
+    <div class="scene-body">
+      <div class="mood"><strong>画面与氛围：</strong>雪谷尽头破云透出暖金出口，你带着白鸟往前飞。这一句说完，白鸟突然失速下坠，你放弃眼前的光回头俯冲——<strong>折返全程不说话，交给画面和风声</strong>。</div>
+      <div class="line-card" data-line="L06">
+        <div class="line-top">
+          <div class="line-left">
+            <span class="l-idx">06</span>
+            <div class="l-text">「暖光就在前头了。」</div>
+          </div>
+          <button class="check-btn" type="button">○ 标记已录</button>
+        </div>
+        <div class="line-meta">
+          <span class="dur-chip">建议约 2.0–2.5 秒</span>
+          <span>清亮、轻快、松弛地往前飞，嘴角微微上扬。</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 05 第四幕 -->
+  <article class="scene" id="s5">
+    <div class="scene-head">
+      <div class="scene-title-wrap">
+        <span class="scene-num">05</span>
+        <h3 class="scene-title">第四幕 · 掌心护鸟</h3>
+      </div>
+      <div class="scene-tags">
+        <span class="stag">00:42.0–00:56.0</span>
+        <span class="stag">全片最轻一句</span>
+      </div>
+    </div>
+    <div class="scene-media" data-zoom="assets/n06.webp">
+      <img src="assets/n06.webp" alt="掌心护鸟与发光赤羽">
+    </div>
+    <div class="scene-body">
+      <div class="mood"><strong>画面与氛围：</strong>你接住白鸟、合拢赤翼挡住漫天风雪，掌心放下一根微暖赤羽。说完这句后，赤羽褪白、静静等白鸟吸进第一口气，<strong>全程留白</strong>。</div>
+      <div class="line-card" data-line="L07">
+        <div class="line-top">
+          <div class="line-left">
+            <span class="l-idx">07</span>
+            <div class="l-text">「别急，慢一点。」</div>
+          </div>
+          <button class="check-btn" type="button">○ 标记已录</button>
+        </div>
+        <div class="line-meta">
+          <span class="dur-chip">建议约 2.0–2.5 秒</span>
+          <span class="star-chip">★ 多录一版</span>
+          <span>极轻、贴耳，像安抚掌心里冻僵的小鸟（一版像轻柔耳语，一版略带心疼和坚定）。</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 06 第五幕 -->
+  <article class="scene" id="s6">
+    <div class="scene-head">
+      <div class="scene-title-wrap">
+        <span class="scene-num">06</span>
+        <h3 class="scene-title">第五幕 · 断链与凤凰展翼</h3>
+      </div>
+      <div class="scene-tags">
+        <span class="stag">00:56.0–01:05.5</span>
+        <span class="stag silent">本段无台词 · 纯视听高潮</span>
+      </div>
+    </div>
+    <div class="scene-media" data-zoom="assets/n05.webp">
+      <img src="assets/n05.webp" alt="断链与凤凰展翼">
+    </div>
+    <div class="scene-body">
+      <div class="silent-box">白鸟恢复呼吸后，火光擦过铁环、锁链崩断，火凤展翼冲破雪谷，白鸟在下方伴飞。这一段彻底交给画面、振翼声与音乐推到顶点，为下一幕你的微笑腾出呼吸空间。</div>
+    </div>
+  </article>
+
+  <!-- 07 第六幕 -->
+  <article class="scene" id="s7">
+    <div class="scene-head">
+      <div class="scene-title-wrap">
+        <span class="scene-num">07</span>
+        <h3 class="scene-title">第六幕 · 念念生春</h3>
+      </div>
+      <div class="scene-tags">
+        <span class="stag">01:05.5–01:20.0</span>
+        <span class="stag">晨光 · 微笑伸手</span>
+      </div>
+    </div>
+    <div class="scene-media" data-zoom="assets/d10.webp">
+      <img src="assets/d10.webp" alt="焦土白花绽放">
+    </div>
+    <div class="scene-body">
+      <div class="mood"><strong>画面与氛围：</strong>回到开场那片焦土，晨光洒满大地，白鸟落稳在你肩头。你低头看见焦土上的新芽开了花，随后在晨光里笑着朝镜头伸出手。声音彻底松开，清澈、温暖、松弛。</div>
+      <div class="line-card" data-line="L08">
+        <div class="line-top">
+          <div class="line-left">
+            <span class="l-idx">08</span>
+            <div class="l-text">「原来，这次赶上了。」</div>
+          </div>
+          <button class="check-btn" type="button">○ 标记已录</button>
+        </div>
+        <div class="line-meta">
+          <span class="dur-chip">建议约 2.5–3.0 秒</span>
+          <span class="star-chip">★ 多录一版</span>
+          <span>低头看见新芽开花时的轻笑，带一点惊喜和释然（一版极轻温柔，一版带藏不住的笑意）。</span>
+        </div>
+      </div>
+      <div class="scene-media" data-zoom="assets/n10.webp" style="border-radius:10px;border:1px solid var(--line);margin:16px 0;">
+        <img src="assets/n10.webp" alt="晨光微笑伸手">
+      </div>
+      <div class="line-card" data-line="L09">
+        <div class="line-top">
+          <div class="line-left">
+            <span class="l-idx">09</span>
+            <div class="l-text">「走吧，春天到了。」</div>
+          </div>
+          <button class="check-btn" type="button">○ 标记已录</button>
+        </div>
+        <div class="line-meta">
+          <span class="dur-chip">建议约 2.2–2.8 秒</span>
+          <span class="star-chip">★ 多录一版</span>
+          <span>清亮、自然，像笑着朝朋友伸出手（一版温柔平静，一版偏元气轻快）。</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 可选气口素材 -->
+  <section class="block">
+    <div class="sec-kicker">BONUS · 顺手录 10 秒，后期超加分</div>
+    <h2 class="sec-title">附：2 个可选气口素材</h2>
+    <div class="two-col">
+      <div class="line-card" data-line="B01" style="margin-bottom:0;">
+        <div class="line-top">
+          <div class="line-left">
+            <span class="l-idx">①</span>
+            <div class="l-text" style="font-size:18px;">极轻地叹一口气</div>
+          </div>
+          <button class="check-btn" type="button">○ 标记已录</button>
+        </div>
+        <div class="line-meta" style="margin-left:0;">垫在开场第一句「嗯……又没赶上春天。」之前，刚醒来的松弛感。</div>
+      </div>
+      <div class="line-card" data-line="B02" style="margin-bottom:0;">
+        <div class="line-top">
+          <div class="line-left">
+            <span class="l-idx">②</span>
+            <div class="l-text" style="font-size:18px;">一声清亮、放松的轻笑</div>
+          </div>
+          <button class="check-btn" type="button">○ 标记已录</button>
+        </div>
+        <div class="line-meta" style="margin-left:0;">垫在结尾「原来，这次赶上了。」之前，看见花开那一刻的笑意。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 离线卡片与长图下载 -->
+  <section class="block">
+    <div class="sec-kicker">OFFLINE CARDS · 方便存手机相册对照录音（完整原图比例，零裁剪）</div>
+    <h2 class="sec-title">9 张手机竖图卡片 &amp; 完整一图流长图</h2>
+    <p style="font-size:14.5px;color:var(--ink-2);">一幕一卡、完整呈现 16:9 画面，点击卡片可放大或长按保存，也可以直接下载完整长图离线看。</p>
+    <div class="cards-wall">
+      <a class="card-thumb" href="cards/01_封面与录音实操指南.png" target="_blank">
+        <img src="cards/01_封面与录音实操指南.png" alt="卡片01" loading="lazy">
+        <span>01 封面与录音指南</span>
+      </a>
+      <a class="card-thumb" href="cards/02_开场_焦土余烬.png" target="_blank">
+        <img src="cards/02_开场_焦土余烬.png" alt="卡片02" loading="lazy">
+        <span>02 开场 · 焦土余烬</span>
+      </a>
+      <a class="card-thumb" href="cards/03_第一幕_折翼之寒.png" target="_blank">
+        <img src="cards/03_第一幕_折翼之寒.png" alt="卡片03" loading="lazy">
+        <span>03 第一幕 · 折翼之寒</span>
+      </a>
+      <a class="card-thumb" href="cards/04_第二幕_暗夜亮相与开笼.png" target="_blank">
+        <img src="cards/04_第二幕_暗夜亮相与开笼.png" alt="卡片04" loading="lazy">
+        <span>04 第二幕 · 亮相开笼</span>
+      </a>
+      <a class="card-thumb" href="cards/05_第三幕_雪谷并飞与折返.png" target="_blank">
+        <img src="cards/05_第三幕_雪谷并飞与折返.png" alt="卡片05" loading="lazy">
+        <span>05 第三幕 · 雪谷折返</span>
+      </a>
+      <a class="card-thumb" href="cards/06_第四幕_掌心护鸟.png" target="_blank">
+        <img src="cards/06_第四幕_掌心护鸟.png" alt="卡片06" loading="lazy">
+        <span>06 第四幕 · 掌心护鸟</span>
+      </a>
+      <a class="card-thumb" href="cards/07_第五幕_断链与凤凰展翼.png" target="_blank">
+        <img src="cards/07_第五幕_断链与凤凰展翼.png" alt="卡片07" loading="lazy">
+        <span>07 第五幕 · 凤凰展翼</span>
+      </a>
+      <a class="card-thumb" href="cards/08_第六幕_焦土花开.png" target="_blank">
+        <img src="cards/08_第六幕_焦土花开.png" alt="卡片08" loading="lazy">
+        <span>08 第六幕 · 焦土花开</span>
+      </a>
+      <a class="card-thumb" href="cards/09_终幕_晨光伸手与回传清单.png" target="_blank">
+        <img src="cards/09_终幕_晨光伸手与回传清单.png" alt="卡片09" loading="lazy">
+        <span>09 终幕 · 晨光伸手</span>
+      </a>
+    </div>
+    <div class="dl-row">
+      <a class="btn-primary" href="longimage.jpg" download="念念生春_芽芽配音图文教程_长图.jpg">下载完整高清长图</a>
+      <button class="btn-ghost" id="resetBtn" type="button">清空录音勾选进度</button>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <span>《念念生春》人设短片 · 芽芽 Stacey 专属配音图文教程</span>
+    <span>后期会按你的真实气口卡画面节奏，轻松录就好</span>
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <img id="lightboxImg" src="" alt="放大预览">
+</div>
+
+<script>
+  const STORE_KEY = 'nnsc_voice_done_v22';
+  const THEME_KEY = 'nnsc_voice_theme';
+
+  // 主题切换
+  const html = document.documentElement;
+  const themeBtn = document.getElementById('themeToggle');
+  function applyTheme(t) {
+    html.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? '切换日间模式' : '切换暗夜模式';
+    localStorage.setItem(THEME_KEY, t);
+  }
+  applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+  themeBtn.addEventListener('click', () => {
+    applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  // 逐句勾选进度
+  let doneSet = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]'));
+  const doneCountEl = document.getElementById('doneCount');
+  function renderChecks() {
+    document.querySelectorAll('.line-card[data-line]').forEach(card => {
+      const id = card.getAttribute('data-line');
+      const btn = card.querySelector('.check-btn');
+      const isDone = doneSet.has(id);
+      card.classList.toggle('done', isDone);
+      btn.textContent = isDone ? '✓ 已录完' : '○ 标记已录';
+    });
+    doneCountEl.textContent = doneSet.size;
+  }
+  document.querySelectorAll('.line-card[data-line] .check-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.closest('.line-card').getAttribute('data-line');
+      if (doneSet.has(id)) doneSet.delete(id);
+      else doneSet.add(id);
+      localStorage.setItem(STORE_KEY, JSON.stringify([...doneSet]));
+      renderChecks();
+    });
+  });
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    doneSet.clear();
+    localStorage.removeItem(STORE_KEY);
+    renderChecks();
+  });
+  renderChecks();
+
+  // 灯箱放大
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('[data-zoom]').forEach(el => {
+    el.addEventListener('click', () => {
+      lbImg.src = el.getAttribute('data-zoom');
+      lb.classList.add('open');
+      lb.setAttribute('aria-hidden', 'false');
+    });
+  });
+  lb.addEventListener('click', () => {
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+  });
+</script>
+</body>
+</html>
